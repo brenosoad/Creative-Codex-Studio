@@ -60,10 +60,6 @@ input[type=color]{width:100%;height:40px;border:1px solid var(--line);border-rad
   .screen{height:min(640px,calc(100vh - 230px))}
 }
 @media (max-width:520px){.row3{grid-template-columns:1fr}.cta span{display:none}.cta .btn{width:100%}}
-.models{margin:0 0 14px}.models b{display:block;font-size:.8rem;margin-bottom:8px;opacity:.8}
-#mods{display:flex;flex-wrap:wrap;gap:8px}
-#mods button{font:inherit;font-size:.85rem;font-weight:600;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;cursor:pointer}
-#mods button.on{background:#6A55F0;border-color:#6A55F0;color:#fff}
 </style>
 </head>
 <body data-tab="editar">
@@ -77,7 +73,6 @@ input[type=color]{width:100%;height:40px;border:1px solid var(--line);border-rad
       <h1>Monte o seu BlinkBio</h1>
       <p>Preencha os campos e veja a prévia mudar ao lado. É um teste: nada é publicado. Quando gostar, envie para a Creative Codex e deixamos a página pronta.</p>
     </div>
-    <div class="models"><b>Modelos prontos</b><div id="mods"></div></div>
     <div class="tabs" role="tablist"><button type="button" data-t="editar" class="on">Editar</button><button type="button" data-t="ver">Ver prévia</button></div>
 
     <section class="sec"><h2>Seu negócio</h2>
@@ -151,33 +146,6 @@ var sw=$('#sw');
 PRESETS.forEach(function(p,i){var b=document.createElement('button');b.type='button';b.className='sw';b.title=p[3];b.setAttribute('aria-label','Cores '+p[3]);b.innerHTML='<i style="background:linear-gradient(135deg,'+p[2]+' 50%,'+p[0]+' 50%)"></i>';
  b.onclick=function(){$('#c1').value=p[0];$('#c2').value=p[1];$('#c3').value=p[2];sync()};sw.appendChild(b)});
 
-/* modelos prontos */
-var MODELS=[
- {n:'Academia',cor:0,f:{nome:'Studio Fit Academia',tag:'Treine perto de casa e sinta a diferença',dest:'diferença',capaT:'Aula experimental grátis',capaB:'Chamar no WhatsApp'},
-  nums:[['+800','Alunos'],['12 anos','De história'],['4,9','No Google']],
-  cards:[{tipo:'parceiro',titulo:'Planos a partir de R$ 89',texto:'Musculação, funcional e aulas coletivas inclusas.',botao:'Quero me matricular'},{tipo:'destaque',marca:'Primeira semana',valor:'0',sufixo:' R$',texto:'Treine sem pagar nada e conheça a estrutura.',cupom:'SEMANA1',botao:'Resgatar'},{tipo:'parceiro',titulo:'Como chegar',texto:'Rua Exemplo, 123, Centro. Estacionamento gratuito.',botao:'Abrir no mapa'}]},
- {n:'Restaurante',cor:1,f:{nome:'Sabor da Casa',tag:'Almoço caseiro todos os dias, no centro',dest:'caseiro',capaT:'Prato do dia a R$ 29,90',capaB:'Pedir no WhatsApp'},
-  nums:[['+5 mil','Clientes atendidos'],['4,8','No Google'],['9 anos','De tradição']],
-  cards:[{tipo:'parceiro',titulo:'Cardápio digital',texto:'Veja o cardápio completo e peça sem fila.',botao:'Ver cardápio'},{tipo:'destaque',marca:'Primeira compra',valor:'10',sufixo:'% OFF',texto:'Válido nos pedidos feitos pelo WhatsApp.',cupom:'PRIMEIRA10',botao:'Resgatar'},{tipo:'parceiro',titulo:'Reservas e eventos',texto:'Aniversários e confraternizações com mesa reservada.',botao:'Reservar mesa'}]},
- {n:'Igreja',cor:4,f:{nome:'Igreja Vida Nova',tag:'Venha como você é. Aqui tem um lugar para você',dest:'lugar',capaT:'Cultos aos domingos, 9h e 19h',capaB:'Como chegar'},
-  nums:[['+300','Membros'],['2 cultos','Aos domingos'],['10 anos','De caminhada']],
-  cards:[{tipo:'parceiro',titulo:'Pedido de oração',texto:'Envie seu pedido e nossa equipe vai orar por você.',botao:'Enviar pedido'},{tipo:'parceiro',titulo:'Cultos ao vivo',texto:'Assista aos cultos e reveja as mensagens.',botao:'Assistir'},{tipo:'parceiro',titulo:'Contribua',texto:'Dízimos e ofertas pelo PIX, com segurança.',botao:'Contribuir'}]},
- {n:'Estética',cor:5,f:{nome:'Studio Bella Estética',tag:'Cuidado com a sua pele, do seu jeito',dest:'pele',capaT:'Avaliação gratuita este mês',capaB:'Agendar horário'},
-  nums:[['+1.200','Clientes'],['4,9','No Google'],['6 anos','De experiência']],
-  cards:[{tipo:'parceiro',titulo:'Nossos procedimentos',texto:'Limpeza de pele, drenagem, massagem e muito mais.',botao:'Ver serviços'},{tipo:'destaque',marca:'Primeira visita',valor:'20',sufixo:'% OFF',texto:'Em qualquer procedimento facial.',cupom:'BELLA20',botao:'Resgatar'},{tipo:'parceiro',titulo:'Agende seu horário',texto:'Atendimento com hora marcada, de segunda a sábado.',botao:'Agendar'}]}
-];
-var modsEl=$('#mods');
-function applyModel(i){var m=MODELS[i],p=PRESETS[m.cor];
- Object.keys(m.f).forEach(function(k){$('#'+k).value=m.f[k]});
- $('#c1').value=p[0];$('#c2').value=p[1];$('#c3').value=p[2];
- S.cards=m.cards.map(function(c){var o={link:'',img:'',cupom:'',marca:'',valor:'',sufixo:'',titulo:'',texto:'',botao:''};for(var k in c)o[k]=c[k];return o});
- S.nums=m.nums.map(function(n){return{v:n[0],r:n[1]}});S.logo='';S.capaImg='';
- try{$('#logoThumb').hidden=true;$('#capaThumb').hidden=true}catch(e){}
- modsEl.querySelectorAll('button').forEach(function(b,j){b.classList.toggle('on',j===i)});
- drawNums();drawCards();sync()}
-MODELS.forEach(function(m,i){var b=document.createElement('button');b.type='button';b.textContent=m.n;b.onclick=function(){applyModel(i)};modsEl.appendChild(b)});
-var qm=(location.search.match(/[?&]m=([a-z]+)/)||[])[1];
-
 /* números */
 var nums=$('#nums');
 function drawNums(){nums.innerHTML='';S.nums.forEach(function(n,i){var r=document.createElement('div');r.className='row';r.style.marginBottom='8px';
@@ -247,7 +215,6 @@ addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.
 ids.forEach(function(i){$('#'+i).addEventListener('input',sync)});
 document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){document.body.dataset.tab=b.dataset.t;document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});setTimeout(fit,30);sync()}});
 addEventListener('resize',fit);fit();drawNums();drawCards();updateSend();
-if(qm){var mi=MODELS.map(function(m){return m.n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}).indexOf(qm);if(mi>=0)applyModel(mi)}
 })();
 </script>
 </body>
