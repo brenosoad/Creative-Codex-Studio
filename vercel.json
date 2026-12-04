@@ -13,5 +13,25 @@
       "source": "/b/:slug/",
       "destination": "/api/blinkbio/page?c=:slug"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/blinkbio/",
+      "has": [
+        {
+          "type": "query",
+          "key": "c",
+          "value": "(?<slug>[a-z0-9-]+)"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "embed"
+        }
+      ],
+      "destination": "/b/:slug/",
+      "permanent": false
+    }
   ]
 }
