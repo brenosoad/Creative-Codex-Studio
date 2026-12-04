@@ -482,7 +482,7 @@
         ${usedCats.map(k => `<button class="chip" type="button" data-filter="${esc(k)}" aria-pressed="false">${esc(cats[k])}</button>`).join('')}
       </nav>` : ''}
       <section class="cards${MODE === 'pc' && Object.keys(WM).length ? ' manual' : ''}${MODE === 'cel' && Object.values(WM).includes('meia') ? ' mcel' : ''}">${(() => {
-        const base = [...(cfg.cards || [])], all = [];
+        const seen = new Set(), base = (cfg.cards || []).map((c, i) => { let id = c.id || 'card-' + (i + 1); while (seen.has(id)) id += 'x'; seen.add(id); return id === c.id ? c : { ...c, id }; }), all = [];
         const byId = new Map(base.map(c => [c.id, c]));
         (LY.ordem || []).forEach(i => { if (byId.has(i)) { all.push(byId.get(i)); byId.delete(i); } });
         byId.forEach(c => all.push(c));

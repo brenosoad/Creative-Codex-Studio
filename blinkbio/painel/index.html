@@ -812,7 +812,7 @@ if (DEMO) enter(''); else if (saved) enter(saved);
 const SITE_BASE = location.pathname.replace(/painel\/?(index\.html)?$/, '');
 const ed = { slug: '', cfg: null, src: '', dirty: false, list: [], open: new Set(), sec: new Set(['geral']), ready: false, target: null, ckey: null };
 const slugify = t => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 32);
-const rid = () => rnd().toString(36).slice(2, 5);
+const rid = () => Math.random().toString(36).slice(2, 7);
 const getP = (o, p) => p.split('.').reduce((a, k) => (a == null ? a : a[k]), o);
 const setP = (o, p, v) => { const ks = p.split('.'); const last = ks.pop(); const t = ks.reduce((a, k) => (a[k] ??= {}), o); if (v === '' || v === undefined) delete t[last]; else t[last] = v; };
 const ptoast = (m, err) => { const t = $('#ptoast'); t.textContent = m; t.classList.toggle('err', !!err); t.classList.add('show'); clearTimeout(ptoast.t); ptoast.t = setTimeout(() => t.classList.remove('show'), 2600); };

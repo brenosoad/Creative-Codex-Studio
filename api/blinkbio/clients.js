@@ -19,6 +19,7 @@ const link = v => {
 const imgRef = v => (/^(img:[a-z0-9._-]{1,60}|img\/[\w./-]{1,80}|https?:\/\/\S{1,300})$/i.test(str(v, 400)) ? str(v, 400) : '');
 const num = v => (Number.isFinite(+v) && +v > 0 && +v < 10000 ? Math.round(+v) : undefined);
 
+function uniq(list) { const seen = new Set(); return list.map(c => { let id = c.id; while (seen.has(id)) id = (id + 'x').slice(0, 32); seen.add(id); return id === c.id ? c : { ...c, id }; }); }
 function cleanCard(c, i) {
   if (!c || !TIPOS.has(c.tipo)) return null;
   const o = {
@@ -87,7 +88,7 @@ function clean(c) {
     logo, favicon: imgRef(c.favicon) || undefined, iconeApple: imgRef(c.iconeApple) || undefined, og: imgRef(c.og) || undefined,
     numeros: (Array.isArray(c.numeros) ? c.numeros : []).slice(0, 4).map(n => ({ valor: str(n?.valor, 16), rotulo: str(n?.rotulo, 24) })).filter(n => n.valor),
     categorias: cats, botaoFlutuante: fab, layout: cleanLayout(c.layout), tamanhos: cleanTam(c.tamanhos), fontes: cleanFontes(c.fontes), posicoes: cleanPos(c.posicoes),
-    cards: (Array.isArray(c.cards) ? c.cards : []).slice(0, 40).map(cleanCard).filter(Boolean)
+    cards: uniq((Array.isArray(c.cards) ? c.cards : []).slice(0, 40).map(cleanCard).filter(Boolean))
   };
 }
 
