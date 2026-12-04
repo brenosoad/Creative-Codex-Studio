@@ -7,7 +7,15 @@ const MAX_BODY = 150 * 1024;
 const TIPOS = new Set(['capa', 'destaque', 'parceiro']);
 
 const str = (v, n = 300) => (typeof v === 'string' ? v.slice(0, n) : '');
-const link = v => (/^(https?:\/\/|#)/i.test(str(v, 600)) ? str(v, 600) : '');
+const link = v => {
+  const t = str(v, 600).trim();
+  if (!t) return '';
+  if (/^(https?:\/\/|#)/i.test(t)) return t;
+  if (/^[\w-]+\.[\w.-]+/.test(t) || /^www\./i.test(t)) return 'https://' + t;
+  const d = t.replace(/\D/g, '');
+  if (/^\+?[\d\s()-]{10,18}$/.test(t)) return 'https://wa.me/' + (d.length <= 11 ? '55' + d : d);
+  return '';
+};
 const imgRef = v => (/^(img:[a-z0-9._-]{1,60}|img\/[\w./-]{1,80}|https?:\/\/\S{1,300})$/i.test(str(v, 400)) ? str(v, 400) : '');
 const num = v => (Number.isFinite(+v) && +v > 0 && +v < 10000 ? Math.round(+v) : undefined);
 
