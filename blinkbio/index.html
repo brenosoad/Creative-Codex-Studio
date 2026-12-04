@@ -162,6 +162,10 @@ setTimeout(function(){document.documentElement.classList.add('ready')},3000);</s
     transition: .2s var(--ease);
   }
   .hero:hover .cta { background: var(--orange); }
+  @media (max-width: 759px) {
+    .hero:not(.al-direita) .content { text-align: center; }
+    .hero:not(.al-direita) h2 { margin-inline: auto; }
+  }
   .al-centro { text-align: center; }
   .al-direita { text-align: right; }
   .hero.al-centro h2 { margin-inline: auto; }
