@@ -44,7 +44,7 @@ module.exports = async (req, res) => {
     const [r, g, b] = [1, 3, 5].map(i => parseInt(t.fundo.slice(i, i + 2), 16));
     vars.push(`--bg:${t.fundo}`, `--sep:${(0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 > .55 ? 'rgba(0,0,0,.2)' : 'rgba(255,255,255,.1)'}`);
   }
-  const themeStyle = vars.length ? `<style>:root{${vars.join(';')}}html{background:${HX.test(t.fundo) ? t.fundo : 'transparent'}}</style>\n<script>document.documentElement.classList.add('ready')</script>` : '';
+  const themeStyle = vars.length ? `<style>:root{${vars.join(';')}}</style>\n<script>document.documentElement.classList.add('ready')</script>` : '';
   html = html.replace('<title>Carregando…</title>', `<title>${esc(title)}</title>`).replace('<head>', `<head>\n${tags}\n${themeStyle}`);
   res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
   return res.status(200).end(html);

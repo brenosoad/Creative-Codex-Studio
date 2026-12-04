@@ -9,10 +9,10 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.classList.add('js');
-try{var s=(window.BB_SLUG||new URLSearchParams(location.search).get('c')||'').toLowerCase(),c=JSON.parse(localStorage.getItem('bbtheme:'+s)||'null'),r=document.documentElement.style;if(c){for(var k in c)r.setProperty(k,c[k]);r.background=c['--bg']||'';document.documentElement.classList.add('ready')}}catch(e){}
+try{var s=(window.BB_SLUG||new URLSearchParams(location.search).get('c')||'').toLowerCase(),c=JSON.parse(localStorage.getItem('bbtheme:'+s)||'null'),r=document.documentElement.style;if(c){for(var k in c)r.setProperty(k,c[k]);document.documentElement.classList.add('ready')}}catch(e){}
 if(/[?&]embed/.test(location.search))document.documentElement.classList.add('ready');
 setTimeout(function(){document.documentElement.classList.add('ready')},3000);</script>
-<style>html.js:not(.ready) body{opacity:0}</style>
+<style>html.js:not(.ready){background:var(--bg,#101214)}html.js:not(.ready) body{opacity:0}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@500;700;800&family=Bebas+Neue&family=Oswald:wght@500;700&family=Montserrat:wght@500;800&family=Poppins:wght@500;700&family=Playfair+Display:wght@500;800&family=Dancing+Script:wght@600;700&family=Cinzel:wght@500;800&display=swap" rel="stylesheet">
@@ -405,7 +405,7 @@ setTimeout(function(){document.documentElement.classList.add('ready')},3000);</s
     root.setProperty('--sep', hex.test(t.fundo) && ((v) => { const [r, g, b] = [1, 3, 5].map(i => parseInt(v.slice(i, i + 2), 16)); return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 > .55; })(t.fundo) ? 'rgba(0,0,0,.2)' : 'rgba(255,255,255,.1)');
     if (hex.test(t.fundo)) { root.setProperty('--bg', t.fundo); $('meta[name=theme-color]').content = t.fundo; }
     document.documentElement.classList.add('ready');
-    try { const o = {}; ['--orange', '--o-rgb', '--orange-2', '--num', '--sep', '--bg'].forEach(k => { const v = root.getPropertyValue(k); if (v) o[k] = v; }); document.documentElement.style.background = o['--bg'] || ''; if (!EMBED) localStorage.setItem('bbtheme:' + slug, JSON.stringify(o)); } catch {}
+    try { const o = {}; ['--orange', '--o-rgb', '--orange-2', '--num', '--sep', '--bg'].forEach(k => { const v = root.getPropertyValue(k); if (v) o[k] = v; }); if (!EMBED) localStorage.setItem('bbtheme:' + slug, JSON.stringify(o)); } catch {}
     document.title = cfg.titulo || cfg.nome;
     const meta = (attr, key, val) => { if (!val) return; const m = document.createElement('meta'); m.setAttribute(attr, key); m.content = val; m.dataset.bb = ''; document.head.append(m); };
     meta('name', 'description', cfg.descricao);
