@@ -952,6 +952,7 @@ async function openClient(slug) {
   if (!cfg) return ptoast('Não consegui abrir esse cliente.', true);
   cfg.cards = cfg.cards || []; cfg.numeros = cfg.numeros || []; cfg.categorias = cfg.categorias || {};
   cfg.botaoFlutuante = cfg.botaoFlutuante || { texto: '', link: '' };
+  if (src === 'editor' && cfg.layout) { ['pc', 'cel'].forEach(m => { if (cfg.layout[m]) delete cfg.layout[m].ordem; }); tidyLy(cfg); }
   Object.assign(ed, { slug, cfg, src, dirty: false, open: new Set(), sec: new Set(['geral']), ckey: null });
   if (src === 'editor' && !DEMO) { try { const r = await fetch(`${EAPI}/clients?c=${slug}&action=key`, { headers: { 'X-Key': key }, cache: 'no-store' }); if (r.ok) ed.ckey = (await r.json()).key; } catch {} }
   drawList(); renderForm(); preview();
@@ -1143,7 +1144,7 @@ addEventListener('message', e => {
   }
   if (d.type === 'bb-order') {
     const ids = (d.ids || []).filter(k => c.cards.some(x => x.id === k));
-    if (ids.length === c.cards.length) { ['pc', 'cel'].forEach(m => { lyOf(c, m).ordem = ids; }); markDirty(); renderForm(); preview(); }
+    if (ids.length === c.cards.length) { c.cards = ids.map(k => c.cards.find(x => x.id === k)); ['pc', 'cel'].forEach(m => { if (c.layout?.[m]) delete c.layout[m].ordem; }); tidyLy(c); markDirty(); renderForm(); preview(); }
     return;
   }
   if (d.type !== 'bb-act' || i < 0) return;
