@@ -136,7 +136,7 @@
   .code.done .lbl { color: #111; }
   .go {
     display: flex; align-items: center; gap: 6px; padding: 0 16px; min-height: 48px; border-radius: 14px;
-    background: #fff; color: #111; font-weight: 800; font-size: 13.5px; white-space: nowrap; transition: .2s var(--ease);
+    background: var(--btn, #fff); color: var(--btnink, #111); font-weight: 800; font-size: 13.5px; white-space: nowrap; transition: .2s var(--ease);
   }
   .go:hover { background: var(--orange); }
   .go:active { transform: scale(.97); }
@@ -154,7 +154,7 @@
   .hero h2 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 36px; line-height: 1.18; letter-spacing: .015em; max-width: 15ch; }
   .hero .cta {
     display: inline-flex; align-items: center; gap: 10px; margin-top: 16px;
-    background: #fff; color: #111; font-weight: 800; font-size: 14.5px; padding: 13px 20px; border-radius: 999px;
+    background: var(--btn, #fff); color: var(--btnink, #111); font-weight: 800; font-size: 14.5px; padding: 13px 20px; border-radius: 999px;
     transition: .2s var(--ease);
   }
   .hero:hover .cta { background: var(--orange); }
@@ -187,6 +187,8 @@
   .growth:hover { border-color: transparent; box-shadow: 0 14px 40px rgba(var(--o-rgb), .3); }
 
   /* Sorteio (branco) */
+  .card[style*="--card"] { background: var(--card); color: var(--ink); }
+  .card[style*="--ink"] p, .card[style*="--ink"] .body p { color: inherit; opacity: .82; }
   .light { background: #fff; color: #111; border-color: #fff; }
   .light .body p { color: #555; }
   .light .go { background: #111; color: #fff; }
@@ -438,10 +440,14 @@
     };
     const wa = c => ((WM[c.id] || c._w) ? ` data-w="${esc(WM[c.id] || c._w)}"` : '');
     const al = c => (c.alinhar === 'centro' || c.alinhar === 'direita' ? ' al-' + c.alinhar : '');
+    const HX = /^#[0-9a-f]{6}$/i;
+    const lum = h => { const [r, g, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+    const inkOf = h => (lum(h) > .4 ? '#111' : '#fff');
+    const cs = c => { const o = []; if (HX.test(c.bg)) o.push(`--card:${c.bg}`, `--ink:${inkOf(c.bg)}`); if (HX.test(c.btn)) o.push(`--btn:${c.btn}`, `--btnink:${inkOf(c.btn)}`); return o.length ? ` style="${o.join(';')}"` : ''; };
     const card = c => {
       const id = esc(c.id), cat = c.cat ? ` data-cat="${esc(c.cat)}"` : '';
       if (c.tipo === 'capa') return `
-        <article class="card hero${al(c)} reveal" id="hero" data-id="${id}">
+        <article class="card hero${al(c)} reveal" id="hero" data-id="${id}"${cs(c)}>
           <div class="img"${(c.imagemCel ? c.wc && c.hc : c.w && c.h) ? ` style="--ar:${+(c.imagemCel ? c.wc : c.w)} / ${+(c.imagemCel ? c.hc : c.h)}"` : ''}>${c.imagemCel && c.imagem ? `<picture><source media="(max-width: 759px)" srcset="${esc(asset(c.imagemCel))}"${c.wc ? ` width="${+c.wc}" height="${+c.hc}"` : ''}>${img(c, false)}</picture>` : img(c, false)}</div>
           <div class="content">
             ${c.kicker ? `<span class="kicker" data-f="kicker"${zk(c.id, 'kicker')}>${nl(c.kicker)}</span>` : ''}
@@ -451,14 +457,14 @@
           <a class="link" target="_blank" rel="noopener" aria-label="${esc(c.aria || c.cta || c.titulo)}" href="${esc(url(c.link))}"></a>
         </article>`;
       if (c.tipo === 'destaque') return `
-        <article class="card growth${al(c)} reveal"${cat}${wa(c)} data-id="${id}">
+        <article class="card growth${al(c)} reveal"${cat}${wa(c)} data-id="${id}"${cs(c)}>
           <div class="brand" data-f="marca"${zk(c.id, 'marca')}>${esc(c.marca)}</div>
           <div class="big"><span data-f="valor"${zk(c.id, 'valor')}>${esc(c.valor)}</span><small data-f="sufixo"${zk(c.id, 'sufixo')}>${esc(c.sufixo)}</small></div>
           <p data-f="texto"${zk(c.id, 'texto')}>${nl(c.texto)}</p>
           <div class="actions">${code(c)}${go(c)}</div>
         </article>`;
       return `
-        <article class="card partner${c.claro ? ' light' : ''}${c.imagem ? '' : ' noimg'}${c._last ? ' lastp' : ''}${al(c)} reveal"${cat}${wa(c)} data-id="${id}">
+        <article class="card partner${c.claro ? ' light' : ''}${c.imagem ? '' : ' noimg'}${c._last ? ' lastp' : ''}${al(c)} reveal"${cat}${wa(c)} data-id="${id}"${cs(c)}>
           <div class="img">${img(c, true)}${c.selo ? `<span class="badge" data-f="selo"${zk(c.id, 'selo')}>${esc(c.selo)}</span>` : ''}</div>
           <div class="body">
             <h3 data-f="titulo"${zk(c.id, 'titulo')}>${nl(c.titulo)}</h3>
