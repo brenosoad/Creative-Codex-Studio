@@ -512,7 +512,7 @@
       })()}</section>
       <footer>
         <strong>© ${esc(cfg.nome)}</strong><br>
-        <a class="credit" href="https://www.creativecodex.com.br/" target="_blank" rel="noopener" aria-label="Desenvolvido por BlinkBio, Creative Codex Studio"><img src="assets/logo-dark.png" width="208" height="52" alt="BlinkBio by Creative Codex" loading="lazy" decoding="async"></a>
+        <a class="credit" href="https://www.creativecodex.com.br/" target="_blank" rel="noopener" aria-label="Desenvolvido por BlinkBio, Creative Codex Studio"><img src="assets/${HX.test((cfg.tema || {}).fundo) && lum(cfg.tema.fundo) > .45 ? 'logo.png' : 'logo-dark.png'}" width="208" height="52" alt="BlinkBio by Creative Codex" loading="lazy" decoding="async"></a>
       </footer>`;
     $('#fab-slot').innerHTML = fabC?.texto ? `<a class="fab" id="fab" data-id="${esc(fabC.id || 'fab')}" target="_blank" rel="noopener" aria-label="${esc(fabC.aria || fabC.texto)}" href="${esc(url(fabC.link))}">${esc(fabC.texto)} ${ARROW}</a>` : '';
 
