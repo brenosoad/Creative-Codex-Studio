@@ -878,7 +878,7 @@ function cardHTML(c, i) {
   const adv = body => `<details class="adv"><summary>Mais opções</summary><div class="ed-body">${body}</div></details>`;
   const LINK = (p, label = 'Link') => T(label, p, { type: 'url', max: 600, ph: 'https://…' });
   let f = '';
-  if (t === 'capa') f = `${T('Título', base + 'titulo')}${IMG('Foto de capa', base + 'imagem', 'card', 'Foto horizontal. O texto aparece sobre ela.')}<div class="two">${T('Texto do botão', base + 'cta', { max: 40, ph: 'Saiba mais' })}${LINK(base + 'link', 'Link do botão')}</div>${adv(`${T('Etiqueta acima do título', base + 'kicker', { max: 40, ph: 'Ex.: Novidade' })}<div class="two">${SEL('Parte da foto em destaque', base + 'posicao', POS)}${SEL('Alinhamento do texto', base + 'alinhar', ALN)}</div>`)}`;
+  if (t === 'capa') f = `${T('Título', base + 'titulo')}${IMG('Foto de capa (PC)', base + 'imagem', 'card', 'Foto horizontal, 1600 × 800 px. O texto aparece sobre ela.')}${IMG('Foto de capa para o celular (opcional)', base + 'imagemCel', 'cardcel', 'Se enviar, o celular usa esta foto (1200 × 900 px). Sem ela, usa a foto do PC.')}<div class="two">${T('Texto do botão', base + 'cta', { max: 40, ph: 'Saiba mais' })}${LINK(base + 'link', 'Link do botão')}</div>${adv(`${T('Etiqueta acima do título', base + 'kicker', { max: 40, ph: 'Ex.: Novidade' })}<div class="two">${SEL('Parte da foto em destaque', base + 'posicao', POS)}${SEL('Alinhamento do texto', base + 'alinhar', ALN)}</div>`)}`;
   if (t === 'destaque') f = `${T('Marca', base + 'marca', { max: 60 })}<div class="two">${T('Valor grande (ex.: 10)', base + 'valor', { max: 12 })}${T('Sufixo (ex.: % OFF)', base + 'sufixo', { max: 20 })}</div>${T('Descrição', base + 'texto', { area: 1 })}<div class="two">${T('Cupom (opcional)', base + 'cupom', { max: 30 })}${T('Texto do botão', base + 'botao', { max: 30, ph: 'Ir à loja' })}</div>${LINK(base + 'link')}${adv(`<div class="two">${SEL('Aparece no filtro', base + 'cat', catOpts())}${SEL('Alinhamento do texto', base + 'alinhar', ALN)}</div>`)}`;
   if (t === 'parceiro') f = `${T('Título', base + 'titulo')}${T('Descrição', base + 'texto', { area: 1 })}${IMG('Foto', base + 'imagem', 'card', 'Foto horizontal (2:1). Sem foto, o card fica só com texto.')}<div class="two">${T('Texto do botão', base + 'botao', { max: 30, ph: 'Ir à loja' })}${T('Cupom (opcional)', base + 'cupom', { max: 30 })}</div>${LINK(base + 'link')}${adv(`<div class="two">${T('Selo na foto (ex.: R$ 30 OFF)', base + 'selo', { max: 30 })}${SEL('Aparece no filtro', base + 'cat', catOpts())}</div><div class="two">${SEL('Parte da foto em destaque', base + 'posicao', POS)}${SEL('Alinhamento do texto', base + 'alinhar', ALN)}</div>${T('Descrição da foto (para leitores de tela)', base + 'alt', { max: 140 })}<div>${CHK('Card branco (claro)', base + 'claro')}${CHK('Botão na cor de destaque', base + 'destaqueBotao')}</div>`)}`;
   if (t !== 'capa') { const cur = ed.cfg.layout?.pc?.larg?.[c.id] || ''; f += `<label class="f"><span>Formato do card</span><select data-fmt="${esc(c.id)}">${[['', 'Automático'], ['terco', 'Quadrado (até 3 por linha)'], ['meia', 'Quadrado alongado (até 2 por linha)'], ['cheia', 'Horizontal (1 por linha)']].map(([v, l]) => `<option value="${v}" ${cur === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`; }
@@ -997,6 +997,7 @@ async function handleFile(file) {
     }
     setP(ed.cfg, tg.p, ref);
     if (tg.k === 'card') { const b = tg.p.replace(/imagem$/, ''); setP(ed.cfg, b + 'w', w); setP(ed.cfg, b + 'h', h); }
+    if (tg.k === 'cardcel') { const b = tg.p.replace(/imagemCel$/, ''); setP(ed.cfg, b + 'wc', w); setP(ed.cfg, b + 'hc', h); }
     if (tg.k === 'logo') { setP(ed.cfg, 'logo.w', w); setP(ed.cfg, 'logo.h', h); }
     if (tg.k === 'favicon') setP(ed.cfg, 'iconeApple', ref);
     ed.dirty = true; renderForm(); preview(); ptoast('Foto enviada. Clique em Salvar para publicar.');
@@ -1067,7 +1068,8 @@ function onAct(e) {
   }
   if (!c) return;
   if (a === 'pick') { ed.target = { p: b.dataset.p, k: b.dataset.k }; $('#edFile').value = ''; return $('#edFile').click(); }
-  if (a === 'clearimg') { const p = b.dataset.p; setP(c, p, ''); if (p.endsWith('imagem')) { const base = p.replace(/imagem$/, ''); setP(c, base + 'w', ''); setP(c, base + 'h', ''); } renderForm(); return markDirty(); }
+  if (a === 'clearimg') { const p = b.dataset.p; setP(c, p, ''); if (p.endsWith('imagem')) { const base = p.replace(/imagem$/, ''); setP(c, base + 'w', ''); setP(c, base + 'h', ''); }
+    if (p.endsWith('imagemCel')) { const base = p.replace(/imagemCel$/, ''); setP(c, base + 'wc', ''); setP(c, base + 'hc', ''); } renderForm(); return markDirty(); }
   if (a === 'up' || a === 'down') { const j = a === 'up' ? i - 1 : i + 1; if (j < 0 || j >= c.cards.length) return; [c.cards[i], c.cards[j]] = [c.cards[j], c.cards[i]]; renderForm(); return markDirty(); }
   if (a === 'dupcard') { const o = JSON.parse(JSON.stringify(c.cards[i])), id = o.tipo + '-' + rid(); o.id = id; if (o.titulo) o.titulo += ' (cópia)'; c.cards.splice(i + 1, 0, o); ed.open.add(id); renderForm(); return markDirty(); }
   if (a === 'delcard') { if (!confirm('Remover este card?')) return; c.cards.splice(i, 1); renderForm(); return markDirty(); }

@@ -32,6 +32,7 @@ function cleanCard(c, i) {
     cupom: str(c.cupom, 30), link: link(c.link), botao: str(c.botao, 30),
     imagem: imgRef(c.imagem), alt: str(c.alt, 140), posicao: /^[\d.%a-z\s-]{1,30}$/i.test(c.posicao || '') ? c.posicao : undefined,
     alinhar: c.alinhar === 'centro' || c.alinhar === 'direita' ? c.alinhar : undefined,
+    imagemCel: imgRef(c.imagemCel), wc: num(c.wc), hc: num(c.hc),
     w: num(c.w), h: num(c.h),
     claro: c.claro ? true : undefined, destaqueBotao: c.destaqueBotao ? true : undefined
   };

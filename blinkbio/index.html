@@ -144,6 +144,7 @@
   /* Capa */
   .hero { background: var(--card); border: 1px solid var(--line); }
   .hero .img { aspect-ratio: var(--ar, 4 / 3); }
+  .hero .img picture { display: contents; }
   .hero .img::after { background: none; }
   .hero .content { position: static; padding: 18px 18px 20px; }
   .kicker {
@@ -440,7 +441,7 @@
       const id = esc(c.id), cat = c.cat ? ` data-cat="${esc(c.cat)}"` : '';
       if (c.tipo === 'capa') return `
         <article class="card hero${al(c)} reveal" id="hero" data-id="${id}">
-          <div class="img"${c.w && c.h ? ` style="--ar:${+c.w} / ${+c.h}"` : ''}>${img(c, false)}</div>
+          <div class="img"${(c.imagemCel ? c.wc && c.hc : c.w && c.h) ? ` style="--ar:${+(c.imagemCel ? c.wc : c.w)} / ${+(c.imagemCel ? c.hc : c.h)}"` : ''}>${c.imagemCel && c.imagem ? `<picture><source media="(max-width: 759px)" srcset="${esc(asset(c.imagemCel))}"${c.wc ? ` width="${+c.wc}" height="${+c.hc}"` : ''}>${img(c, false)}</picture>` : img(c, false)}</div>
           <div class="content">
             ${c.kicker ? `<span class="kicker" data-f="kicker"${zk(c.id, 'kicker')}>${nl(c.kicker)}</span>` : ''}
             <h2 data-f="titulo"${zk(c.id, 'titulo')}>${nl(c.titulo)}</h2>
