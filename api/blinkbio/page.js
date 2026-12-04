@@ -36,7 +36,16 @@ module.exports = async (req, res) => {
     ogUrl && `<meta data-bb property="og:image" content="${esc(ogUrl)}">`,
     `<meta data-bb property="og:url" content="${esc(`${host}/b/${slug}/`)}">`
   ].filter(Boolean).join('\n');
-  html = html.replace('<title>Carregando…</title>', `<title>${esc(title)}</title>`).replace('<head>', `<head>\n${tags}`);
+  const HX = /^#[0-9a-f]{6}$/i, t = cfg.tema || {}, vars = [];
+  if (HX.test(t.cor)) vars.push(`--orange:${t.cor}`, `--o-rgb:${[1, 3, 5].map(i => parseInt(t.cor.slice(i, i + 2), 16)).join(', ')}`);
+  if (HX.test(t.cor2)) vars.push(`--orange-2:${t.cor2}`);
+  if (HX.test(t.numeros)) vars.push(`--num:${t.numeros}`);
+  if (HX.test(t.fundo)) {
+    const [r, g, b] = [1, 3, 5].map(i => parseInt(t.fundo.slice(i, i + 2), 16));
+    vars.push(`--bg:${t.fundo}`, `--sep:${(0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 > .55 ? 'rgba(0,0,0,.2)' : 'rgba(255,255,255,.1)'}`);
+  }
+  const themeStyle = vars.length ? `<style>:root{${vars.join(';')}}html{background:${HX.test(t.fundo) ? t.fundo : 'transparent'}}</style>\n<script>document.documentElement.classList.add('ready')</script>` : '';
+  html = html.replace('<title>Carregando…</title>', `<title>${esc(title)}</title>`).replace('<head>', `<head>\n${tags}\n${themeStyle}`);
   res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
   return res.status(200).end(html);
 };
