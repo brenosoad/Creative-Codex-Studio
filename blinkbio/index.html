@@ -11,6 +11,7 @@
 <script>document.documentElement.classList.add('js');
 try{var s=(window.BB_SLUG||new URLSearchParams(location.search).get('c')||'').toLowerCase(),c=JSON.parse(localStorage.getItem('bbtheme:'+s)||'null'),r=document.documentElement.style;if(c){for(var k in c)r.setProperty(k,c[k]);document.documentElement.classList.add('ready')}}catch(e){}
 if(/[?&]embed/.test(location.search))document.documentElement.classList.add('ready');
+try{if(/^\/b\//.test(location.pathname)&&/[?&]c=/.test(location.search))history.replaceState(null,'',location.pathname)}catch(e){}
 try{var q=new URLSearchParams(location.search),cc=(q.get('c')||'').toLowerCase();if(cc&&!q.has('embed')&&/^[a-z0-9-]{1,32}$/.test(cc)&&/^\/blinkbio\/?(index\.html)?$/.test(location.pathname)&&location.protocol.indexOf('http')===0&&location.hostname.indexOf('localhost')<0)location.replace('/b/'+cc+'/')}catch(e){}
 setTimeout(function(){document.documentElement.classList.add('ready')},3000);</script>
 <style>html.js:not(.ready){background:var(--bg,#101214)}html.js:not(.ready) body{opacity:0}</style>
@@ -277,6 +278,7 @@ setTimeout(function(){document.documentElement.classList.add('ready')},3000);</s
     .hero .img { position: absolute; inset: 0; aspect-ratio: auto; }
     .hero .img::after { background: linear-gradient(90deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,.22) 42%, transparent 66%); }
     .hero .content { position: absolute; inset: 0 auto 0 0; max-width: 56%; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 40px 44px; }
+    .card.hero[style] .content { color: #fff; }
     .hero h2 { font-size: clamp(40px, 5vw, 62px); max-width: 14ch; text-shadow: 0 2px 14px rgba(0,0,0,.45); }
     .hero .cta { font-size: 16px; padding: 15px 24px; }
     .hero.al-centro .content { inset: 0; max-width: none; align-items: center; }
