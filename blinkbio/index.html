@@ -404,7 +404,7 @@
     meta('name', 'description', cfg.descricao);
     meta('property', 'og:title', cfg.titulo || cfg.nome);
     meta('property', 'og:description', cfg.descricao);
-    if (cfg.og) meta('property', 'og:image', new URL(asset(cfg.og), location.href).href);
+    if (cfg.og) meta('property', 'og:image', new URL(asset(cfg.og), document.baseURI).href);
     const link = (rel, href, extra = {}) => { if (!href) return; const l = document.createElement('link'); l.rel = rel; l.href = href; l.dataset.bb = ''; Object.assign(l, extra); document.head.append(l); };
     link('icon', asset(cfg.favicon || ''), { type: 'image/png' });
     link('apple-touch-icon', asset(cfg.iconeApple || ''));
@@ -517,6 +517,7 @@
     $('#fab-slot').innerHTML = fabC?.texto ? `<a class="fab" id="fab" data-id="${esc(fabC.id || 'fab')}" target="_blank" rel="noopener" aria-label="${esc(fabC.aria || fabC.texto)}" href="${esc(url(fabC.link))}">${esc(fabC.texto)} ${ARROW}</a>` : '';
 
     /* Interações */
+    document.addEventListener('click', e => { if (e.target.closest('a[href="#"]')) e.preventDefault(); }, sig);
     track('page_view', { ref: document.referrer });
     document.addEventListener('click', e => {
       const el = e.target.closest('a, button');
@@ -752,7 +753,7 @@
     parent.postMessage({ type: 'bb-ready' }, location.origin);
     return;
   }
-  const slug = (params.get('c') || document.documentElement.dataset.default || '').toLowerCase();
+  const slug = (window.BB_SLUG || params.get('c') || document.documentElement.dataset.default || '').toLowerCase();
   try {
     if (!/^[a-z0-9-]{1,32}$/.test(slug)) throw 0;
     mount(await loadConfig(slug), slug);

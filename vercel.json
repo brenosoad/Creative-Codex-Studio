@@ -1,6 +1,17 @@
 {
   "trailingSlash": true,
   "functions": {
-    "api/data.js": { "includeFiles": "api/seed.json" }
-  }
+    "api/data.js": {
+      "includeFiles": "api/seed.json"
+    },
+    "api/blinkbio/page.js": {
+      "includeFiles": "blinkbio/{index.html,clients/**}"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/b/:slug/",
+      "destination": "/api/blinkbio/page?c=:slug"
+    }
+  ]
 }

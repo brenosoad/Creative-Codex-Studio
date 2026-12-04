@@ -528,7 +528,7 @@ function fbar() {
     : '<span class="hint">Clique nos gráficos para filtrar · arraste no gráfico de dias para escolher um período</span>';
 }
 
-const pageUrl = () => site ? new URL(`${location.pathname.replace(/painel\/?(index\.html)?$/, '')}?c=${encodeURIComponent(site)}`, location.origin).href : '';
+const pageUrl = () => site ? new URL(`/b/${encodeURIComponent(site)}/`, location.origin).href : '';
 function pageLink() { const u = DEMO ? '' : pageUrl(); $('#openPg').hidden = $('#copyPg').hidden = !u; if (u) $('#openPg').href = u; }
 $('#copyPg').onclick = async () => { const u = pageUrl(); try { await navigator.clipboard.writeText(u); ptoast('Link copiado: ' + u); } catch { prompt('Copie o link:', u); } };
 
@@ -906,7 +906,7 @@ function renderForm() {
     ${ed.src === 'editor' ? SEC('acesso', 'Acesso do cliente', `<p class="mut" style="margin:0 0 10px">O cliente entra em <b>${esc(location.origin)}${esc(location.pathname)}</b> com esta chave e vê só os resultados dele.</p>${ed.ckey ? `<div class="two" style="grid-template-columns:minmax(0,1fr) auto"><input type="text" readonly id="ckey" value="${esc(ed.ckey)}" style="background:var(--card);color:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;min-width:0"><button type="button" class="btn sm" data-act="copykey">Copiar</button></div>` : '<p class="mut" style="margin:0 0 10px">Nenhuma chave criada.</p>'}<div style="margin-top:10px"><button type="button" class="btn sm" data-act="genkey">${ed.ckey ? 'Gerar nova chave' : 'Gerar chave'}</button></div>${ed.ckey ? '<small class="mut">Gerar nova chave desativa a anterior.</small>' : ''}`) : ''}
     <div class="savebar"><div class="l"><button type="button" class="btn pri" data-act="save">Salvar e publicar</button><button type="button" class="btn" data-act="copylink">Copiar link</button></div>${ed.src === 'novo' ? '' : '<button type="button" class="btn danger" data-act="delclient">Excluir</button>'}</div>`;
   scrollTo(0, y);
-  const o = $('#edOpen'); o.hidden = false; o.href = `${SITE_BASE}?c=${ed.slug}`;
+  const o = $('#edOpen'); o.hidden = false; o.href = `/b/${ed.slug}/`;
 }
 
 /* ---- lista e abertura ---- */
@@ -933,7 +933,7 @@ function drawGrid() {
     const ini = c.nome.trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
     return `<article class="ccard" data-act="open" data-s="${esc(c.slug)}"><div class="cc-h"><div class="cc-av" style="background-color:${esc(cf.tema?.fundo || '#17142B')};${u ? `background-image:url('${esc(u)}')` : `background-color:${esc(cf.tema?.cor || '#4B32D9')}`}">${u ? '' : esc(ini)}</div><div style="min-width:0"><b>${esc(c.nome)}</b><small>/${esc(c.slug)} · ${c.src === 'arquivo' ? 'arquivo' : 'editor'}</small></div></div>
       <div class="cc-st"><div><span>Visitas</span><b>${nf(v)}</b></div><div><span>Cliques</span><b>${nf(k)}</b></div><div><span>CTR</span><b>${v ? (k / v * 100).toFixed(1).replace('.', ',') + '%' : '–'}</b></div></div>
-      <div class="cc-act"><button type="button" class="btn sm pri" data-act="open" data-s="${esc(c.slug)}">Editar</button><a class="btn sm" href="${esc(SITE_BASE)}?c=${esc(c.slug)}" target="_blank" rel="noopener">Abrir ↗</a><button type="button" class="btn sm" data-act="glink" data-s="${esc(c.slug)}">Copiar link</button></div></article>`;
+      <div class="cc-act"><button type="button" class="btn sm pri" data-act="open" data-s="${esc(c.slug)}">Editar</button><a class="btn sm" href="/b/${esc(c.slug)}/" target="_blank" rel="noopener">Abrir ↗</a><button type="button" class="btn sm" data-act="glink" data-s="${esc(c.slug)}">Copiar link</button></div></article>`;
   }).join('') || `<p class="empty" style="grid-column:1/-1">${ed.list.length ? 'Nenhum cliente encontrado.' : 'Nenhum cliente ainda. Crie o primeiro.'}</p>`;
 }
 function syncView() {
@@ -961,7 +961,7 @@ async function openClient(slug) {
 function renderNew() {
   if (!okLeave()) return;
   Object.assign(ed, { slug: '', cfg: null, dirty: false, creating: true }); drawList(); $('#edOpen').hidden = true;
-  $('#edForm').innerHTML = `<h2 style="font-size:15px;color:#fff;letter-spacing:0;text-transform:none;margin-bottom:14px">Novo cliente</h2><div class="ed-body" style="padding:0"><div class="f"><span>Modelo</span><div id="nwMods" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">${Object.entries(MODELOS).map(([k, m], i) => `<button type="button" class="btn sm${i ? '' : ' pri'}" data-mod="${k}">${m.n}</button>`).join('')}<button type="button" class="btn sm" data-mod="">Em branco</button></div></div><label class="f"><span>Nome do cliente</span><input type="text" id="nwNome" maxlength="80" placeholder="Academia Forte"></label><label class="f"><span>Endereço (slug)</span><input type="text" id="nwSlug" maxlength="32" placeholder="academia-forte"><small>Ficará em <b>${esc(location.origin + SITE_BASE)}?c=<span id="nwPrev">…</span></b></small></label><div><button type="button" class="btn pri" data-act="create">Criar cliente</button></div></div>`;
+  $('#edForm').innerHTML = `<h2 style="font-size:15px;color:#fff;letter-spacing:0;text-transform:none;margin-bottom:14px">Novo cliente</h2><div class="ed-body" style="padding:0"><div class="f"><span>Modelo</span><div id="nwMods" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">${Object.entries(MODELOS).map(([k, m], i) => `<button type="button" class="btn sm${i ? '' : ' pri'}" data-mod="${k}">${m.n}</button>`).join('')}<button type="button" class="btn sm" data-mod="">Em branco</button></div></div><label class="f"><span>Nome do cliente</span><input type="text" id="nwNome" maxlength="80" placeholder="Academia Forte"></label><label class="f"><span>Endereço (slug)</span><input type="text" id="nwSlug" maxlength="32" placeholder="academia-forte"><small>Ficará em <b>${esc(location.origin)}/b/<span id="nwPrev">…</span>/</b></small></label><div><button type="button" class="btn pri" data-act="create">Criar cliente</button></div></div>`;
   ed.mod = 'geral';
   $('#nwMods').addEventListener('click', e => { const b = e.target.closest('[data-mod]'); if (!b) return; ed.mod = b.dataset.mod; $('#nwMods').querySelectorAll('button').forEach(x => x.classList.toggle('pri', x === b)); });
   $('#nwNome').addEventListener('input', e => { const s = $('#nwSlug'); if (!s.dataset.m) { s.value = slugify(e.target.value); $('#nwPrev').textContent = s.value; } });
@@ -1057,7 +1057,7 @@ function onAct(e) {
   const a = b.dataset.act, i = +b.dataset.i, c = ed.cfg;
   if (b.closest('summary')) e.preventDefault();
   if (e.target.closest('a[href]')) return;
-  if (a === 'glink') { e.stopPropagation(); return navigator.clipboard.writeText(`${location.origin}${SITE_BASE}?c=${b.dataset.s}`).then(() => ptoast('Link copiado.'), () => ptoast('Não consegui copiar.', true)); }
+  if (a === 'glink') { e.stopPropagation(); return navigator.clipboard.writeText(`${location.origin}/b/${b.dataset.s}/`).then(() => ptoast('Link copiado.'), () => ptoast('Não consegui copiar.', true)); }
   if (a === 'open') return openClient(b.dataset.s);
   if (a === 'create') {
     const nome = $('#nwNome').value.trim(), slug = $('#nwSlug').value;
@@ -1092,7 +1092,7 @@ function onAct(e) {
     return fetch(`${EAPI}/clients?c=${ed.slug}&action=key`, { method: 'POST', headers: { 'X-Key': key } }).then(r => r.ok ? r.json() : Promise.reject()).then(j => { ed.ckey = j.key; ed.sec.add('acesso'); renderForm(); ptoast('Chave gerada.'); }, () => ptoast('Não consegui gerar a chave.', true));
   }
   if (a === 'copykey') return navigator.clipboard.writeText(ed.ckey).then(() => ptoast('Chave copiada.'), () => ptoast('Não consegui copiar.', true));
-  if (a === 'copylink') return navigator.clipboard.writeText(`${location.origin}${SITE_BASE}?c=${ed.slug}`).then(() => ptoast('Link copiado.'), () => ptoast('Não consegui copiar.', true));
+  if (a === 'copylink') return navigator.clipboard.writeText(`${location.origin}/b/${ed.slug}/`).then(() => ptoast('Link copiado.'), () => ptoast('Não consegui copiar.', true));
 }
 edForm.addEventListener('click', onAct);
 $('#edList').addEventListener('click', onAct);

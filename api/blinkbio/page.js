@@ -1,0 +1,42 @@
+const fs = require('fs');
+const path = require('path');
+const { pipeline } = require('./_redis');
+
+const SLUG = /^[a-z0-9-]{1,32}$/;
+const esc = v => String(v ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const read = p => fs.readFileSync(path.join(process.cwd(), p), 'utf8');
+
+module.exports = async (req, res) => {
+  const slug = String(req.query.c || '').toLowerCase();
+  let html;
+  try { html = read('blinkbio/index.html'); } catch { return res.status(500).end('Erro ao carregar a página.'); }
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  if (!SLUG.test(slug)) return res.status(404).end(html);
+
+  let cfg = null;
+  try {
+    const [v] = await pipeline([['GET', `bbcfg:${slug}`]]);
+    if (v) cfg = typeof v === 'string' ? JSON.parse(v) : v;
+  } catch {}
+  if (!cfg) { try { cfg = JSON.parse(read(`blinkbio/clients/${slug}/config.json`)); } catch {} }
+  if (!cfg) return res.status(404).end(html.replace('<head>', `<head>\n<base href="/blinkbio/">\n<script>window.BB_SLUG=${JSON.stringify(slug)}</script>`));
+
+  const host = `https://${req.headers['x-forwarded-host'] || req.headers.host || 'www.creativecodex.com.br'}`;
+  const og = String(cfg.og || '');
+  const ogUrl = !og ? '' : /^img:/.test(og) ? `${host}/api/blinkbio/img?c=${slug}&f=${encodeURIComponent(og.slice(4))}`
+    : /^https?:\/\//.test(og) ? og : og.startsWith('/') ? host + og : `${host}/blinkbio/clients/${slug}/${og}`;
+  const title = String(cfg.titulo || cfg.nome || 'BlinkBio');
+  const desc = String(cfg.descricao || '');
+  const tags = [
+    `<base href="/blinkbio/">`,
+    `<script>window.BB_SLUG=${JSON.stringify(slug).replace(/</g, '\\u003c')}</script>`,
+    desc && `<meta data-bb name="description" content="${esc(desc)}">`,
+    `<meta data-bb property="og:title" content="${esc(title)}">`,
+    desc && `<meta data-bb property="og:description" content="${esc(desc)}">`,
+    ogUrl && `<meta data-bb property="og:image" content="${esc(ogUrl)}">`,
+    `<meta data-bb property="og:url" content="${esc(`${host}/b/${slug}/`)}">`
+  ].filter(Boolean).join('\n');
+  html = html.replace('<title>Carregando…</title>', `<title>${esc(title)}</title>`).replace('<head>', `<head>\n${tags}`);
+  res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+  return res.status(200).end(html);
+};
