@@ -43,7 +43,7 @@ module.exports = async (req, res) => {
   if (HX.test(t.fundo)) {
     const [r, g, b] = [1, 3, 5].map(i => parseInt(t.fundo.slice(i, i + 2), 16));
     const light = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 > .55;
-    vars.push(`--bg:${t.fundo}`, `--sep:${light ? 'rgba(0,0,0,.2)' : 'rgba(255,255,255,.1)'}`, `--page-ink:${light ? '#111111' : '#ffffff'}`);
+    vars.push(`--bg:${t.fundo}`, `--sep:${light ? 'rgba(0,0,0,.32)' : 'rgba(255,255,255,.1)'}`, `--page-ink:${light ? '#111111' : '#ffffff'}`, `--page-mut:${light ? '#3d3d3d' : '#8a8a8a'}`);
   }
   const themeStyle = vars.length ? `<style>:root{${vars.join(';')}}</style>\n<script>document.documentElement.classList.add('ready')</script>` : '';
   html = html.replace('<title>Carregando…</title>', `<title>${esc(title)}</title>`).replace('<head>', `<head>\n${tags}\n${themeStyle}`);
