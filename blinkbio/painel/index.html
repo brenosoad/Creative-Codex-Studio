@@ -333,6 +333,7 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
 .rk { border: 1px solid #e3e3e8; border-radius: 10px; padding: 12px; }
 .rk span { display: block; font-size: 11px; color: #666; }
 .rk b { display: block; font-size: 24px; margin: 4px 0 2px; color: #161616; }
+.rk b .rk-t { display: block; color: #161616; font-size: 15px; line-height: 1.25; margin: 2px 0 4px; }
 .rk small { font-size: 10.5px; color: #666; }
 .rg { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .rp-paper table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
@@ -879,7 +880,7 @@ function repHTML() {
   const topRows = d.top.length ? d.top.map(([id, n]) => `<tr><td>${esc(cardName(REP.slug, id))}</td><td>${rn(n)}</td><td>${Math.round(n / totClk * 100)}%</td></tr>`).join('') : '<tr><td colspan="3">Sem cliques no período.</td></tr>';
   const refRows = d.ref.length ? d.ref.slice(0, 5).map(([id, n]) => `<tr><td>${esc(NR[id] || id)}</td><td>${rn(n)}</td><td>${Math.round(n / totRef * 100)}%</td></tr>`).join('') : '<tr><td colspan="3">Sem dados.</td></tr>';
   return `<div class="rp-head"><img src="../assets/logo.png" alt="BlinkBio" height="34"><div><h1>Relatório de resultados</h1><p>${esc(repName(REP.slug))} · ${per} (${REP.d} dias)</p></div></div>
-  <div class="rks">${kpi('Visitas', rn(cur.v), repDelta(cur.v, prev.v))}${kpi('Cliques nos links', rn(cur.c), repDelta(cur.c, prev.c))}${kpi('Taxa de clique', ctr.toFixed(1).replace('.', ',') + '%', pctr ? repDelta(ctr, pctr) : '')}${kpi('Cupons copiados', rn(cur.k), repDelta(cur.k, prev.k))}</div>
+  <div class="rks">${kpi('Visitas', rn(cur.v), repDelta(cur.v, prev.v))}${kpi('Cliques nos links', rn(cur.c), repDelta(cur.c, prev.c))}${kpi('Taxa de clique', ctr.toFixed(1).replace('.', ',') + '%', pctr ? repDelta(ctr, pctr) : '')}${cur.k > 0 ? kpi('Cupons copiados', rn(cur.k), repDelta(cur.k, prev.k)) : kpi('Link mais clicado', d.top[0] ? `<span class="rk-t">${esc(cardName(REP.slug, d.top[0][0]))}</span>` : '-', d.top[0] ? rn(d.top[0][1]) + ' cliques' : '')}</div>
   <h2>Visitas e cliques por dia <i class="lg"><u style="background:#6A55F0"></u>Visitas <u style="background:#F5A623"></u>Cliques</i></h2>${repChart(d.daily)}
   <div class="rg"><div><h2>Links mais clicados</h2><table><tr><th>Link</th><th>Cliques</th><th>%</th></tr>${topRows}</table></div><div><h2>De onde vêm as visitas</h2><table><tr><th>Origem</th><th>Visitas</th><th>%</th></tr>${refRows}</table></div></div>
   <div class="rg"><div><h2>Dispositivo</h2><p>${Math.round((d.dev.celular || 0) / dv * 100)}% pelo celular · ${Math.round((d.dev.computador || 0) / dv * 100)}% pelo computador</p></div><div><h2>Destaques</h2><p>${d.best.v > 0 ? `Melhor dia: ${WDL[wdOf(d.best.day)]}, ${fd(d.best.day)} (${rn(d.best.v)} visitas).` : ''}${d.hr ? ` Horário de pico: ${d.hr[0]}h.` : ''}</p></div></div>
@@ -888,7 +889,7 @@ function repHTML() {
 function repText() {
   const d = repData(REP.slug, REP.d), { cur, prev } = d, ctr = cur.v ? cur.c / cur.v * 100 : 0;
   const top = d.top.slice(0, 3).map(([id, n], i) => `${i + 1}. ${cardName(REP.slug, id)} (${rn(n)} cliques)`).join('\n');
-  return [`*Relatório BlinkBio · ${repName(REP.slug)}*`, `Período: ${fd(d.from)} a ${fd(d.to)} (${REP.d} dias)`, '', `Visitas: ${rn(cur.v)} (${repDelta(cur.v, prev.v)})`, `Cliques nos links: ${rn(cur.c)} (${repDelta(cur.c, prev.c)})`, `Taxa de clique: ${ctr.toFixed(1).replace('.', ',')}%`, `Cupons copiados: ${rn(cur.k)}`, top && '', top && '*Links mais clicados*', top, '', 'Qualquer dúvida, é só chamar.'].filter(x => x !== false && x !== undefined && x !== null).join('\n');
+  return [`*Relatório BlinkBio · ${repName(REP.slug)}*`, `Período: ${fd(d.from)} a ${fd(d.to)} (${REP.d} dias)`, '', `Visitas: ${rn(cur.v)} (${repDelta(cur.v, prev.v)})`, `Cliques nos links: ${rn(cur.c)} (${repDelta(cur.c, prev.c)})`, `Taxa de clique: ${ctr.toFixed(1).replace('.', ',')}%`, cur.k > 0 ? `Cupons copiados: ${rn(cur.k)}` : (d.top[0] ? `Link mais clicado: ${cardName(REP.slug, d.top[0][0])} (${rn(d.top[0][1])} cliques)` : false), top && '', top && '*Links mais clicados*', top, '', 'Qualquer dúvida, é só chamar.'].filter(x => x !== false && x !== undefined && x !== null).join('\n');
 }
 function paintReport() {
   $('#repBody').innerHTML = repHTML();
