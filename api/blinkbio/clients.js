@@ -94,6 +94,9 @@ function clean(c) {
   };
 }
 
+const TTL = 7 * 24 * 3600;
+const tk = (slug, k) => `bbtrash:${slug}:${k}`;
+
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   const slug = String(req.query.c || '');
@@ -105,7 +108,26 @@ module.exports = async (req, res) => {
       const cfgs = slugs.length ? await pipeline(slugs.map(s => ['GET', `bbcfg:${s}`])) : [];
       return res.status(200).json({ clients: slugs.map((s, i) => { let n = s; try { n = JSON.parse(cfgs[i]).nome || s; } catch {} return { slug: s, nome: n }; }) });
     }
+    if (req.method === 'GET' && req.query.trash) {
+      if (!isAdmin(req)) return res.status(401).json({ error: 'unauthorized' });
+      const [mk] = await pipeline([['KEYS', 'bbtrashmeta:*']]);
+      const vals = mk.length ? await pipeline([...mk.map(k => ['GET', k]), ...mk.map(k => ['TTL', k])]) : [];
+      const items = mk.map((k, i) => { try { const m = JSON.parse(vals[i]); return { slug: k.slice(12), nome: m.nome || k.slice(12), at: m.at, ttl: vals[mk.length + i] }; } catch { return null; } }).filter(Boolean).sort((a, b) => b.at - a.at);
+      return res.status(200).json({ items });
+    }
     if (!SLUG.test(slug)) return res.status(400).json({ error: 'slug' });
+
+    if (req.method === 'POST' && req.query.action === 'restore') {
+      if (!isAdmin(req)) return res.status(401).json({ error: 'unauthorized' });
+      const [mv] = await pipeline([['GET', `bbtrashmeta:${slug}`]]);
+      if (!mv) return res.status(404).json({ error: 'not_found' });
+      const [taken] = await pipeline([['EXISTS', `bbcfg:${slug}`]]);
+      if (taken) return res.status(409).json({ error: 'slug_em_uso' });
+      let meta; try { meta = JSON.parse(mv); } catch { return res.status(500).json({ error: 'meta' }); }
+      const keys = (Array.isArray(meta.keys) ? meta.keys : []).filter(k => typeof k === 'string');
+      await pipeline([...keys.flatMap(k => [['RENAME', tk(slug, k), k], ['PERSIST', k]]), ['SADD', 'bbidx:clients', slug], ['DEL', `bbtrashmeta:${slug}`]]);
+      return res.status(200).json({ ok: true });
+    }
 
     if (req.query.action === 'key') {
       if (!isAdmin(req)) return res.status(401).json({ error: 'unauthorized' });
@@ -137,10 +159,18 @@ module.exports = async (req, res) => {
       return res.status(200).json({ ok: true, cfg });
     }
     if (req.method === 'DELETE') {
-      const [imgs] = await pipeline([['KEYS', `bbimg:${slug}:*`]]);
-      const [cur] = await pipeline([['GET', `bbkey:${slug}`]]);
-      await pipeline([['DEL', `bbcfg:${slug}`], ['SREM', 'bbidx:clients', slug], ['DEL', `bbkey:${slug}`], ['DEL', `bbfin:${slug}`], ...(cur ? [['DEL', `bbkeyidx:${cur}`]] : []), ...imgs.map(k => ['DEL', k])]);
-      return res.status(200).json({ ok: true });
+      const [imgs, stats, cur] = await Promise.all([pipeline([['KEYS', `bbimg:${slug}:*`]]), pipeline([['KEYS', `bb:${slug}:*`]]), pipeline([['GET', `bbkey:${slug}`]])]).then(r => [r[0][0], r[1][0], r[2][0]]);
+      const own = [`bbcfg:${slug}`, `bbkey:${slug}`, `bbfin:${slug}`, ...(cur ? [`bbkeyidx:${cur}`] : []), ...imgs, ...stats];
+      const ex = await pipeline(own.map(k => ['EXISTS', k]));
+      const keys = own.filter((k, i) => ex[i]);
+      if (!keys.includes(`bbcfg:${slug}`)) return res.status(404).json({ error: 'not_found' });
+      let nome = slug; try { nome = JSON.parse((await pipeline([['GET', `bbcfg:${slug}`]]))[0]).nome || slug; } catch {}
+      await pipeline([
+        ...keys.flatMap(k => [['RENAME', k, tk(slug, k)], ['EXPIRE', tk(slug, k), TTL]]),
+        ['SET', `bbtrashmeta:${slug}`, JSON.stringify({ nome, at: Date.now(), keys }), 'EX', TTL],
+        ['SREM', 'bbidx:clients', slug]
+      ]);
+      return res.status(200).json({ ok: true, restoravelAte: Date.now() + TTL * 1000 });
     }
     res.status(405).end();
   } catch {
