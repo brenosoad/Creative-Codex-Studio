@@ -321,10 +321,12 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
 #rep[hidden] { display: none; }
 .rp-bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 16px; background: #0d0b1a; border-bottom: 1px solid rgba(255,255,255,.1); }
 .rp-paper { background: #fff; color: #161616; max-width: 780px; margin: 18px auto; padding: 34px 38px; border-radius: 10px; font-size: 14px; }
-.rp-head { display: flex; align-items: center; gap: 16px; padding-bottom: 18px; border-bottom: 2px solid #6A55F0; margin-bottom: 20px; }
+.rp-head { display: flex; align-items: center; gap: 16px; padding-bottom: 18px; border-bottom: 2px solid var(--rc, #6A55F0); margin-bottom: 20px; }
 .rp-head h1 { font-size: 20px; line-height: 1.25; margin: 0; letter-spacing: 0; text-transform: none; color: #161616; }
 .rp-head > div { min-width: 0; }
-.rp-head img { flex: none; }
+.rp-logo { flex: none; display: grid; place-items: center; border-radius: 12px; padding: 8px 12px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.rp-logo img { display: block; height: 44px; width: auto; max-width: 150px; object-fit: contain; }
+.rp-paper svg, .rp-paper u { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .rp-head p { color: #555; margin-top: 2px; }
 .rp-paper h2 { font-size: 13px; letter-spacing: 0; text-transform: none; color: #161616; margin: 22px 0 8px; display: flex; gap: 10px; align-items: center; }
 .rp-paper .lg { font-style: normal; font-weight: 400; color: #666; font-size: 11px; margin-left: auto; display: inline-flex; align-items: center; gap: 4px; }
@@ -341,7 +343,10 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
 .rp-paper td { padding: 6px 4px; border-bottom: 1px solid #eee; }
 .rp-paper th:not(:first-child), .rp-paper td:not(:first-child) { text-align: right; }
 .rp-paper p { line-height: 1.5; color: #333; }
-.rfoot { margin-top: 26px; font-size: 11px; color: #888 !important; text-align: center; }
+.rfoot { margin-top: 26px; font-size: 11px; color: #888 !important; display: flex; gap: 10px; align-items: center; justify-content: center; }
+.rp-paper th { border-bottom-color: var(--rc, #ddd) !important; }
+.rk b { color: var(--rc, #161616) !important; }
+.rp-paper h2 { border-left: 3px solid var(--rc, #6A55F0); padding-left: 8px; }
 @media (max-width: 640px) { .rp-paper { padding: 22px 16px; margin: 10px; } .rks { grid-template-columns: 1fr 1fr; } .rg { grid-template-columns: 1fr; } }
 @media print {
   body.rep-open > *:not(#rep) { display: none !important; }
@@ -865,10 +870,12 @@ function repData(s, d) {
 }
 const repPct = (a, b) => (b ? Math.round((a - b) / b * 100) : null);
 const repDelta = (a, b) => { const p = repPct(a, b); return p === null ? (a ? 'novo' : 'sem dados') : (p > 0 ? '▲ ' : p < 0 ? '▼ ' : '● ') + Math.abs(p) + '% vs período anterior'; };
+const HEXR = /^#[0-9a-f]{6}$/i;
+const repAccent = s => { const c = conf[s]?.tema?.cor; return HEXR.test(c) ? c : '#6A55F0'; };
 const repName = s => conf[s]?.nome || ed.list.find(c => c.slug === s)?.nome || s;
-function repChart(daily) {
+function repChart(daily, ac) {
   const W = 680, H = 150, pad = 22, mx = Math.max(1, ...daily.map(x => x.v)), bw = (W - pad) / daily.length;
-  const bars = daily.map((x, i) => { const h = Math.max(1, x.v / mx * (H - 26)), ch = x.c / mx * (H - 26); return `<rect x="${pad + i * bw + bw * .12}" y="${H - 16 - h}" width="${bw * .76}" height="${h}" rx="2" fill="#6A55F0"/><rect x="${pad + i * bw + bw * .12}" y="${H - 16 - ch}" width="${bw * .76}" height="${ch}" rx="2" fill="#F5A623"/>`; }).join('');
+  const bars = daily.map((x, i) => { const h = Math.max(1, x.v / mx * (H - 26)), ch = x.c / mx * (H - 26); return `<rect x="${pad + i * bw + bw * .12}" y="${H - 16 - h}" width="${bw * .76}" height="${h}" rx="2" fill="${ac}" fill-opacity=".35"/><rect x="${pad + i * bw + bw * .12}" y="${H - 16 - ch}" width="${bw * .76}" height="${ch}" rx="2" fill="${ac}"/>`; }).join('');
   const lab = daily.map((x, i) => (daily.length <= 15 || i % 5 === 0 || i === daily.length - 1) ? `<text x="${pad + i * bw + bw / 2}" y="${H - 3}" text-anchor="middle" font-size="9" fill="#777">${fd(x.day)}</text>` : '').join('');
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Visitas e cliques por dia"><text x="0" y="10" font-size="9" fill="#777">${rn(mx)}</text><line x1="${pad}" y1="${H - 16}" x2="${W}" y2="${H - 16}" stroke="#ddd"/>${bars}${lab}</svg>`;
 }
@@ -879,12 +886,14 @@ function repHTML() {
   const totRef = d.ref.reduce((a, x) => a + x[1], 0) || 1, totClk = d.top.reduce((a, x) => a + x[1], 0) || 1, dv = (d.dev.celular || 0) + (d.dev.computador || 0) || 1;
   const topRows = d.top.length ? d.top.map(([id, n]) => `<tr><td>${esc(cardName(REP.slug, id))}</td><td>${rn(n)}</td><td>${Math.round(n / totClk * 100)}%</td></tr>`).join('') : '<tr><td colspan="3">Sem cliques no período.</td></tr>';
   const refRows = d.ref.length ? d.ref.slice(0, 5).map(([id, n]) => `<tr><td>${esc(NR[id] || id)}</td><td>${rn(n)}</td><td>${Math.round(n / totRef * 100)}%</td></tr>`).join('') : '<tr><td colspan="3">Sem dados.</td></tr>';
-  return `<div class="rp-head"><img src="../assets/logo.png" alt="BlinkBio" height="34"><div><h1>Relatório de resultados</h1><p>${esc(repName(REP.slug))} · ${per} (${REP.d} dias)</p></div></div>
+  const cf = conf[REP.slug] || {}, ac = repAccent(REP.slug), fu = HEXR.test(cf.tema?.fundo) ? cf.tema.fundo : '#111111';
+  const logo = cf.logo?.arquivo ? `<span class="rp-logo" style="background:${fu}"><img src="${esc(imgFor(REP.slug, cf.logo.arquivo))}" alt="${esc(repName(REP.slug))}" onerror="this.parentNode.hidden=true"></span>` : '';
+  return `<div class="rp-paper-in" style="--rc:${ac}"><div class="rp-head">${logo}<div><h1>Relatório de resultados</h1><p>${esc(repName(REP.slug))} · ${per} (${REP.d} dias)</p></div></div>
   <div class="rks">${kpi('Visitas', rn(cur.v), repDelta(cur.v, prev.v))}${kpi('Cliques nos links', rn(cur.c), repDelta(cur.c, prev.c))}${kpi('Taxa de clique', ctr.toFixed(1).replace('.', ',') + '%', pctr ? repDelta(ctr, pctr) : '')}${cur.k > 0 ? kpi('Cupons copiados', rn(cur.k), repDelta(cur.k, prev.k)) : kpi('Link mais clicado', d.top[0] ? `<span class="rk-t">${esc(cardName(REP.slug, d.top[0][0]))}</span>` : '-', d.top[0] ? rn(d.top[0][1]) + ' cliques' : '')}</div>
-  <h2>Visitas e cliques por dia <i class="lg"><u style="background:#6A55F0"></u>Visitas <u style="background:#F5A623"></u>Cliques</i></h2>${repChart(d.daily)}
+  <h2>Visitas e cliques por dia <i class="lg"><u style="background:${ac};opacity:.35"></u>Visitas <u style="background:${ac}"></u>Cliques</i></h2>${repChart(d.daily, ac)}
   <div class="rg"><div><h2>Links mais clicados</h2><table><tr><th>Link</th><th>Cliques</th><th>%</th></tr>${topRows}</table></div><div><h2>De onde vêm as visitas</h2><table><tr><th>Origem</th><th>Visitas</th><th>%</th></tr>${refRows}</table></div></div>
   <div class="rg"><div><h2>Dispositivo</h2><p>${Math.round((d.dev.celular || 0) / dv * 100)}% pelo celular · ${Math.round((d.dev.computador || 0) / dv * 100)}% pelo computador</p></div><div><h2>Destaques</h2><p>${d.best.v > 0 ? `Melhor dia: ${WDL[wdOf(d.best.day)]}, ${fd(d.best.day)} (${rn(d.best.v)} visitas).` : ''}${d.hr ? ` Horário de pico: ${d.hr[0]}h.` : ''}</p></div></div>
-  <p class="rfoot">Relatório gerado em ${new Date().toLocaleDateString('pt-BR')} · BlinkBio by Creative Codex</p>`;
+  <p class="rfoot"><img src="../assets/logo.png" alt="BlinkBio" height="18"><span>Relatório gerado em ${new Date().toLocaleDateString('pt-BR')} · BlinkBio by Creative Codex</span></p></div>`;
 }
 function repText() {
   const d = repData(REP.slug, REP.d), { cur, prev } = d, ctr = cur.v ? cur.c / cur.v * 100 : 0;
