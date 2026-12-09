@@ -343,12 +343,19 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
 .rp-paper td { padding: 6px 4px; border-bottom: 1px solid #eee; }
 .rp-paper th:not(:first-child), .rp-paper td:not(:first-child) { text-align: right; }
 .rp-paper p { line-height: 1.5; color: #333; }
+.rdv { height: 12px; border-radius: 99px; background: #e4e4ea; overflow: hidden; margin: 4px 0 8px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.rdv i { display: block; height: 100%; background: var(--rc, #6A55F0); border-radius: 99px; }
+.rdl { display: flex; justify-content: space-between; font-size: 13px; color: #444; }
+.rdl b { color: #161616; font-size: 15px; }
+.rdd { margin: 0; display: grid; gap: 6px; }
+.rdd > div { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px solid #eee; padding-bottom: 5px; }
+.rdd dt { color: #666; font-size: 12.5px; }
+.rdd dd { margin: 0; text-align: right; font-weight: 600; color: #161616; }
+.rdd small { display: block; font-weight: 400; color: #666; font-size: 11.5px; }
 .rsum { font-size: 15px; line-height: 1.45; margin: 0 0 12px; color: #161616 !important; }
 .rlow { font-size: 12px; color: #8a5a00 !important; background: #fff6e0; border-radius: 8px; padding: 6px 10px; margin: 0 0 12px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .rk em { font-style: normal; font-weight: 600; }
 .rk em.up { color: #15803d; } .rk em.dn { color: #b91c1c; }
-.rnote { width: 100%; font: inherit; font-size: 13px; padding: 10px; border: 1px dashed #bbb; border-radius: 8px; resize: vertical; color: #161616; background: #fafafa; }
-.rnote-print { display: none; }
 .rfoot { margin-top: 26px; font-size: 11px; color: #888 !important; display: flex; gap: 10px; align-items: center; justify-content: center; }
 .rp-paper th { border-bottom-color: var(--rc, #ddd) !important; }
 .rk b { color: var(--rc, #161616) !important; }
@@ -359,9 +366,6 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
   body.rep-open { background: #fff !important; }
   #rep { position: static; background: #fff; overflow: visible; padding: 0; }
   .rp-bar { display: none !important; }
-  .rnote { display: none; }
-  .rnote-print { display: block; white-space: normal; border-left: 3px solid var(--rc, #6A55F0); padding-left: 10px; }
-  .rnote-wrap:has(.rnote-print:empty) { display: none; }
   .rp-paper { margin: 0; padding: 0; max-width: none; border-radius: 0; }
   @page { margin: 10mm 12mm; }
   .rp-paper { font-size: 13px; }
@@ -887,7 +891,6 @@ const repDelta = (a, b) => { const p = repPct(a, b); return p === null ? (a ? 'n
 const HEXR = /^#[0-9a-f]{6}$/i;
 const repAccent = s => { const c = conf[s]?.tema?.cor; return HEXR.test(c) ? c : '#6A55F0'; };
 const repDeltaH = (a, b) => { const p = repPct(a, b), t = repDelta(a, b); return p === null || p === 0 ? t : `<em class="${p > 0 ? 'up' : 'dn'}">${t}</em>`; };
-const REPN = {};
 const repOrg = n => ({ Direto: 'Digitou o link', Outros: 'Outras origens' }[n] || n);
 const repName = s => conf[s]?.nome || ed.list.find(c => c.slug === s)?.nome || s;
 function repChart(daily, ac) {
@@ -903,6 +906,7 @@ function repHTML() {
   const summ = d.hasData ? `Sua página teve <b>${rn(cur.v)} visitas</b> e <b>${rn(cur.c)} cliques nos links</b>${cmp}.` : 'Ainda não há visitas registradas neste período.';
   const kpi = (l, v, dl) => `<div class="rk"><span>${l}</span><b>${v}</b><small>${dl}</small></div>`;
   const totRef = d.ref.reduce((a, x) => a + x[1], 0) || 1, totClk = d.top.reduce((a, x) => a + x[1], 0) || 1, dv = (d.dev.celular || 0) + (d.dev.computador || 0) || 1;
+  const cel = Math.round((d.dev.celular || 0) / dv * 100);
   const topRows = d.top.length ? d.top.map(([id, n]) => `<tr><td>${esc(cardName(REP.slug, id))}</td><td>${rn(n)}</td><td>${Math.round(n / totClk * 100)}%</td></tr>`).join('') : '<tr><td colspan="3">Sem cliques no período.</td></tr>';
   const refRows = d.ref.length ? d.ref.slice(0, 5).map(([id, n]) => `<tr><td>${esc(repOrg(NR[id] || id))}</td><td>${rn(n)}</td><td>${Math.round(n / totRef * 100)}%</td></tr>`).join('') : '<tr><td colspan="3">Sem dados.</td></tr>';
   const cf = conf[REP.slug] || {}, ac = repAccent(REP.slug), fu = HEXR.test(cf.tema?.fundo) ? cf.tema.fundo : '#111111';
@@ -912,16 +916,14 @@ function repHTML() {
   <div class="rks">${kpi('Visitas', rn(cur.v), repDeltaH(cur.v, prev.v))}${kpi('Cliques nos links', rn(cur.c), repDeltaH(cur.c, prev.c))}${kpi('Taxa de clique', ctr.toFixed(1).replace('.', ',') + '%', pctr ? repDeltaH(ctr, pctr) : '')}${cur.k > 0 ? kpi('Cupons copiados', rn(cur.k), repDeltaH(cur.k, prev.k)) : kpi('Link mais clicado', d.top[0] ? `<span class="rk-t">${esc(cardName(REP.slug, d.top[0][0]))}</span>` : '-', d.top[0] ? rn(d.top[0][1]) + ' cliques' : '')}</div>
   <h2>Visitas e cliques por dia <i class="lg"><u style="background:${ac};opacity:.35"></u>Visitas <u style="background:${ac}"></u>Cliques</i></h2>${repChart(d.daily, ac)}
   <div class="rg"><div><h2>Links mais clicados</h2><table><tr><th>Link</th><th>Cliques</th><th>%</th></tr>${topRows}</table></div><div><h2>De onde vêm as visitas</h2><table><tr><th>Origem</th><th>Visitas</th><th>%</th></tr>${refRows}</table></div></div>
-  <div class="rg"><div><h2>Dispositivo</h2><p>${Math.round((d.dev.celular || 0) / dv * 100)}% pelo celular · ${Math.round((d.dev.computador || 0) / dv * 100)}% pelo computador</p></div><div><h2>Destaques</h2><p>${d.best.v > 0 ? `Melhor dia: ${WDL[wdOf(d.best.day)]}, ${fd(d.best.day)} (${rn(d.best.v)} visitas).` : ''}${d.hr ? ` Horário de pico: ${d.hr[0]}h.` : ''}</p></div></div>
-  <div class="rnote-wrap"><h2>Observações</h2><textarea id="repNote" class="rnote" rows="3" placeholder="Escreva uma observação para o cliente (opcional)">${esc(REPN[REP.slug] || '')}</textarea><p class="rnote-print">${esc(REPN[REP.slug] || '').replace(/\n/g, '<br>')}</p></div>
+  <div class="rg"><div><h2>Dispositivo</h2><div class="rdv"><i style="width:${cel}%"></i></div><div class="rdl"><span><b>${cel}%</b> celular</span><span><b>${100 - cel}%</b> computador</span></div></div><div><h2>Destaques</h2><dl class="rdd">${d.best.v > 0 ? `<div><dt>Melhor dia</dt><dd>${WDL[wdOf(d.best.day)]}, ${fd(d.best.day)} <small>${rn(d.best.v)} visitas</small></dd></div>` : ''}${d.hr ? `<div><dt>Horário de pico</dt><dd>${d.hr[0]}h às ${(+d.hr[0] + 1) % 24}h <small>${rn(d.hr[1])} visitas</small></dd></div>` : ''}${d.top[0] ? `<div><dt>Link campeão</dt><dd>${esc(cardName(REP.slug, d.top[0][0]))} <small>${rn(d.top[0][1])} cliques</small></dd></div>` : ''}</dl></div></div>
   <p class="rfoot"><img src="../assets/logo.png" alt="BlinkBio" height="18"><span>Relatório gerado em ${new Date().toLocaleDateString('pt-BR')} · BlinkBio by Creative Codex</span></p></div>`;
 }
 function repText() {
   const d = repData(REP.slug, REP.d), { cur, prev } = d, ctr = cur.v ? cur.c / cur.v * 100 : 0;
   const top = d.top.slice(0, 3).map(([id, n], i) => `${i + 1}. ${cardName(REP.slug, id)} (${rn(n)} cliques)`).join('\n');
-  return [`*Relatório BlinkBio · ${repName(REP.slug)}*`, `Período: ${fd(d.from)} a ${fd(d.to)} (${REP.d} dias)`, '', `Visitas: ${rn(cur.v)} (${repDelta(cur.v, prev.v)})`, `Cliques nos links: ${rn(cur.c)} (${repDelta(cur.c, prev.c)})`, `Taxa de clique: ${ctr.toFixed(1).replace('.', ',')}%`, cur.k > 0 ? `Cupons copiados: ${rn(cur.k)}` : (d.top[0] ? `Link mais clicado: ${cardName(REP.slug, d.top[0][0])} (${rn(d.top[0][1])} cliques)` : false), top && '', top && '*Links mais clicados*', top, '', (REPN[REP.slug] || '').trim() && `Obs.: ${REPN[REP.slug].trim()}`, '', 'Qualquer dúvida, é só chamar.'].filter(x => x !== false && x !== undefined && x !== null).join('\n');
+  return [`*Relatório BlinkBio · ${repName(REP.slug)}*`, `Período: ${fd(d.from)} a ${fd(d.to)} (${REP.d} dias)`, '', `Visitas: ${rn(cur.v)} (${repDelta(cur.v, prev.v)})`, `Cliques nos links: ${rn(cur.c)} (${repDelta(cur.c, prev.c)})`, `Taxa de clique: ${ctr.toFixed(1).replace('.', ',')}%`, cur.k > 0 ? `Cupons copiados: ${rn(cur.k)}` : (d.top[0] ? `Link mais clicado: ${cardName(REP.slug, d.top[0][0])} (${rn(d.top[0][1])} cliques)` : false), top && '', top && '*Links mais clicados*', top, '', 'Qualquer dúvida, é só chamar.'].filter(x => x !== false && x !== undefined && x !== null).join('\n');
 }
-document.addEventListener('input', e => { if (e.target.id === 'repNote') { REPN[REP.slug] = e.target.value; const p = document.querySelector('.rnote-print'); if (p) p.innerHTML = esc(e.target.value).replace(/\n/g, '<br>'); } });
 function paintReport() {
   $('#repBody').innerHTML = repHTML();
   document.querySelectorAll('#repTabs [data-d]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.d === REP.d)));
