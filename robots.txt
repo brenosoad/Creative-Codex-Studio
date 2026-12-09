@@ -1,4 +1,11 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /painel.html
+Disallow: /blinkbio/painel/
+Disallow: /assinar/
+Disallow: /demo-sistema/
+Disallow: /demo-aprovacao/
+Disallow: /demo-reservas/
 
 Sitemap: https://creativecodex.com.br/sitemap.xml

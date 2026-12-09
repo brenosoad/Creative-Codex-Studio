@@ -1,5 +1,5 @@
 const { pipeline } = require('./_redis');
-const { isAdmin } = require('./_auth');
+const { isAdmin, deny } = require('./_auth');
 
 const SLUG = /^[a-z0-9-]{1,32}$/;
 const YM = /^\d{4}-(0[1-9]|1[0-2])$/;
@@ -39,7 +39,7 @@ const cleanInc = list => (Array.isArray(list) ? list : []).slice(0, 400).map((e,
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
-  if (!isAdmin(req)) return res.status(401).json({ error: 'unauthorized' });
+  if (!(await isAdmin(req))) return deny(req, res);
   try {
     if (req.method === 'GET') {
       const [keys] = await pipeline([['KEYS', 'bbfin:*']]);

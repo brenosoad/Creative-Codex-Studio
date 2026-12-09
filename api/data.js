@@ -25,12 +25,14 @@ async function applySeed(current) {
 
 // Dono: senha em PAINEL_SENHA_DONO (ou o padrão abaixo). Funcionários: ficam no banco (aba Equipe), com senha criptografada.
 // Fábio ('estagiario') e Diogo ('diogo') são criados na primeira execução com as senhas iniciais abaixo; depois a senha é trocada pela aba Equipe.
+// Senha inicial do dono: vale só até ele trocar em Equipe > Trocar minha senha (depois fica só o hash no banco).
 const DONO_PW = process.env.PAINEL_SENHA_DONO || 'BS100218*';
+const OWNER_HASH = 'painel_dono_hash';
 const EMP_KEY = 'painel_funcionarios';
 const SECRET_KEY = 'painel_secret';
 const INICIAIS = [
-  { id: 'estagiario', name: 'Fábio', pw: process.env.PAINEL_SENHA_ESTAGIARIO || 'Fabio2026*' },
-  { id: 'diogo', name: 'Diogo', pw: process.env.PAINEL_SENHA_DIOGO || 'Diogo2026*' }
+  { id: 'estagiario', name: 'Fábio', pw: process.env.PAINEL_SENHA_ESTAGIARIO || randomBytes(9).toString('base64url') },
+  { id: 'diogo', name: 'Diogo', pw: process.env.PAINEL_SENHA_DIOGO || randomBytes(9).toString('base64url') }
 ];
 
 const hashPw = (pw) => { const salt = randomBytes(16).toString('hex'); return salt + ':' + scryptSync(String(pw), salt, 32).toString('hex'); };
@@ -38,6 +40,12 @@ function checkPw(pw, stored) {
   const [salt, h] = String(stored || '').split(':');
   if (!salt || !h) return false;
   return safeEqual(scryptSync(String(pw), salt, 32).toString('hex'), h);
+}
+
+async function isOwnerPw(pw) {
+  if (process.env.PAINEL_SENHA_DONO && safeEqual(pw, process.env.PAINEL_SENHA_DONO)) return true;
+  const h = await kv.get(OWNER_HASH);
+  return h ? checkPw(pw, h) : safeEqual(pw, DONO_PW);
 }
 
 async function loadEmployees() {
@@ -271,7 +279,7 @@ export default async function handler(req, res) {
     if (req.method === 'POST' && req.query.action === 'login') {
       if (!(await loginLimit(req))) return res.status(429).json({ error: 'Muitas tentativas. Aguarde 10 minutos.' });
       const pw = (req.body || {}).password || '';
-      let role = safeEqual(pw, DONO_PW) ? 'dono' : null;
+      let role = (await isOwnerPw(pw)) ? 'dono' : null;
       if (!role) { const e = emps.find((x) => x.active && checkPw(pw, x.hash)); if (e) role = e.id; }
       if (!role) return res.status(401).json({ error: 'Senha incorreta.' });
       return res.status(200).json({ token: makeToken(role, secret), role, expiresIn: SESSION_MS });
@@ -305,6 +313,21 @@ export default async function handler(req, res) {
       const lastBak = Number(await kv.get(BAK_AT)) || 0;
       if (current.prospects.length && Date.now() - lastBak > BAK_EVERY) await snapshot(current, emps, 'auto');
     } catch (e) { console.error('manutenção', e); }
+
+    // dono troca a própria senha (encerra todas as sessões abertas)
+    if (req.method === 'POST' && req.query.action === 'owner_password') {
+      if (role !== 'dono') return res.status(403).json({ error: 'Sem permissão.' });
+      if (!(await loginLimit(req))) return res.status(429).json({ error: 'Muitas tentativas. Aguarde 10 minutos.' });
+      const b = req.body || {}, next = String(b.next || '');
+      if (!(await isOwnerPw(String(b.current || '')))) return res.status(400).json({ error: 'Senha atual incorreta.' });
+      if (next.length < 10) return res.status(400).json({ error: 'A nova senha precisa ter pelo menos 10 caracteres.' });
+      if (emps.some((x) => x.active && checkPw(next, x.hash))) return res.status(400).json({ error: 'Essa senha já está em uso por um funcionário.' });
+      await kv.set(OWNER_HASH, hashPw(next));
+      let sec = secret;
+      if (!process.env.PAINEL_SECRET) { sec = randomBytes(32).toString('hex'); await kv.set(SECRET_KEY, sec); }
+      await logPush([{ at: Date.now(), by: 'dono', type: 'security', text: 'Senha do dono alterada' }]);
+      return res.status(200).json({ ok: true, token: makeToken('dono', sec), role: 'dono' });
+    }
 
     // dono entra na conta de um funcionário sem precisar da senha dele
     if (req.method === 'POST' && req.query.action === 'impersonate') {
@@ -497,7 +520,7 @@ export default async function handler(req, res) {
         if (!e && name.length < 2) return res.status(400).json({ error: 'Informe o nome.' });
         if (!e && pw.length < 6) return res.status(400).json({ error: 'A senha precisa ter pelo menos 6 caracteres.' });
         if (e && pw && pw.length < 6) return res.status(400).json({ error: 'A senha precisa ter pelo menos 6 caracteres.' });
-        if (pw && (safeEqual(pw, DONO_PW) || emps.some((x) => x !== e && x.active && checkPw(pw, x.hash)))) return res.status(400).json({ error: 'Essa senha já está em uso. Escolha outra.' });
+        if (pw && ((await isOwnerPw(pw)) || emps.some((x) => x !== e && x.active && checkPw(pw, x.hash)))) return res.status(400).json({ error: 'Essa senha já está em uso. Escolha outra.' });
         if (!e) { e = { id: 'f' + randomBytes(3).toString('hex'), name, hash: hashPw(pw), active: true, createdAt: Date.now() }; emps.push(e); }
         else {
           if (name) e.name = name;

@@ -1,11 +1,11 @@
 {
   "trailingSlash": true,
   "functions": {
-    "api/data.js": {
-      "includeFiles": "api/seed.json"
-    },
     "api/blinkbio/page.js": {
       "includeFiles": "blinkbio/{index.html,clients/**}"
+    },
+    "api/blinkbio/track.js": {
+      "includeFiles": "blinkbio/clients/index.json"
     }
   },
   "rewrites": [
@@ -32,6 +32,33 @@
       ],
       "destination": "/b/:slug/",
       "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        }
+      ]
     }
   ]
 }

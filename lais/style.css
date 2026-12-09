@@ -958,10 +958,11 @@ header {
 
 .contact-info {
     flex: 1;
-    min-width: 300px;
+    min-width: min(300px, 100%);
 }
 
 .contact-card {
+    overflow-wrap: anywhere;
     background-color: var(--light-color);
     padding: 40px;
     border-radius: var(--border-radius);
@@ -1301,6 +1302,7 @@ footer::before {
     
     .contact-content {
         flex-direction: column;
+        flex-wrap: nowrap;
     }
 }
 

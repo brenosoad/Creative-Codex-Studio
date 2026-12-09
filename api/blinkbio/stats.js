@@ -6,7 +6,7 @@ const SLUG = /^[a-z0-9-]{1,32}$/;
 module.exports = async (req, res) => {
   if (req.method === 'DELETE') {
     try {
-      const admin = isAdmin(req), own = admin ? null : await clientFor(req);
+      const admin = await isAdmin(req), own = admin ? null : await clientFor(req);
       if (!admin && !own) return res.status(401).json({ error: 'unauthorized' });
       // Cliente só apaga os próprios dados, ignorando ?c.
       const c = own || String(req.query.c || '');
@@ -15,11 +15,11 @@ module.exports = async (req, res) => {
       for (let i = 0; i < keys.length; i += 100) await pipeline(keys.slice(i, i + 100).map(k => ['DEL', k]));
       return res.status(200).json({ ok: true, removed: keys.length });
     } catch (e) {
-      return res.status(500).json({ error: 'db', detail: String(e && e.message || e).slice(0, 120) });
+      return res.status(500).json({ error: 'db' });
     }
   }
   try {
-    const admin = isAdmin(req);
+    const admin = await isAdmin(req);
     const own = admin ? null : await clientFor(req);
     if (!admin && !own) return res.status(401).json({ error: 'unauthorized' });
     const [all] = await pipeline([['KEYS', admin ? 'bb:*' : `bb:${own}:*`]]);

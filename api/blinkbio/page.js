@@ -11,6 +11,7 @@ module.exports = async (req, res) => {
   let html;
   try { html = read('blinkbio/index.html'); } catch { return res.status(500).end('Erro ao carregar a página.'); }
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
   if (!SLUG.test(slug)) return res.status(404).end(html);
 
   let cfg = null;
@@ -19,9 +20,9 @@ module.exports = async (req, res) => {
     if (v) cfg = typeof v === 'string' ? JSON.parse(v) : v;
   } catch {}
   if (!cfg) { try { cfg = JSON.parse(read(`blinkbio/clients/${slug}/config.json`)); } catch {} }
-  if (!cfg) return res.status(404).end(html.replace('<head>', `<head>\n<base href="/blinkbio/">\n<script>window.BB_SLUG=${JSON.stringify(slug)}</script>`));
+  if (!cfg) return res.status(404).end(html.replace('<head>', () => `<head>\n<base href="/blinkbio/">\n<script>window.BB_SLUG=${JSON.stringify(slug)}</script>`));
 
-  const host = `https://${req.headers['x-forwarded-host'] || req.headers.host || 'www.creativecodex.com.br'}`;
+  const host = 'https://www.creativecodex.com.br'; // fixo: evita injeção pelo cabeçalho Host (a resposta fica em cache)
   const og = String(cfg.og || '');
   const ogUrl = !og ? '' : /^img:/.test(og) ? `${host}/api/blinkbio/img?c=${slug}&f=${encodeURIComponent(og.slice(4))}`
     : /^https?:\/\//.test(og) ? og : og.startsWith('/') ? host + og : `${host}/blinkbio/clients/${slug}/${og}`;
@@ -46,7 +47,8 @@ module.exports = async (req, res) => {
     vars.push(`--bg:${t.fundo}`, `--sep:${light ? 'rgba(0,0,0,.32)' : 'rgba(255,255,255,.1)'}`, `--page-ink:${light ? '#111111' : '#ffffff'}`, `--page-mut:${light ? '#3d3d3d' : '#8a8a8a'}`);
   }
   const themeStyle = vars.length ? `<style>:root{${vars.join(';')}}</style>\n<script>document.documentElement.classList.add('ready')</script>` : '';
-  html = html.replace('<title>Carregando…</title>', `<title>${esc(title)}</title>`).replace('<head>', `<head>\n${tags}\n${themeStyle}`);
+  const titleTag = `<title>${esc(title)}</title>`, headTags = `<head>\n${tags}\n${themeStyle}`;
+  html = html.replace('<title>Carregando…</title>', () => titleTag).replace('<head>', () => headTags);
   res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
   return res.status(200).end(html);
 };

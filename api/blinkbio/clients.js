@@ -1,5 +1,5 @@
 const { pipeline } = require('./_redis');
-const { isAdmin, newKey } = require('./_auth');
+const { isAdmin, deny, newKey, hash } = require('./_auth');
 
 const SLUG = /^[a-z0-9-]{1,32}$/;
 const HEX = /^#[0-9a-f]{6}$/i;
@@ -102,14 +102,22 @@ module.exports = async (req, res) => {
   const slug = String(req.query.c || '');
   try {
     if (req.method === 'GET' && req.query.list) {
-      if (!isAdmin(req)) return res.status(401).json({ error: 'unauthorized' });
+      if (!(await isAdmin(req))) return deny(req, res);
       const [members] = await pipeline([['SMEMBERS', 'bbidx:clients']]);
       const slugs = [...members].sort();
       const cfgs = slugs.length ? await pipeline(slugs.map(s => ['GET', `bbcfg:${s}`])) : [];
       return res.status(200).json({ clients: slugs.map((s, i) => { let n = s; try { n = JSON.parse(cfgs[i]).nome || s; } catch {} return { slug: s, nome: n }; }) });
     }
+    if (req.method === 'POST' && req.query.action === 'adminkey') {
+      if (!(await isAdmin(req))) return deny(req, res);
+      let b = req.body; if (typeof b === 'string') { try { b = JSON.parse(b); } catch { b = null; } }
+      const k = String((b && b.key) || '');
+      if (!/^[A-Za-z0-9_-]{12,64}$/.test(k)) return res.status(400).json({ error: 'chave_invalida' });
+      await pipeline([['SET', 'bbadminhash', hash(k)]]);
+      return res.status(200).json({ ok: true });
+    }
     if (req.method === 'GET' && req.query.trash) {
-      if (!isAdmin(req)) return res.status(401).json({ error: 'unauthorized' });
+      if (!(await isAdmin(req))) return deny(req, res);
       const [mk] = await pipeline([['KEYS', 'bbtrashmeta:*']]);
       const vals = mk.length ? await pipeline([...mk.map(k => ['GET', k]), ...mk.map(k => ['TTL', k])]) : [];
       const items = mk.map((k, i) => { try { const m = JSON.parse(vals[i]); return { slug: k.slice(12), nome: m.nome || k.slice(12), at: m.at, ttl: vals[mk.length + i] }; } catch { return null; } }).filter(Boolean).sort((a, b) => b.at - a.at);
@@ -118,7 +126,7 @@ module.exports = async (req, res) => {
     if (!SLUG.test(slug)) return res.status(400).json({ error: 'slug' });
 
     if (req.method === 'POST' && req.query.action === 'restore') {
-      if (!isAdmin(req)) return res.status(401).json({ error: 'unauthorized' });
+      if (!(await isAdmin(req))) return deny(req, res);
       const [mv] = await pipeline([['GET', `bbtrashmeta:${slug}`]]);
       if (!mv) return res.status(404).json({ error: 'not_found' });
       const [taken] = await pipeline([['EXISTS', `bbcfg:${slug}`]]);
@@ -130,7 +138,7 @@ module.exports = async (req, res) => {
     }
 
     if (req.query.action === 'key') {
-      if (!isAdmin(req)) return res.status(401).json({ error: 'unauthorized' });
+      if (!(await isAdmin(req))) return deny(req, res);
       const [cur] = await pipeline([['GET', `bbkey:${slug}`]]);
       if (req.method === 'GET') return res.status(200).json({ key: cur || null });
       if (req.method !== 'POST') return res.status(405).end();
@@ -145,7 +153,7 @@ module.exports = async (req, res) => {
       res.setHeader('Content-Type', 'application/json');
       return res.status(200).end(v);
     }
-    if (!isAdmin(req)) return res.status(401).json({ error: 'unauthorized' });
+    if (!(await isAdmin(req))) return deny(req, res);
 
     if (req.method === 'POST' || req.method === 'PUT') {
       let b = req.body;

@@ -1,4 +1,9 @@
+const fs = require('fs');
+const path = require('path');
 const { pipeline } = require('./_redis');
+
+let FILE_CLIENTS = null;
+const fileClients = () => { if (!FILE_CLIENTS) { try { FILE_CLIENTS = new Set(JSON.parse(fs.readFileSync(path.join(process.cwd(), 'blinkbio/clients/index.json'), 'utf8'))); } catch { FILE_CLIENTS = new Set(); } } return FILE_CLIENTS; };
 const EVENTS = new Set(['page_view', 'abrir_link', 'copiar_cupom', 'filtro']);
 const SLUG = /^[a-z0-9-]{1,32}$/;
 const BOT = /bot|crawl|spider|slurp|facebookexternalhit|preview|headless|lighthouse|pingdom|uptime|curl|wget|python|axios/i;
@@ -33,7 +38,16 @@ module.exports = async (req, res) => {
   if (typeof e === 'string') { try { e = JSON.parse(e); } catch { e = null; } }
   const site = String(req.query.s || '');
   if (!e || !EVENTS.has(e.event) || !SLUG.test(site)) return res.status(400).json({ ok: false });
+  try { // só conta eventos de clientes que existem (evita criar "sites" falsos no painel)
+    if (!fileClients().has(site)) { const [ex] = await pipeline([['EXISTS', `bbcfg:${site}`]]); if (!ex) return res.status(204).end(); }
+  } catch {}
   const id = SLUG.test(e.id || '') ? e.id : '-';
+  try { // limite por IP: 120 eventos por minuto (evita encher o banco)
+    const rk = `bbrate:${String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || 'x').split(',')[0].trim().slice(0, 64)}`;
+    const [n] = await pipeline([['INCR', rk]]);
+    if (+n === 1) await pipeline([['EXPIRE', rk, 60]]);
+    if (+n > 120) return res.status(429).json({ ok: false });
+  } catch {}
   const brt = new Date(Date.now() - 3 * 3600e3); // horário de Brasília
   const key = `bb:${site}:${brt.toISOString().slice(0, 10)}`;
   const cmds = [['HINCRBY', key, `${e.event}:${id}`, 1]];
