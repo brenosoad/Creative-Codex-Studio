@@ -217,6 +217,21 @@ html.js .hero-foot[data-r].in{transform:translateX(-50%)}
 .follow{display:flex;gap:1.2rem;margin-top:.4rem}.follow a{display:inline-flex;gap:.45rem;align-items:center;color:#C9C6DB;font-size:.92rem}.follow a:hover{color:#fff}
 .work.pinned .work-track{overflow:visible;width:max-content;scroll-snap-type:none;padding-right:var(--gut)}
 .work.pinned .pc{flex-basis:500px}
+/* Fixado na tela: tudo cabe na altura da janela (nada cortado embaixo) */
+.work.pinned .work-pin{height:100svh;min-height:0;padding:calc(84px + .5rem) 0 clamp(.8rem,2.4vh,2rem);justify-content:flex-start;gap:0}
+@media (max-height:860px){.work.pinned .work-head .eyebrow{display:none}}
+.work.pinned .work-head{margin-bottom:clamp(.8rem,2.4vh,2rem)}
+.work.pinned .work-head .h2{font-size:clamp(2rem,6.4vh,4.2rem)}
+.work.pinned .work-head .sub{margin-top:.4rem}
+.work.pinned .work-track{flex:1 1 0;min-height:0;align-items:stretch;padding-bottom:0}
+.work.pinned .pc{min-height:0}
+.work.pinned .pc-img{aspect-ratio:auto;flex:1 1 0;min-height:110px}
+.work.pinned .pc-body{flex:none;padding:clamp(.8rem,2vh,1.4rem) 1.4rem clamp(.9rem,2.2vh,1.6rem)}
+.work.pinned .pc h3{margin-top:.6rem;font-size:clamp(1.1rem,2.8vh,1.4rem)}
+.work.pinned .pc-body>p{margin-top:.35rem;font-size:clamp(.82rem,1.9vh,.98rem);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.work.pinned .tags{margin:clamp(.5rem,1.4vh,1rem) 0 clamp(.5rem,1.6vh,1.2rem)}
+.work.pinned .pc-cta-in{padding:clamp(1rem,3vh,2.2rem) 1.6rem;gap:clamp(.6rem,1.8vh,1.1rem)}
+@media (max-height:640px){.work.pinned .work-head .sub{display:none}.work.pinned .pc-body>p{display:none}}
 @media (max-width:760px){.work-pin{min-height:0}.work-prog{display:none}}
 
 /* ---------- parceiros ---------- */
