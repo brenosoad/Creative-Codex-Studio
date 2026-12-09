@@ -376,6 +376,34 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
   .rp-paper svg { max-height: 130px; }
   .rfoot { margin-top: 14px; }
 }
+
+/* financeiro */
+#finView .fin-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;margin-bottom:12px;align-items:start}
+@media(max-width:1000px){#finView .fin-grid{grid-template-columns:1fr}}
+#finView .box h2{margin-bottom:12px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.mrow:first-child{border-top:0;padding-top:0}
+.mrow .mn{display:grid;gap:4px;min-width:0}
+.mrow .mn b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mv-d{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.mv-d .fin-in.sm{width:52px;padding:4px 6px}
+.mv-v{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:13px}
+.mv-v .fin-in{width:100px;text-align:right}
+.mrow .mo{grid-column:1/-1;width:100%;font-size:12px;padding:3px 0;background:transparent;border:0;border-bottom:1px dashed var(--line);border-radius:0}
+.mov-form{display:grid;gap:8px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.mov-form .fin-in,.mov-form select{width:100%;padding:9px 10px}
+.mov-form select[hidden]{display:none}
+.mov-row{display:flex;gap:8px;align-items:center}
+.mov-row .fin-in,.mov-row select{flex:1 1 0}
+.movlist{display:grid;gap:0;max-height:420px;overflow:auto}
+.mv{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.mv:first-child{border-top:0}
+.mvd{min-width:0}.mvd b{display:block;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mvd small{color:var(--mut);font-size:11.5px}
+.mva{font-weight:800;font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mv.in .mva{color:#34d399}.mv.out .mva{color:#ff8f8f}
+#finView .empty{color:var(--mut);font-size:13px;margin:0;padding:6px 0}
+#finView .socios{grid-template-columns:repeat(2,minmax(0,1fr))}
 </style>
 </head>
 <body>
@@ -451,25 +479,20 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
     <div class="seg" id="finMes" role="group" aria-label="Mês"><button type="button" data-m="-1" aria-label="Mês anterior">‹</button><button type="button" id="finLbl" disabled style="min-width:150px"></button><button type="button" data-m="1" aria-label="Próximo mês">›</button></div>
   </div>
   <div class="kpis" id="finKpis"></div>
-  <div class="box" style="margin-bottom:12px"><h2>Mensalidades</h2><div class="scroll"><table id="finTbl"></table></div></div>
-  <div class="box" style="margin-bottom:12px"><h2>Entradas</h2>
-    <form id="incForm" class="exp-form" autocomplete="off">
-      <input class="fin-in" name="desc" type="text" maxlength="80" placeholder="Descrição (ex.: Arte avulsa, Site João)" required style="flex:2 1 160px;width:auto">
-      <input class="fin-in" name="valor" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Valor" required style="flex:1 1 90px">
-      <label class="chk"><input type="checkbox" name="fixo"> Todo mês</label>
-      <button class="btn pri sm" type="submit">Adicionar</button>
-    </form>
-    <div class="scroll"><table id="incTbl"></table></div>
-  </div>
-  <div class="box" style="margin-bottom:12px"><h2>Gastos</h2>
-    <form id="expForm" class="exp-form" autocomplete="off">
-      <input class="fin-in" name="desc" type="text" maxlength="80" placeholder="Descrição (ex.: Domínio, Vercel)" required style="flex:2 1 160px;width:auto">
-      <input class="fin-in" name="valor" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Valor" required style="flex:1 1 90px">
-      <select name="quem" aria-label="Quem pagou"><option value="empresa">Empresa</option><option value="breno">Breno</option><option value="fabio">Fábio</option></select>
-      <label class="chk"><input type="checkbox" name="fixo"> Todo mês</label>
-      <button class="btn pri sm" type="submit">Adicionar</button>
-    </form>
-    <div class="scroll"><table id="expTbl"></table></div>
+  <div class="fin-grid">
+    <div class="box fin-col"><h2>Mensalidades</h2><div id="finTbl" class="mlist"></div></div>
+    <div class="box fin-col"><h2>Movimentações do mês</h2>
+      <form id="movForm" class="mov-form" autocomplete="off">
+        <div class="seg" id="movTipo" role="group" aria-label="Tipo"><button type="button" data-t="in" aria-pressed="true">Entrada</button><button type="button" data-t="out" aria-pressed="false">Gasto</button></div>
+        <input class="fin-in" name="desc" type="text" maxlength="80" placeholder="Descrição (ex.: Arte avulsa)" required>
+        <div class="mov-row">
+          <input class="fin-in" name="valor" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Valor (R$)" required>
+          <select name="quem" aria-label="Quem pagou" hidden><option value="empresa">Empresa</option><option value="breno">Breno</option><option value="fabio">Fábio</option></select>
+        </div>
+        <div class="mov-row"><label class="chk"><input type="checkbox" name="fixo"> Todo mês</label><button class="btn pri sm" type="submit" style="margin-left:auto">Adicionar</button></div>
+      </form>
+      <div id="movList" class="movlist"></div>
+    </div>
   </div>
   <div class="box"><h2>Sócios</h2><div class="socios" id="socios"></div></div>
 </section>
@@ -1385,12 +1408,13 @@ function drawFin() {
   const por = q => ex.filter(e => e.quem === q).reduce((a, e) => a + e.valor, 0), pB = por('breno'), pF = por('fabio'), lucro = rec - gasto;
   $('#finKpis').innerHTML = [['Previsto', brl(prev), `${brl(prev - rec)} pendente`], ['Recebido', brl(rec), `${pay} de ${L.length} clientes${en.length ? ` + ${en.length} entrada${en.length === 1 ? '' : 's'}` : ''}`], ['Gastos', brl(gasto), `${ex.length} lançamento${ex.length === 1 ? '' : 's'}`], ['Lucro', brl(lucro), 'recebido − gastos']]
     .map(([a, b, c]) => `<div class="box kpi"><h2>${a}</h2><b ${a === 'Lucro' && lucro < 0 ? 'style="color:#ff8f8f"' : ''}>${b}</b><small class="flat">${c}</small></div>`).join('');
-  $('#incTbl').innerHTML = en.length ? `<thead><tr><th>Descrição</th><th>Valor</th><th></th></tr></thead><tbody>${en.map(e => `<tr><td>${esc(e.desc || '—')}${e.fixo ? ' <small class="mut">· todo mês</small>' : ''}</td><td>${brl(e.valor)}</td><td><button type="button" class="ibtn" data-delin="${esc(e.id)}" aria-label="Remover">✕</button></td></tr>`).join('')}</tbody>` : '<tbody><tr><td class="empty">Nenhuma entrada avulsa neste mês.</td></tr></tbody>';
-  $('#expTbl').innerHTML = ex.length ? `<thead><tr><th>Descrição</th><th>Valor</th><th>Pago por</th><th></th></tr></thead><tbody>${ex.map(e => `<tr><td>${esc(e.desc || '—')}${e.fixo ? ' <small class="mut">· todo mês</small>' : ''}</td><td>${brl(e.valor)}</td><td>${{ breno: 'Breno', fabio: 'Fábio', empresa: 'Empresa' }[e.quem]}</td><td><button type="button" class="ibtn" data-del="${esc(e.id)}" aria-label="Remover">✕</button></td></tr>`).join('')}</tbody>` : '<tbody><tr><td class="empty">Nenhum gasto neste mês.</td></tr></tbody>';
+  const nm = { breno: 'Breno', fabio: 'Fábio', empresa: 'Empresa' };
+  const mv = [...en.map(e => ({ ...e, t: 'in' })), ...ex.map(e => ({ ...e, t: 'out' }))].sort((a, b) => b.valor - a.valor);
+  $('#movList').innerHTML = mv.length ? mv.map(e => `<div class="mv ${e.t}"><div class="mvd"><b>${esc(e.desc || '—')}</b><small>${e.t === 'in' ? 'Entrada' : 'Gasto · ' + nm[e.quem]}${e.fixo ? ' · todo mês' : ''}</small></div><span class="mva">${e.t === 'in' ? '+' : '−'} ${brl(e.valor)}</span><button type="button" class="ibtn" ${e.t === 'in' ? `data-delin="${esc(e.id)}"` : `data-del="${esc(e.id)}"`} aria-label="Remover">✕</button></div>`).join('') : '<p class="empty">Nada lançado neste mês.</p>';
   const dif = (pB - pF) / 2, cash = (n, p) => `<div class="socio"><b>${n}</b><div class="ln"><span>Parte do lucro (50%)</span><span>${brl(lucro / 2)}</span></div><div class="ln"><span>Gastos que pagou</span><span>${brl(p)}</span></div></div>`;
   $('#socios').innerHTML = cash('Breno', pB) + cash('Fábio', pF) + `<div class="acerto">${Math.abs(dif) < 0.005 ? 'Sócios em dia: nada a acertar.' : dif > 0 ? `Fábio deve ${brl(dif)} ao Breno` : `Breno deve ${brl(-dif)} ao Fábio`}</div>`;
   const late = c => !c.f.pagos[fin.ym] && c.f.valor > 0 && (fin.ym < today || (fin.ym === today && now.getDate() > c.f.venc));
-  $('#finTbl').innerHTML = L.length ? `<thead><tr><th>Cliente</th><th>Valor (R$)</th><th>Vence dia</th><th>Obs.</th><th>${esc('Status')}</th></tr></thead><tbody>${L.map(c => `<tr data-s="${esc(c.slug)}"><td>${esc(c.nome)}</td><td><input class="fin-in" data-f="valor" type="number" min="0" step="0.01" inputmode="decimal" value="${c.f.valor || ''}" placeholder="0,00"></td><td><input class="fin-in sm" data-f="venc" type="number" min="1" max="31" inputmode="numeric" value="${c.f.venc}"></td><td><input class="fin-in" style="width:140px" data-f="obs" type="text" maxlength="200" value="${esc(c.f.obs)}" placeholder="—"></td><td><button type="button" class="st ${c.f.pagos[fin.ym] ? 'ok' : late(c) ? 'late' : ''}" data-f="pago">${c.f.pagos[fin.ym] ? 'Pago' : late(c) ? 'Atrasado' : 'Pendente'}</button></td></tr>`).join('')}</tbody>` : '<tbody><tr><td class="empty">Nenhum cliente cadastrado.</td></tr></tbody>';
+  $('#finTbl').innerHTML = L.length ? L.map(c => { const pg = !!c.f.pagos[fin.ym], lt = late(c); return `<div class="mrow" data-s="${esc(c.slug)}"><div class="mn"><b>${esc(c.nome)}</b><label class="mv-d">vence dia <input class="fin-in sm" data-f="venc" type="number" min="1" max="31" inputmode="numeric" value="${c.f.venc}"></label></div><label class="mv-v"><span>R$</span><input class="fin-in" data-f="valor" type="number" min="0" step="0.01" inputmode="decimal" value="${c.f.valor || ''}" placeholder="0,00"></label><button type="button" class="st ${pg ? 'ok' : lt ? 'late' : ''}" data-f="pago">${pg ? 'Pago' : lt ? 'Atrasado' : 'Pendente'}</button><input class="fin-in mo" data-f="obs" type="text" maxlength="200" value="${esc(c.f.obs)}" placeholder="Observação (opcional)"></div>`; }).join('') : '<p class="empty">Nenhum cliente cadastrado.</p>';
 }
 async function saveFin(slug) {
   if (DEMO) return;
@@ -1413,27 +1437,30 @@ async function saveInc() {
     if (!r.ok) throw 0; fin.inc = (await r.json()).inc;
   } catch { ptoast('Não consegui salvar.', true); }
 }
-$('#incForm').onsubmit = async e => {
+let movT = 'in';
+$('#movTipo').onclick = e => {
+  const b = e.target.closest('[data-t]'); if (!b) return; movT = b.dataset.t;
+  document.querySelectorAll('#movTipo [data-t]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  $('#movForm').quem.hidden = movT !== 'out';
+  $('#movForm').desc.placeholder = movT === 'in' ? 'Descrição (ex.: Arte avulsa)' : 'Descrição (ex.: Domínio, Vercel)';
+};
+$('#movForm').onsubmit = async e => {
   e.preventDefault();
   const f = e.target, v = +f.valor.value;
   if (!(v > 0)) return;
-  fin.inc.push({ id: 'i' + Date.now().toString(36), desc: f.desc.value.trim(), valor: v, mes: fin.ym, fixo: f.fixo.checked ? 1 : 0 });
-  f.reset(); drawFin(); await saveInc(); drawFin();
+  if (movT === 'in') {
+    fin.inc.push({ id: 'i' + Date.now().toString(36), desc: f.desc.value.trim(), valor: v, mes: fin.ym, fixo: f.fixo.checked ? 1 : 0 });
+    f.reset(); drawFin(); await saveInc();
+  } else {
+    fin.exp.push({ id: 'e' + Date.now().toString(36), desc: f.desc.value.trim(), valor: v, mes: fin.ym, quem: f.quem.value, fixo: f.fixo.checked ? 1 : 0 });
+    f.reset(); drawFin(); await saveExp();
+  }
+  drawFin();
 };
-$('#incTbl').addEventListener('click', async e => {
-  const b = e.target.closest('[data-delin]'); if (!b) return;
-  fin.inc = fin.inc.filter(x => x.id !== b.dataset.delin); drawFin(); await saveInc(); drawFin();
-});
-$('#expForm').onsubmit = async e => {
-  e.preventDefault();
-  const f = e.target, v = +f.valor.value;
-  if (!(v > 0)) return;
-  fin.exp.push({ id: 'e' + Date.now().toString(36), desc: f.desc.value.trim(), valor: v, mes: fin.ym, quem: f.quem.value, fixo: f.fixo.checked ? 1 : 0 });
-  f.reset(); drawFin(); await saveExp(); drawFin();
-};
-$('#expTbl').addEventListener('click', async e => {
-  const b = e.target.closest('[data-del]'); if (!b) return;
-  fin.exp = fin.exp.filter(x => x.id !== b.dataset.del); drawFin(); await saveExp(); drawFin();
+$('#movList').addEventListener('click', async e => {
+  const bi = e.target.closest('[data-delin]'), be = e.target.closest('[data-del]');
+  if (bi) { fin.inc = fin.inc.filter(x => x.id !== bi.dataset.delin); drawFin(); await saveInc(); drawFin(); }
+  else if (be) { fin.exp = fin.exp.filter(x => x.id !== be.dataset.del); drawFin(); await saveExp(); drawFin(); }
 });
 $('#finMes').onclick = e => {
   const b = e.target.closest('[data-m]'); if (!b) return;
@@ -1441,13 +1468,13 @@ $('#finMes').onclick = e => {
 };
 $('#finTbl').addEventListener('click', async e => {
   const b = e.target.closest('[data-f=pago]'); if (!b) return;
-  const slug = b.closest('tr').dataset.s, f = (fin.items[slug] ||= { valor: 0, venc: 10, obs: '', pagos: {} });
+  const slug = b.closest('[data-s]').dataset.s, f = (fin.items[slug] ||= { valor: 0, venc: 10, obs: '', pagos: {} });
   if (f.pagos[fin.ym]) delete f.pagos[fin.ym]; else f.pagos[fin.ym] = 1;
   drawFin(); await saveFin(slug); drawFin();
 });
 $('#finTbl').addEventListener('change', async e => {
   const el = e.target.closest('input[data-f]'); if (!el) return;
-  const slug = el.closest('tr').dataset.s, f = (fin.items[slug] ||= { valor: 0, venc: 10, obs: '', pagos: {} });
+  const slug = el.closest('[data-s]').dataset.s, f = (fin.items[slug] ||= { valor: 0, venc: 10, obs: '', pagos: {} });
   f[el.dataset.f] = el.type === 'number' ? +el.value : el.value;
   await saveFin(slug); drawFin();
 });
