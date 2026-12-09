@@ -28,6 +28,15 @@ const cleanExp = list => (Array.isArray(list) ? list : []).slice(0, 400).map((e,
   };
 }).filter(Boolean);
 
+const cleanInc = list => (Array.isArray(list) ? list : []).slice(0, 400).map((e, i) => {
+  const valor = Math.round((+e.valor || 0) * 100) / 100;
+  if (!(valor > 0 && valor < 1e7) || !YM.test(String(e.mes || ''))) return null;
+  return {
+    id: /^[a-z0-9]{1,16}$/.test(e.id || '') ? e.id : 'i' + Date.now().toString(36) + i,
+    desc: String(e.desc || '').slice(0, 80), valor, mes: e.mes, fixo: e.fixo ? 1 : 0
+  };
+}).filter(Boolean);
+
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (!isAdmin(req)) return res.status(401).json({ error: 'unauthorized' });
@@ -39,7 +48,9 @@ module.exports = async (req, res) => {
       keys.forEach((k, i) => { try { items[k.slice(6)] = JSON.parse(vals[i]); } catch {} });
       const [ex] = await pipeline([['GET', 'bbexp']]);
       let exp = []; try { exp = JSON.parse(ex) || []; } catch {}
-      return res.status(200).json({ items, exp });
+      const [iv] = await pipeline([['GET', 'bbinc']]);
+      let inc = []; try { inc = JSON.parse(iv) || []; } catch {}
+      return res.status(200).json({ items, exp, inc });
     }
     if (req.method === 'POST') {
       let b = req.body;
@@ -48,6 +59,11 @@ module.exports = async (req, res) => {
         const list = cleanExp(b && b.list);
         await pipeline([['SET', 'bbexp', JSON.stringify(list)]]);
         return res.status(200).json({ ok: true, exp: list });
+      }
+      if (req.query.inc) {
+        const list = cleanInc(b && b.list);
+        await pipeline([['SET', 'bbinc', JSON.stringify(list)]]);
+        return res.status(200).json({ ok: true, inc: list });
       }
       const slug = String(req.query.c || '');
       if (!SLUG.test(slug)) return res.status(400).json({ error: 'slug' });

@@ -452,6 +452,15 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
   </div>
   <div class="kpis" id="finKpis"></div>
   <div class="box" style="margin-bottom:12px"><h2>Mensalidades</h2><div class="scroll"><table id="finTbl"></table></div></div>
+  <div class="box" style="margin-bottom:12px"><h2>Entradas</h2>
+    <form id="incForm" class="exp-form" autocomplete="off">
+      <input class="fin-in" name="desc" type="text" maxlength="80" placeholder="Descrição (ex.: Arte avulsa, Site João)" required style="flex:2 1 160px;width:auto">
+      <input class="fin-in" name="valor" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Valor" required style="flex:1 1 90px">
+      <label class="chk"><input type="checkbox" name="fixo"> Todo mês</label>
+      <button class="btn pri sm" type="submit">Adicionar</button>
+    </form>
+    <div class="scroll"><table id="incTbl"></table></div>
+  </div>
   <div class="box" style="margin-bottom:12px"><h2>Gastos</h2>
     <form id="expForm" class="exp-form" autocomplete="off">
       <input class="fin-in" name="desc" type="text" maxlength="80" placeholder="Descrição (ex.: Domínio, Vercel)" required style="flex:2 1 160px;width:auto">
@@ -1355,13 +1364,13 @@ function showTab(t) {
 $('#tabs').onclick = e => { const b = e.target.closest('button'); if (b) showTab(b.dataset.tab); };
 
 /* ---- financeiro ---- */
-const fin = { items: {}, exp: [], ym: '' };
+const fin = { items: {}, exp: [], inc: [], ym: '' };
 const brl = n => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const ymOf = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
 fin.ym = ymOf(new Date());
 async function loadFin() {
   if (!ed.list.length) await loadList();
-  if (!DEMO) { try { const r = await fetch(`${EAPI}/finance`, { headers: { 'X-Key': key }, cache: 'no-store' }); if (r.ok) { const j = await r.json(); fin.items = j.items; fin.exp = j.exp || []; } } catch {} }
+  if (!DEMO) { try { const r = await fetch(`${EAPI}/finance`, { headers: { 'X-Key': key }, cache: 'no-store' }); if (r.ok) { const j = await r.json(); fin.items = j.items; fin.exp = j.exp || []; fin.inc = j.inc || []; } } catch {} }
   drawFin();
 }
 function drawFin() {
@@ -1370,10 +1379,13 @@ function drawFin() {
   const L = ed.list.map(c => ({ slug: c.slug, nome: c.nome, f: fin.items[c.slug] || { valor: 0, venc: 10, obs: '', pagos: {} } }));
   let prev = 0, rec = 0, pay = 0;
   L.forEach(c => { prev += c.f.valor; if (c.f.pagos[fin.ym]) { rec += c.f.valor; pay++; } });
+  const en = fin.inc.filter(e => e.mes === fin.ym || (e.fixo && e.mes < fin.ym)), entr = en.reduce((a, e) => a + e.valor, 0);
+  prev += entr; rec += entr;
   const ex = fin.exp.filter(e => e.mes === fin.ym || (e.fixo && e.mes < fin.ym)), gasto = ex.reduce((a, e) => a + e.valor, 0);
   const por = q => ex.filter(e => e.quem === q).reduce((a, e) => a + e.valor, 0), pB = por('breno'), pF = por('fabio'), lucro = rec - gasto;
-  $('#finKpis').innerHTML = [['Previsto', brl(prev), `${brl(prev - rec)} pendente`], ['Recebido', brl(rec), `${pay} de ${L.length} clientes`], ['Gastos', brl(gasto), `${ex.length} lançamento${ex.length === 1 ? '' : 's'}`], ['Lucro', brl(lucro), 'recebido − gastos']]
+  $('#finKpis').innerHTML = [['Previsto', brl(prev), `${brl(prev - rec)} pendente`], ['Recebido', brl(rec), `${pay} de ${L.length} clientes${en.length ? ` + ${en.length} entrada${en.length === 1 ? '' : 's'}` : ''}`], ['Gastos', brl(gasto), `${ex.length} lançamento${ex.length === 1 ? '' : 's'}`], ['Lucro', brl(lucro), 'recebido − gastos']]
     .map(([a, b, c]) => `<div class="box kpi"><h2>${a}</h2><b ${a === 'Lucro' && lucro < 0 ? 'style="color:#ff8f8f"' : ''}>${b}</b><small class="flat">${c}</small></div>`).join('');
+  $('#incTbl').innerHTML = en.length ? `<thead><tr><th>Descrição</th><th>Valor</th><th></th></tr></thead><tbody>${en.map(e => `<tr><td>${esc(e.desc || '—')}${e.fixo ? ' <small class="mut">· todo mês</small>' : ''}</td><td>${brl(e.valor)}</td><td><button type="button" class="ibtn" data-delin="${esc(e.id)}" aria-label="Remover">✕</button></td></tr>`).join('')}</tbody>` : '<tbody><tr><td class="empty">Nenhuma entrada avulsa neste mês.</td></tr></tbody>';
   $('#expTbl').innerHTML = ex.length ? `<thead><tr><th>Descrição</th><th>Valor</th><th>Pago por</th><th></th></tr></thead><tbody>${ex.map(e => `<tr><td>${esc(e.desc || '—')}${e.fixo ? ' <small class="mut">· todo mês</small>' : ''}</td><td>${brl(e.valor)}</td><td>${{ breno: 'Breno', fabio: 'Fábio', empresa: 'Empresa' }[e.quem]}</td><td><button type="button" class="ibtn" data-del="${esc(e.id)}" aria-label="Remover">✕</button></td></tr>`).join('')}</tbody>` : '<tbody><tr><td class="empty">Nenhum gasto neste mês.</td></tr></tbody>';
   const dif = (pB - pF) / 2, cash = (n, p) => `<div class="socio"><b>${n}</b><div class="ln"><span>Parte do lucro (50%)</span><span>${brl(lucro / 2)}</span></div><div class="ln"><span>Gastos que pagou</span><span>${brl(p)}</span></div></div>`;
   $('#socios').innerHTML = cash('Breno', pB) + cash('Fábio', pF) + `<div class="acerto">${Math.abs(dif) < 0.005 ? 'Sócios em dia: nada a acertar.' : dif > 0 ? `Fábio deve ${brl(dif)} ao Breno` : `Breno deve ${brl(-dif)} ao Fábio`}</div>`;
@@ -1394,6 +1406,24 @@ async function saveExp() {
     if (!r.ok) throw 0; fin.exp = (await r.json()).exp;
   } catch { ptoast('Não consegui salvar.', true); }
 }
+async function saveInc() {
+  if (DEMO) return;
+  try {
+    const r = await fetch(`${EAPI}/finance?inc=1`, { method: 'POST', headers: { 'X-Key': key, 'Content-Type': 'application/json' }, body: JSON.stringify({ list: fin.inc }) });
+    if (!r.ok) throw 0; fin.inc = (await r.json()).inc;
+  } catch { ptoast('Não consegui salvar.', true); }
+}
+$('#incForm').onsubmit = async e => {
+  e.preventDefault();
+  const f = e.target, v = +f.valor.value;
+  if (!(v > 0)) return;
+  fin.inc.push({ id: 'i' + Date.now().toString(36), desc: f.desc.value.trim(), valor: v, mes: fin.ym, fixo: f.fixo.checked ? 1 : 0 });
+  f.reset(); drawFin(); await saveInc(); drawFin();
+};
+$('#incTbl').addEventListener('click', async e => {
+  const b = e.target.closest('[data-delin]'); if (!b) return;
+  fin.inc = fin.inc.filter(x => x.id !== b.dataset.delin); drawFin(); await saveInc(); drawFin();
+});
 $('#expForm').onsubmit = async e => {
   e.preventDefault();
   const f = e.target, v = +f.valor.value;
