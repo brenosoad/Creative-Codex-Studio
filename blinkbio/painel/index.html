@@ -324,6 +324,8 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
 .rp-head { display: flex; align-items: center; gap: 16px; padding-bottom: 18px; border-bottom: 2px solid var(--rc, #6A55F0); margin-bottom: 20px; }
 .rp-head h1 { font-size: 20px; line-height: 1.25; margin: 0; letter-spacing: 0; text-transform: none; color: #161616; }
 .rp-head > div { min-width: 0; }
+.rp-bb { margin-left: auto; height: 34px; width: auto; flex: none; }
+@media (max-width: 640px) { .rp-bb { display: none; } }
 .rp-logo { flex: none; display: grid; place-items: center; border-radius: 12px; padding: 8px 12px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .rp-logo img { display: block; height: 44px; width: auto; max-width: 150px; object-fit: contain; }
 .rp-paper svg, .rp-paper u { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -911,13 +913,13 @@ function repHTML() {
   const refRows = d.ref.length ? d.ref.slice(0, 5).map(([id, n]) => `<tr><td>${esc(repOrg(NR[id] || id))}</td><td>${rn(n)}</td><td>${Math.round(n / totRef * 100)}%</td></tr>`).join('') : '<tr><td colspan="3">Sem dados.</td></tr>';
   const cf = conf[REP.slug] || {}, ac = repAccent(REP.slug), fu = HEXR.test(cf.tema?.fundo) ? cf.tema.fundo : '#111111';
   const logo = cf.logo?.arquivo ? `<span class="rp-logo" style="background:${fu}"><img src="${esc(imgFor(REP.slug, cf.logo.arquivo))}" alt="${esc(repName(REP.slug))}" onerror="this.parentNode.hidden=true"></span>` : '';
-  return `<div class="rp-paper-in" style="--rc:${ac}"><div class="rp-head">${logo}<div><h1>Relatório de resultados</h1><p>${esc(repName(REP.slug))} · ${per} (${REP.d} dias)</p></div></div>
+  return `<div class="rp-paper-in" style="--rc:${ac}"><div class="rp-head">${logo}<div><h1>Relatório de resultados</h1><p>${esc(repName(REP.slug))} · ${per} (${REP.d} dias)</p></div><img class="rp-bb" src="../assets/logo.png" alt="BlinkBio"></div>
   <p class="rsum">${summ}</p>${cur.v > 0 && cur.v < 20 ? '<p class="rlow">Período com poucos dados: os números ainda são pequenos e podem variar bastante.</p>' : ''}
   <div class="rks">${kpi('Visitas', rn(cur.v), repDeltaH(cur.v, prev.v))}${kpi('Cliques nos links', rn(cur.c), repDeltaH(cur.c, prev.c))}${kpi('Taxa de clique', ctr.toFixed(1).replace('.', ',') + '%', pctr ? repDeltaH(ctr, pctr) : '')}${cur.k > 0 ? kpi('Cupons copiados', rn(cur.k), repDeltaH(cur.k, prev.k)) : kpi('Link mais clicado', d.top[0] ? `<span class="rk-t">${esc(cardName(REP.slug, d.top[0][0]))}</span>` : '-', d.top[0] ? rn(d.top[0][1]) + ' cliques' : '')}</div>
   <h2>Visitas e cliques por dia <i class="lg"><u style="background:${ac};opacity:.35"></u>Visitas <u style="background:${ac}"></u>Cliques</i></h2>${repChart(d.daily, ac)}
   <div class="rg"><div><h2>Links mais clicados</h2><table><tr><th>Link</th><th>Cliques</th><th>%</th></tr>${topRows}</table></div><div><h2>De onde vêm as visitas</h2><table><tr><th>Origem</th><th>Visitas</th><th>%</th></tr>${refRows}</table></div></div>
   <div class="rg"><div><h2>Dispositivo</h2><div class="rdv"><i style="width:${cel}%"></i></div><div class="rdl"><span><b>${cel}%</b> celular</span><span><b>${100 - cel}%</b> computador</span></div></div><div><h2>Destaques</h2><dl class="rdd">${d.best.v > 0 ? `<div><dt>Melhor dia</dt><dd>${WDL[wdOf(d.best.day)]}, ${fd(d.best.day)} <small>${rn(d.best.v)} visitas</small></dd></div>` : ''}${d.hr ? `<div><dt>Horário de pico</dt><dd>${d.hr[0]}h às ${(+d.hr[0] + 1) % 24}h <small>${rn(d.hr[1])} visitas</small></dd></div>` : ''}${d.top[0] ? `<div><dt>Link campeão</dt><dd>${esc(cardName(REP.slug, d.top[0][0]))} <small>${rn(d.top[0][1])} cliques</small></dd></div>` : ''}</dl></div></div>
-  <p class="rfoot"><img src="../assets/logo.png" alt="BlinkBio" height="18"><span>Relatório gerado em ${new Date().toLocaleDateString('pt-BR')} · BlinkBio by Creative Codex</span></p></div>`;
+  <p class="rfoot"><span>Relatório gerado em ${new Date().toLocaleDateString('pt-BR')} · BlinkBio by Creative Codex</span></p></div>`;
 }
 function repText() {
   const d = repData(REP.slug, REP.d), { cur, prev } = d, ctr = cur.v ? cur.c / cur.v * 100 : 0;
