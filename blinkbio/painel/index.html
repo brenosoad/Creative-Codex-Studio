@@ -378,7 +378,7 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
 }
 
 /* financeiro */
-#finView .fin-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;margin-bottom:12px;align-items:start}
+#finView .fin-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:12px;align-items:start}
 @media(max-width:1000px){#finView .fin-grid{grid-template-columns:1fr}}
 #finView .box h2{margin-bottom:12px}
 .mrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
@@ -403,7 +403,7 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
 .mva{font-weight:800;font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .mv.in .mva{color:#34d399}.mv.out .mva{color:#ff8f8f}
 #finView .empty{color:var(--mut);font-size:13px;margin:0;padding:6px 0}
-#finView .socios{grid-template-columns:repeat(2,minmax(0,1fr))}
+#finView .socios,#finView .socios{grid-template-columns:1fr!important}
 </style>
 </head>
 <body>
@@ -422,6 +422,7 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
       <button data-tab="stats" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Resultados</span></button>
       <button data-tab="edit" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><span>Clientes</span></button>
       <button data-tab="fin" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span>Financeiro</span></button>
+      <button data-tab="mens" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg><span>Mensalidades</span></button>
     </nav>
     <div class="side-foot"><div class="who"><b>Creative Codex</b><span id="whoRole">Criador</span></div><button class="nav-out" id="logout" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Sair</span></button></div>
   </aside>
@@ -476,11 +477,10 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
 
 <section id="finView" hidden>
   <div class="fin-head">
-    <div class="seg" id="finMes" role="group" aria-label="Mês"><button type="button" data-m="-1" aria-label="Mês anterior">‹</button><button type="button" id="finLbl" disabled style="min-width:150px"></button><button type="button" data-m="1" aria-label="Próximo mês">›</button></div>
+    <div class="seg mesSeg" role="group" aria-label="Mês"><button type="button" data-m="-1" aria-label="Mês anterior">‹</button><button type="button" class="finLbl" disabled style="min-width:150px"></button><button type="button" data-m="1" aria-label="Próximo mês">›</button></div>
   </div>
   <div class="kpis" id="finKpis"></div>
   <div class="fin-grid">
-    <div class="box fin-col"><h2>Mensalidades</h2><div id="finTbl" class="mlist"></div></div>
     <div class="box fin-col"><h2>Movimentações do mês</h2>
       <form id="movForm" class="mov-form" autocomplete="off">
         <div class="seg" id="movTipo" role="group" aria-label="Tipo"><button type="button" data-t="in" aria-pressed="true">Entrada</button><button type="button" data-t="out" aria-pressed="false">Gasto</button></div>
@@ -493,8 +493,15 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
       </form>
       <div id="movList" class="movlist"></div>
     </div>
+    <div class="box fin-col"><h2>Sócios</h2><div class="socios" id="socios"></div></div>
   </div>
-  <div class="box"><h2>Sócios</h2><div class="socios" id="socios"></div></div>
+</section>
+
+<section id="mensView" hidden>
+  <div class="fin-head">
+    <div class="seg mesSeg" role="group" aria-label="Mês"><button type="button" data-m="-1" aria-label="Mês anterior">‹</button><button type="button" class="finLbl" disabled style="min-width:150px"></button><button type="button" data-m="1" aria-label="Próximo mês">›</button></div>
+  </div>
+  <div class="box"><h2>Mensalidades dos clientes</h2><p class="mut" id="mSum" style="margin:0 0 14px;font-size:13px"></p><div id="finTbl" class="mlist"></div></div>
 </section>
 
 <section id="editor" hidden>
@@ -583,7 +590,7 @@ async function load() {
     if (!conf[s]) try { const r = await fetch(`../clients/${s}/config.json`); if (r.ok) conf[s] = await r.json(); } catch {}
   }));
   if (isClient) { $('#whoRole').textContent = 'Cliente'; site = sites[0] || ''; document.title = `${data.nome || site} · BlinkBio`; $('#pageTitle').textContent = data.nome || site; }
-  document.querySelectorAll('#tabs [data-tab=edit], #tabs [data-tab=fin]').forEach(b => (b.hidden = isClient)); $('#site').hidden = isClient;
+  document.querySelectorAll('#tabs [data-tab=edit], #tabs [data-tab=fin], #tabs [data-tab=mens]').forEach(b => (b.hidden = isClient)); $('#site').hidden = isClient;
   const sel = $('#site'), cur = sel.value || site;
   sel.replaceChildren(new Option('Todos os clientes', ''), ...sites.map(s => new Option(conf[s]?.nome || ed.list.find(c => c.slug === s)?.nome || s, s)));
   if (isClient) sel.replaceChildren(new Option(conf[site]?.nome || site, site));
@@ -1377,10 +1384,10 @@ $('#back').onclick = () => {
   if (curTab !== 'stats') return showTab('stats');
 };
 function showTab(t) {
-  curTab = t; $('#back').hidden = t === 'stats'; $('#pageTitle').textContent = { stats: isClient ? (conf[site]?.nome || 'Resultados') : 'Resultados', edit: 'Clientes', fin: 'Financeiro' }[t];
-  const edit = t === 'edit', fin = t === 'fin';
-  $('#statsView').hidden = edit || fin; $('#statsTools').hidden = edit || fin; $('#editor').hidden = !edit; $('#finView').hidden = !fin;
-  if (fin) loadFin();
+  curTab = t; $('#back').hidden = t === 'stats'; $('#pageTitle').textContent = { stats: isClient ? (conf[site]?.nome || 'Resultados') : 'Resultados', edit: 'Clientes', fin: 'Financeiro', mens: 'Mensalidades' }[t];
+  const edit = t === 'edit', fin = t === 'fin', mens = t === 'mens';
+  $('#statsView').hidden = edit || fin || mens; $('#statsTools').hidden = edit || fin || mens; $('#editor').hidden = !edit; $('#finView').hidden = !fin; $('#mensView').hidden = !mens;
+  if (fin || mens) loadFin();
   document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === t));
   if (edit && !showTab.done) { showTab.done = true; $('#edFrame').src = `${SITE_BASE}?embed=1`; loadList(); }
 }
@@ -1398,7 +1405,7 @@ async function loadFin() {
 }
 function drawFin() {
   const [y, m] = fin.ym.split('-').map(Number), now = new Date(), today = ymOf(now);
-  $('#finLbl').textContent = new Date(y, m - 1, 1).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }).replace(/^./, c => c.toUpperCase());
+  document.querySelectorAll('.finLbl').forEach(x => x.textContent = new Date(y, m - 1, 1).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }).replace(/^./, c => c.toUpperCase()));
   const L = ed.list.map(c => ({ slug: c.slug, nome: c.nome, f: fin.items[c.slug] || { valor: 0, venc: 10, obs: '', pagos: {} } }));
   let prev = 0, rec = 0, pay = 0;
   L.forEach(c => { prev += c.f.valor; if (c.f.pagos[fin.ym]) { rec += c.f.valor; pay++; } });
@@ -1406,13 +1413,14 @@ function drawFin() {
   prev += entr; rec += entr;
   const ex = fin.exp.filter(e => e.mes === fin.ym || (e.fixo && e.mes < fin.ym)), gasto = ex.reduce((a, e) => a + e.valor, 0);
   const por = q => ex.filter(e => e.quem === q).reduce((a, e) => a + e.valor, 0), pB = por('breno'), pF = por('fabio'), lucro = rec - gasto;
-  $('#finKpis').innerHTML = [['Previsto', brl(prev), `${brl(prev - rec)} pendente`], ['Recebido', brl(rec), `${pay} de ${L.length} clientes${en.length ? ` + ${en.length} entrada${en.length === 1 ? '' : 's'}` : ''}`], ['Gastos', brl(gasto), `${ex.length} lançamento${ex.length === 1 ? '' : 's'}`], ['Lucro', brl(lucro), 'recebido − gastos']]
+  $('#finKpis').innerHTML = [['Previsto', brl(prev), `${brl(prev - rec)} pendente`], ['Recebido', brl(rec), `${L.some(c => c.f.valor > 0) ? `${pay} de ${L.length} clientes` : 'mensalidades'}${en.length ? ` + ${en.length} entrada${en.length === 1 ? '' : 's'}` : ''}`], ['Gastos', brl(gasto), `${ex.length} lançamento${ex.length === 1 ? '' : 's'}`], ['Lucro', brl(lucro), 'recebido − gastos']]
     .map(([a, b, c]) => `<div class="box kpi"><h2>${a}</h2><b ${a === 'Lucro' && lucro < 0 ? 'style="color:#ff8f8f"' : ''}>${b}</b><small class="flat">${c}</small></div>`).join('');
   const nm = { breno: 'Breno', fabio: 'Fábio', empresa: 'Empresa' };
   const mv = [...en.map(e => ({ ...e, t: 'in' })), ...ex.map(e => ({ ...e, t: 'out' }))].sort((a, b) => b.valor - a.valor);
   $('#movList').innerHTML = mv.length ? mv.map(e => `<div class="mv ${e.t}"><div class="mvd"><b>${esc(e.desc || '—')}</b><small>${e.t === 'in' ? 'Entrada' : 'Gasto · ' + nm[e.quem]}${e.fixo ? ' · todo mês' : ''}</small></div><span class="mva">${e.t === 'in' ? '+' : '−'} ${brl(e.valor)}</span><button type="button" class="ibtn" ${e.t === 'in' ? `data-delin="${esc(e.id)}"` : `data-del="${esc(e.id)}"`} aria-label="Remover">✕</button></div>`).join('') : '<p class="empty">Nada lançado neste mês.</p>';
   const dif = (pB - pF) / 2, cash = (n, p) => `<div class="socio"><b>${n}</b><div class="ln"><span>Parte do lucro (50%)</span><span>${brl(lucro / 2)}</span></div><div class="ln"><span>Gastos que pagou</span><span>${brl(p)}</span></div></div>`;
   $('#socios').innerHTML = cash('Breno', pB) + cash('Fábio', pF) + `<div class="acerto">${Math.abs(dif) < 0.005 ? 'Sócios em dia: nada a acertar.' : dif > 0 ? `Fábio deve ${brl(dif)} ao Breno` : `Breno deve ${brl(-dif)} ao Fábio`}</div>`;
+  $('#mSum').textContent = L.some(c => c.f.valor > 0) ? `Previsto ${brl(L.reduce((a, c) => a + c.f.valor, 0))} · Recebido ${brl(L.reduce((a, c) => a + (c.f.pagos[fin.ym] ? c.f.valor : 0), 0))}` : 'Ainda sem cobrança. Quando começar, informe o valor de cada cliente.';
   const late = c => !c.f.pagos[fin.ym] && c.f.valor > 0 && (fin.ym < today || (fin.ym === today && now.getDate() > c.f.venc));
   $('#finTbl').innerHTML = L.length ? L.map(c => { const pg = !!c.f.pagos[fin.ym], lt = late(c); return `<div class="mrow" data-s="${esc(c.slug)}"><div class="mn"><b>${esc(c.nome)}</b><label class="mv-d">vence dia <input class="fin-in sm" data-f="venc" type="number" min="1" max="31" inputmode="numeric" value="${c.f.venc}"></label></div><label class="mv-v"><span>R$</span><input class="fin-in" data-f="valor" type="number" min="0" step="0.01" inputmode="decimal" value="${c.f.valor || ''}" placeholder="0,00"></label><button type="button" class="st ${pg ? 'ok' : lt ? 'late' : ''}" data-f="pago">${pg ? 'Pago' : lt ? 'Atrasado' : 'Pendente'}</button><input class="fin-in mo" data-f="obs" type="text" maxlength="200" value="${esc(c.f.obs)}" placeholder="Observação (opcional)"></div>`; }).join('') : '<p class="empty">Nenhum cliente cadastrado.</p>';
 }
@@ -1462,10 +1470,11 @@ $('#movList').addEventListener('click', async e => {
   if (bi) { fin.inc = fin.inc.filter(x => x.id !== bi.dataset.delin); drawFin(); await saveInc(); drawFin(); }
   else if (be) { fin.exp = fin.exp.filter(x => x.id !== be.dataset.del); drawFin(); await saveExp(); drawFin(); }
 });
-$('#finMes').onclick = e => {
+document.addEventListener('click', e => {
+  if (!e.target.closest('.mesSeg')) return;
   const b = e.target.closest('[data-m]'); if (!b) return;
   const [y, m] = fin.ym.split('-').map(Number); fin.ym = ymOf(new Date(y, m - 1 + +b.dataset.m, 1)); drawFin();
-};
+});
 $('#finTbl').addEventListener('click', async e => {
   const b = e.target.closest('[data-f=pago]'); if (!b) return;
   const slug = b.closest('[data-s]').dataset.s, f = (fin.items[slug] ||= { valor: 0, venc: 10, obs: '', pagos: {} });
