@@ -378,7 +378,7 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
 }
 
 /* financeiro */
-#finView .fin-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:12px;align-items:start}
+#finView .fin-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:12px;align-items:stretch}
 @media(max-width:1000px){#finView .fin-grid{grid-template-columns:1fr}}
 #finView .box h2{margin-bottom:12px}
 .mrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
@@ -403,7 +403,9 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
 .mva{font-weight:800;font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .mv.in .mva{color:#34d399}.mv.out .mva{color:#ff8f8f}
 #finView .empty{color:var(--mut);font-size:13px;margin:0;padding:6px 0}
-#finView .socios,#finView .socios{grid-template-columns:1fr!important}
+#finView .socios{grid-template-columns:1fr!important;align-content:start}
+#finView .fin-col{display:flex;flex-direction:column;min-height:420px}
+#finView .movlist{flex:1;align-content:start}
 </style>
 </head>
 <body>
