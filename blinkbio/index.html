@@ -743,7 +743,7 @@
     parent.postMessage({ type: 'bb-ready' }, location.origin);
     return;
   }
-  const slug = (params.get('c') || document.documentElement.dataset.default || '').toLowerCase();
+  const slug = (params.get('c') || window.BB_SLUG || (location.pathname.match(/\/b\/([a-z0-9-]+)\/?$/i) || [])[1] || document.documentElement.dataset.default || '').toLowerCase();
   try {
     if (!/^[a-z0-9-]{1,32}$/.test(slug)) throw 0;
     mount(await loadConfig(slug), slug);
