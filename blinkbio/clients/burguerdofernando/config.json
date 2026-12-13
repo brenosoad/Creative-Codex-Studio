@@ -117,12 +117,6 @@
   },
   {
    "tipo": "parceiro",
-   "id": "horarios",
-   "titulo": "Horários",
-   "texto": "Qua, qui e dom: 18h às 22h30.\nSex e sáb: 18h às 23h."
-  },
-  {
-   "tipo": "parceiro",
    "id": "local",
    "titulo": "Como chegar",
    "texto": "Av. Mário Pinotti, 247, Brotas-SP.",
@@ -145,6 +139,12 @@
    "h": 600,
    "alt": "Fale conosco no WhatsApp",
    "destaqueBotao": true
+  },
+  {
+   "tipo": "parceiro",
+   "id": "horarios",
+   "titulo": "Horários",
+   "texto": "Qua, qui e dom: 18h às 22h30.\nSex e sáb: 18h às 23h."
   }
  ]
 }

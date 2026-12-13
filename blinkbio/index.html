@@ -206,6 +206,11 @@
   .partner.noimg .img { display: none; }
   .cards > .partner.noimg { grid-column: 1 / -1; }
   .cards > .partner.noimg .body { padding: 22px; }
+  .cards > .partner.noimg:not(:has(.go)) { max-width: 420px; width: 100%; justify-self: center; text-align: center; }
+  .cards > .partner.noimg:not(:has(.go)) .body { padding: 14px 18px 16px; }
+  .cards > .partner.noimg:not(:has(.go)) h3 { font-size: 15px; margin-bottom: 4px; }
+  .cards > .partner.noimg:not(:has(.go)) p { font-size: 13px; margin: 0; }
+  .cards > .partner.noimg .actions:empty { display: none; }
   footer .agency { display: inline-flex; align-items: center; gap: 8px; margin: 14px 0 2px; padding: 11px 20px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: #fff; font-weight: 700; font-size: 13.5px; transition: .2s var(--ease); }
   footer .agency:hover { border-color: var(--orange); color: var(--orange-2); }
   footer .credit { display: inline-block; margin-top: 16px; opacity: .9; transition: opacity .2s; }
