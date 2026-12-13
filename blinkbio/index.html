@@ -150,6 +150,10 @@
     display: inline-block; background: var(--orange); color: #111; font-size: 12px; font-weight: 800;
     letter-spacing: .08em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; margin-bottom: 10px;
   }
+  .hero.solo .content { display: none; }
+  .hero.solo .img { aspect-ratio: var(--ar, 1600 / 837) !important; position: static !important; }
+  .hero.solo .img::after { display: none !important; }
+  .hero.solo { min-height: 0 !important; aspect-ratio: auto !important; }
   .hero h2 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 36px; line-height: 1.18; letter-spacing: .015em; max-width: 15ch; }
   .hero .cta {
     display: inline-flex; align-items: center; gap: 10px; margin-top: 16px;
@@ -438,7 +442,7 @@
     const card = c => {
       const id = esc(c.id), cat = c.cat ? ` data-cat="${esc(c.cat)}"` : '';
       if (c.tipo === 'capa') return `
-        <article class="card hero${al(c)} reveal" id="hero" data-id="${id}">
+        <article class="card hero${c.titulo || c.kicker || c.cta ? '' : ' solo'}${al(c)} reveal"${c.titulo || c.kicker || c.cta ? ' id="hero"' : ''} data-id="${id}">
           <div class="img">${img(c, false)}</div>
           <div class="content">
             ${c.kicker ? `<span class="kicker" data-f="kicker"${zk(c.id, 'kicker')}>${nl(c.kicker)}</span>` : ''}

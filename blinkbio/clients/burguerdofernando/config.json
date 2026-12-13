@@ -122,21 +122,26 @@
    "texto": "Qua, qui e dom: 18h às 22h30.\nSex e sáb: 18h às 23h."
   },
   {
-   "tipo": "parceiro",
-   "id": "como-chegar",
-   "titulo": "Como chegar",
-   "texto": "Av. Mário Pinotti, 247, Brotas-SP.",
-   "botao": "Abrir no mapa",
-   "link": "https://www.google.com/maps/search/?api=1&query=Av.+M%C3%A1rio+Pinotti+247+Brotas+SP"
+   "tipo": "capa",
+   "id": "local",
+   "titulo": "",
+   "link": "https://www.google.com/maps/search/?api=1&query=Av.+M%C3%A1rio+Pinotti+247+Brotas+SP",
+   "imagem": "img/cta-local.webp",
+   "w": 1600,
+   "h": 837,
+   "alt": "Veja nossa localização no mapa",
+   "aria": "Abrir localização no mapa"
   },
   {
-   "tipo": "parceiro",
+   "tipo": "capa",
    "id": "whatsapp",
-   "titulo": "WhatsApp",
-   "texto": "Dúvidas e pedidos: (14) 99887-6534.",
-   "botao": "Chamar no WhatsApp",
+   "titulo": "",
    "link": "https://wa.me/5514998876534?text=Ol%C3%A1%2C%20vim%20pelo%20link%20da%20bio!",
-   "destaqueBotao": true
+   "imagem": "img/cta-whatsapp.webp",
+   "w": 1600,
+   "h": 837,
+   "alt": "Fale conosco no WhatsApp",
+   "aria": "Chamar no WhatsApp"
   }
  ]
 }
