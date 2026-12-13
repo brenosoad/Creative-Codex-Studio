@@ -1,0 +1,144 @@
+{
+ "nome": "Burguer do Fernando | Brotas-SP",
+ "mostrarNome": true,
+ "titulo": "Burguer do Fernando | Hambúrguer artesanal em Brotas",
+ "descricao": "Cardápio e pedidos do Burguer do Fernando, hamburgueria artesanal em Brotas-SP. Abrimos de quarta a domingo, à noite.",
+ "tagline": "Hambúrguer {artesanal} desde 2017",
+ "tema": {
+  "cor": "#D90000",
+  "cor2": "#FF3030",
+  "fundo": "#0A0A0A"
+ },
+ "logo": {
+  "arquivo": "img/logo-white.png",
+  "w": 420,
+  "h": 388,
+  "largura": 130
+ },
+ "favicon": "img/favicon.png",
+ "iconeApple": "img/apple-touch-icon.png",
+ "og": "img/og.jpg",
+ "analytics": "/api/blinkbio/track",
+ "numeros": [
+  {
+   "valor": "2017",
+   "rotulo": "Desde"
+  },
+  {
+   "valor": "Artesanal",
+   "rotulo": "Hambúrguer"
+  },
+  {
+   "valor": "Brotas",
+   "rotulo": "São Paulo"
+  }
+ ],
+ "botaoFlutuante": {
+  "texto": "Pedir",
+  "id": "fab-pedir",
+  "aria": "Fazer pedido no cardápio online",
+  "link": "https://pedido.anota.ai/loja/burguer-do-fernando"
+ },
+ "cards": [
+  {
+   "tipo": "capa",
+   "id": "capa-pedido",
+   "kicker": "Brotas-SP",
+   "titulo": "Hambúrguer artesanal para pedir agora.",
+   "cta": "Fazer pedido",
+   "aria": "Fazer pedido no cardápio online",
+   "link": "https://pedido.anota.ai/loja/burguer-do-fernando",
+   "imagem": "img/capa.webp",
+   "w": 1817,
+   "h": 866,
+   "posicao": "100% 50%",
+   "alt": "Hambúrguer com bacon, vinagrete e alface em um prato preto"
+  },
+  {
+   "tipo": "parceiro",
+   "id": "hamburgueres",
+   "titulo": "Hambúrgueres",
+   "texto": "Veja os sabores e monte o seu pedido.",
+   "botao": "Pedir",
+   "link": "https://pedido.anota.ai/loja/burguer-do-fernando",
+   "imagem": "img/hamburgueres.webp",
+   "w": 1200,
+   "h": 600,
+   "alt": "Hambúrguer de pão escuro com muçarela e tomate",
+   "selo": "Artesanal"
+  },
+  {
+   "tipo": "parceiro",
+   "id": "sanduiches",
+   "titulo": "Sanduíches",
+   "texto": "Opções no pão francês, com cheddar e bacon.",
+   "botao": "Pedir",
+   "link": "https://pedido.anota.ai/loja/burguer-do-fernando",
+   "imagem": "img/sanduiches.webp",
+   "w": 1200,
+   "h": 600,
+   "alt": "Sanduíche no pão francês com cheddar e bacon"
+  },
+  {
+   "tipo": "parceiro",
+   "id": "combos",
+   "titulo": "Combos",
+   "texto": "Lanche com batata frita.",
+   "botao": "Pedir",
+   "link": "https://pedido.anota.ai/loja/burguer-do-fernando",
+   "imagem": "img/combos.webp",
+   "w": 1200,
+   "h": 600,
+   "alt": "Dois hambúrgueres espetados com palito e batata frita"
+  },
+  {
+   "tipo": "parceiro",
+   "id": "porcoes",
+   "titulo": "Porções",
+   "texto": "Nuggets com molho e outras porções.",
+   "botao": "Pedir",
+   "link": "https://pedido.anota.ai/loja/burguer-do-fernando",
+   "imagem": "img/porcoes.webp",
+   "w": 1200,
+   "h": 600,
+   "alt": "Cesta de nuggets com molho"
+  },
+  {
+   "tipo": "parceiro",
+   "id": "sobremesas",
+   "titulo": "Sobremesas",
+   "texto": "Brownie com creme e morango.",
+   "botao": "Pedir",
+   "link": "https://pedido.anota.ai/loja/burguer-do-fernando",
+   "imagem": "img/sobremesas.webp",
+   "w": 1200,
+   "h": 600,
+   "alt": "Brownie com creme branco e morango"
+  },
+  {
+   "tipo": "parceiro",
+   "id": "horarios",
+   "titulo": "Horários",
+   "texto": "Qua, qui e dom: 18h às 22h30.\nSex e sáb: 18h às 23h.",
+   "botao": "Fazer pedido",
+   "link": "https://pedido.anota.ai/loja/burguer-do-fernando"
+  },
+  {
+   "tipo": "parceiro",
+   "id": "como-chegar",
+   "titulo": "Como chegar",
+   "texto": "Av. Mário Pinotti, 247, Brotas-SP.",
+   "botao": "Abrir no mapa",
+   "link": "https://www.google.com/maps/search/?api=1&query=Av.+M%C3%A1rio+Pinotti+247+Brotas+SP"
+  },
+  {
+   "tipo": "parceiro",
+   "id": "whatsapp",
+   "titulo": "WhatsApp",
+   "texto": "Dúvidas e pedidos: (14) 99887-6534.",
+   "botao": "Chamar no WhatsApp",
+   "link": "https://wa.me/5514998876534?text=Ol%C3%A1%2C%20vim%20pelo%20link%20da%20bio!",
+   "destaqueBotao": true
+  }
+ ]
+}

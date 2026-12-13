@@ -498,7 +498,7 @@ setTimeout(function(){document.documentElement.classList.add('ready')},3000);</s
     app.innerHTML = `
       <header class="top reveal">
         <h1 class="sr-only">${esc(cfg.nome)}</h1>
-        ${cfg.logo?.arquivo ? `<div class="logo"><img src="${esc(asset(cfg.logo.arquivo))}"${cfg.logo.w ? ` width="${+cfg.logo.w}" height="${+cfg.logo.h}"` : ''} alt="${esc(cfg.nome)}" decoding="async"></div>` : ''}
+        ${cfg.logo?.arquivo ? `<div class="logo"${cfg.logo.largura ? ` style="width:min(${+cfg.logo.largura}px,62vw)"` : ''}><img src="${esc(asset(cfg.logo.arquivo))}"${cfg.logo.w ? ` width="${+cfg.logo.w}" height="${+cfg.logo.h}"` : ''} alt="${esc(cfg.nome)}" decoding="async"></div>` : ''}
         ${cfg.mostrarNome && cfg.nome ? (() => { const [a, ...r] = cfg.nome.split('|'); return `<div class="pname"><b>${esc(a.trim())}</b>${r.join('|').trim() ? `<span>${esc(r.join('|').trim())}</span>` : ''}</div>`; })() : ''}
         ${cfg.tagline ? `<p class="tagline" data-f="tagline" data-raw="${esc(cfg.tagline)}"${zk('topo', 'tagline')}>${nl(cfg.tagline).replace(/\{([^}]+)\}/g, '<em>$1</em>')}</p>` : ''}
         ${cfg.numeros?.length ? `<div class="stats" aria-label="Números do perfil">${cfg.numeros.map((n, i) => `<div class="stat"><b data-f="numeros.${i}.valor"${zk('topo', 'numeros' + i + 'valor')}>${esc(n.valor)}</b><span data-f="numeros.${i}.rotulo"${zk('topo', 'numeros' + i + 'rotulo')}>${esc(n.rotulo)}</span></div>`).join('')}</div>` : ''}

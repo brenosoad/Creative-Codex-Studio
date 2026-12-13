@@ -82,7 +82,7 @@ function cleanPos(t) {
 function clean(c) {
   const t = c.tema || {}, cats = {};
   Object.entries(c.categorias || {}).slice(0, 8).forEach(([k, v]) => { if (SLUG.test(k)) cats[k] = str(v, 30); });
-  const logo = c.logo?.arquivo ? { arquivo: imgRef(c.logo.arquivo), w: num(c.logo.w), h: num(c.logo.h) } : undefined;
+  const logo = c.logo?.arquivo ? { arquivo: imgRef(c.logo.arquivo), w: num(c.logo.w), h: num(c.logo.h), largura: (+c.logo.largura >= 60 && +c.logo.largura <= 400) ? Math.round(+c.logo.largura) : undefined } : undefined;
   const fab = c.botaoFlutuante?.texto ? { texto: str(c.botaoFlutuante.texto, 24), id: 'fab', link: link(c.botaoFlutuante.link), aria: str(c.botaoFlutuante.aria, 120) } : undefined;
   return {
     nome: str(c.nome, 80), titulo: str(c.titulo, 120), descricao: str(c.descricao, 300), tagline: str(c.tagline, 160), mostrarNome: c.mostrarNome === true ? true : undefined,
