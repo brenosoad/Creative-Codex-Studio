@@ -119,9 +119,7 @@
    "tipo": "parceiro",
    "id": "horarios",
    "titulo": "Horários",
-   "texto": "Qua, qui e dom: 18h às 22h30.\nSex e sáb: 18h às 23h.",
-   "botao": "Fazer pedido",
-   "link": "https://pedido.anota.ai/loja/burguer-do-fernando"
+   "texto": "Qua, qui e dom: 18h às 22h30.\nSex e sáb: 18h às 23h."
   },
   {
    "tipo": "parceiro",

@@ -8,13 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<script>document.documentElement.classList.add('js');
-try{var s=(window.BB_SLUG||new URLSearchParams(location.search).get('c')||'').toLowerCase(),c=JSON.parse(localStorage.getItem('bbtheme:'+s)||'null'),r=document.documentElement.style;if(c){for(var k in c)r.setProperty(k,c[k]);document.documentElement.classList.add('ready')}}catch(e){}
-if(/[?&]embed/.test(location.search))document.documentElement.classList.add('ready');
-try{if(/^\/b\//.test(location.pathname)&&/[?&]c=/.test(location.search))history.replaceState(null,'',location.pathname)}catch(e){}
-try{var q=new URLSearchParams(location.search),cc=(q.get('c')||'').toLowerCase();if(cc&&!q.has('embed')&&/^[a-z0-9-]{1,32}$/.test(cc)&&/^\/blinkbio\/?(index\.html)?$/.test(location.pathname)&&location.protocol.indexOf('http')===0&&location.hostname.indexOf('localhost')<0)location.replace('/b/'+cc+'/')}catch(e){}
-setTimeout(function(){document.documentElement.classList.add('ready')},3000);</script>
-<style>html.js:not(.ready){background:var(--bg,#101214)}html.js:not(.ready) body{opacity:0}</style>
+<script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@500;700;800&family=Bebas+Neue&family=Oswald:wght@500;700&family=Montserrat:wght@500;800&family=Poppins:wght@500;700&family=Playfair+Display:wght@500;800&family=Dancing+Script:wght@600;700&family=Cinzel:wght@500;800&display=swap" rel="stylesheet">
@@ -86,17 +80,17 @@ setTimeout(function(){document.documentElement.classList.add('ready')},3000);</s
   .logo img { display: block; width: 100%; height: auto; }
   .tagline {
     font-family: "Anton", "Arial Narrow", Impact, sans-serif; font-weight: 400; text-transform: uppercase;
-    font-size: clamp(25px, 7vw, 32px); line-height: 1.2; letter-spacing: .02em; margin-top: 30px; max-width: 18ch; text-wrap: balance;
+    font-size: clamp(25px, 7vw, 32px); line-height: 1.2; letter-spacing: .02em; margin-top: 20px; max-width: 18ch; text-wrap: balance;
   }
-  .pname { margin-top: 30px; padding: 0 10px; display: grid; gap: 4px; justify-items: center; text-align: center; }
-  .pname b { font-family: "Anton", "Arial Narrow", Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(24px, 7.2vw, 32px); line-height: 1.08; letter-spacing: .03em; text-wrap: balance; }
+  .pname { margin-top: 18px; display: grid; gap: 4px; justify-items: center; }
+  .pname b { font-family: "Anton", "Arial Narrow", Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(26px, 8vw, 36px); line-height: 1.05; letter-spacing: .03em; }
   .pname span { font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--orange); }
   .tagline em { font-style: normal; color: var(--orange); }
-  .stats { display: flex; width: 100%; margin: 22px 0 8px; padding-top: 18px; border-top: 1px solid var(--sep, rgba(255,255,255,.1)); }
+  .stats { display: flex; width: 100%; margin: 22px 0 8px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.1); }
   .stat { flex: 1; text-align: center; padding: 0 6px; }
-  .stat + .stat { border-left: 1px solid var(--sep, rgba(255,255,255,.1)); }
-  .stat b { color: var(--num, inherit); display: block; font-family: "Anton", Impact, sans-serif; font-weight: 400; font-size: 28px; letter-spacing: .02em; line-height: 1.2; }
-  .stat span { display: block; margin-top: 4px; font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--num, var(--page-mut, var(--muted))); }
+  .stat + .stat { border-left: 1px solid rgba(255,255,255,.1); }
+  .stat b { display: block; font-family: "Anton", Impact, sans-serif; font-weight: 400; font-size: 28px; letter-spacing: .02em; line-height: 1.2; }
+  .stat span { display: block; margin-top: 4px; font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 
   /* Filtros */
   .filters { display: flex; justify-content: safe center; gap: 8px; overflow-x: auto; padding: 2px 2px 16px; scrollbar-width: none; }
@@ -142,15 +136,14 @@ setTimeout(function(){document.documentElement.classList.add('ready')},3000);</s
   .code.done .lbl { color: #111; }
   .go {
     display: flex; align-items: center; gap: 6px; padding: 0 16px; min-height: 48px; border-radius: 14px;
-    background: var(--btn, #fff); color: var(--btnink, #111); font-weight: 800; font-size: 13.5px; white-space: nowrap; transition: .2s var(--ease);
+    background: #fff; color: #111; font-weight: 800; font-size: 13.5px; white-space: nowrap; transition: .2s var(--ease);
   }
   .go:hover { background: var(--orange); }
   .go:active { transform: scale(.97); }
 
   /* Capa */
   .hero { background: var(--card); border: 1px solid var(--line); }
-  .hero .img { aspect-ratio: var(--ar, 4 / 3); }
-  .hero .img picture { display: contents; }
+  .hero .img { aspect-ratio: 4 / 3; }
   .hero .img::after { background: none; }
   .hero .content { position: static; padding: 18px 18px 20px; }
   .kicker {
@@ -160,15 +153,10 @@ setTimeout(function(){document.documentElement.classList.add('ready')},3000);</s
   .hero h2 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 36px; line-height: 1.18; letter-spacing: .015em; max-width: 15ch; }
   .hero .cta {
     display: inline-flex; align-items: center; gap: 10px; margin-top: 16px;
-    background: var(--btn, #fff); color: var(--btnink, #111); font-weight: 800; font-size: 14.5px; padding: 13px 20px; border-radius: 999px;
+    background: #fff; color: #111; font-weight: 800; font-size: 14.5px; padding: 13px 20px; border-radius: 999px;
     transition: .2s var(--ease);
   }
   .hero:hover .cta { background: var(--orange); }
-  @media (max-width: 759px) {
-    .hero:not(.al-direita) .content { text-align: center; }
-    .hero .content { border-top: 1px solid var(--sep, rgba(255,255,255,.14)); }
-    .hero:not(.al-direita) h2 { margin-inline: auto; }
-  }
   .al-centro { text-align: center; }
   .al-direita { text-align: right; }
   .hero.al-centro h2 { margin-inline: auto; }
@@ -198,8 +186,6 @@ setTimeout(function(){document.documentElement.classList.add('ready')},3000);</s
   .growth:hover { border-color: transparent; box-shadow: 0 14px 40px rgba(var(--o-rgb), .3); }
 
   /* Sorteio (branco) */
-  .card[style*="--card"] { background: var(--card); color: var(--ink); }
-  .card[style*="--ink"] p, .card[style*="--ink"] .body p { color: inherit; opacity: .82; }
   .light { background: #fff; color: #111; border-color: #fff; }
   .light .body p { color: #555; }
   .light .go { background: #111; color: #fff; }
@@ -208,12 +194,11 @@ setTimeout(function(){document.documentElement.classList.add('ready')},3000);</s
   .light .go.full { flex: 1; justify-content: center; }
 
   .actions .go.full { flex: 1; justify-content: center; }
-  .actions .go.accent { background: var(--orange); }
+  .actions .go.accent { background: var(--orange); color: #fff; }
   .actions .go.accent:hover { background: #fff; }
 
-  footer { text-align: center; font-size: 12px; color: var(--page-mut, #6f6f6f); margin-top: 26px; line-height: 1.7; }
-  footer strong { color: var(--page-ink, #fff); font-size: 14.5px; }
-  .tagline, .pname b { color: var(--page-ink, #fff); }
+  footer { text-align: center; font-size: 12px; color: #6f6f6f; margin-top: 26px; line-height: 1.7; }
+  footer strong { color: #fff; font-size: 14.5px; }
   .partner.noimg .img { display: none; }
   .cards > .partner.noimg { grid-column: 1 / -1; }
   .cards > .partner.noimg .body { padding: 22px; }
@@ -227,7 +212,7 @@ setTimeout(function(){document.documentElement.classList.add('ready')},3000);</s
   .fab {
     position: fixed; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 20;
     display: flex; align-items: center; gap: 8px;
-    background: var(--orange); color: #111; font-weight: 800; font-size: 14px;
+    background: var(--orange); color: #fff; font-weight: 800; font-size: 14px;
     padding: 14px 18px; border-radius: 999px; box-shadow: 0 10px 30px rgba(var(--o-rgb), .45);
     transform: translateY(90px); opacity: 0; transition: .35s var(--ease);
   }
@@ -279,7 +264,6 @@ setTimeout(function(){document.documentElement.classList.add('ready')},3000);</s
     .hero .img { position: absolute; inset: 0; aspect-ratio: auto; }
     .hero .img::after { background: linear-gradient(90deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,.22) 42%, transparent 66%); }
     .hero .content { position: absolute; inset: 0 auto 0 0; max-width: 56%; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 40px 44px; }
-    .card.hero[style] .content { color: #fff; }
     .hero h2 { font-size: clamp(40px, 5vw, 62px); max-width: 14ch; text-shadow: 0 2px 14px rgba(0,0,0,.45); }
     .hero .cta { font-size: 16px; padding: 15px 24px; }
     .hero.al-centro .content { inset: 0; max-width: none; align-items: center; }
@@ -310,7 +294,6 @@ setTimeout(function(){document.documentElement.classList.add('ready')},3000);</s
     .cards > .partner.noimg:not([data-w]) { grid-column: 1 / -1; }
     .cards > .partner.lastp { grid-column: span 2; flex-direction: column; }
     .cards > .partner[data-w=meia] { flex-direction: column; }
-    .cards > .partner[data-w=terco] .img { aspect-ratio: 1 / 1; }
     .cards > .partner.lastp .img { flex: none; aspect-ratio: 2 / 1; min-height: 0; }
     .cards > .partner.lastp .body { justify-content: flex-start; padding: 16px; }
     .cards > .partner.lastp .body p { margin-bottom: 14px; }
@@ -410,19 +393,13 @@ setTimeout(function(){document.documentElement.classList.add('ready')},3000);</s
     const hex = /^#[0-9a-f]{6}$/i;
     if (hex.test(t.cor)) { root.setProperty('--orange', t.cor); root.setProperty('--o-rgb', [1, 3, 5].map(i => parseInt(t.cor.slice(i, i + 2), 16)).join(', ')); }
     if (hex.test(t.cor2)) root.setProperty('--orange-2', t.cor2);
-    if (hex.test(t.numeros)) { root.setProperty('--num', t.numeros); } else { root.removeProperty('--num'); }
-    root.setProperty('--page-mut', hex.test(t.fundo) && ((v) => { const [r, g, b] = [1, 3, 5].map(i => parseInt(v.slice(i, i + 2), 16)); return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 > .55; })(t.fundo) ? '#3d3d3d' : '#8a8a8a');
-    root.setProperty('--page-ink', hex.test(t.fundo) && ((v) => { const [r, g, b] = [1, 3, 5].map(i => parseInt(v.slice(i, i + 2), 16)); return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 > .55; })(t.fundo) ? '#111111' : '#ffffff');
-    root.setProperty('--sep', hex.test(t.fundo) && ((v) => { const [r, g, b] = [1, 3, 5].map(i => parseInt(v.slice(i, i + 2), 16)); return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 > .55; })(t.fundo) ? 'rgba(0,0,0,.32)' : 'rgba(255,255,255,.1)');
     if (hex.test(t.fundo)) { root.setProperty('--bg', t.fundo); $('meta[name=theme-color]').content = t.fundo; }
-    document.documentElement.classList.add('ready');
-    try { const o = {}; ['--orange', '--o-rgb', '--orange-2', '--num', '--sep', '--page-ink', '--page-mut', '--bg'].forEach(k => { const v = root.getPropertyValue(k); if (v) o[k] = v; }); if (!EMBED) localStorage.setItem('bbtheme:' + slug, JSON.stringify(o)); } catch {}
     document.title = cfg.titulo || cfg.nome;
     const meta = (attr, key, val) => { if (!val) return; const m = document.createElement('meta'); m.setAttribute(attr, key); m.content = val; m.dataset.bb = ''; document.head.append(m); };
     meta('name', 'description', cfg.descricao);
     meta('property', 'og:title', cfg.titulo || cfg.nome);
     meta('property', 'og:description', cfg.descricao);
-    if (cfg.og) meta('property', 'og:image', new URL(asset(cfg.og), document.baseURI).href);
+    if (cfg.og) meta('property', 'og:image', new URL(asset(cfg.og), location.href).href);
     const link = (rel, href, extra = {}) => { if (!href) return; const l = document.createElement('link'); l.rel = rel; l.href = href; l.dataset.bb = ''; Object.assign(l, extra); document.head.append(l); };
     link('icon', asset(cfg.favicon || ''), { type: 'image/png' });
     link('apple-touch-icon', asset(cfg.iconeApple || ''));
@@ -458,15 +435,11 @@ setTimeout(function(){document.documentElement.classList.add('ready')},3000);</s
     };
     const wa = c => ((WM[c.id] || c._w) ? ` data-w="${esc(WM[c.id] || c._w)}"` : '');
     const al = c => (c.alinhar === 'centro' || c.alinhar === 'direita' ? ' al-' + c.alinhar : '');
-    const HX = /^#[0-9a-f]{6}$/i;
-    const lum = h => { const [r, g, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
-    const inkOf = h => (lum(h) > .4 ? '#111' : '#fff');
-    const cs = c => { const o = []; if (HX.test(c.bg)) o.push(`--card:${c.bg}`, `--ink:${inkOf(c.bg)}`); if (HX.test(c.btn)) o.push(`--btn:${c.btn}`, `--btnink:${inkOf(c.btn)}`); return o.length ? ` style="${o.join(';')}"` : ''; };
     const card = c => {
       const id = esc(c.id), cat = c.cat ? ` data-cat="${esc(c.cat)}"` : '';
       if (c.tipo === 'capa') return `
-        <article class="card hero${al(c)} reveal" id="hero" data-id="${id}"${cs(c)}>
-          <div class="img"${(c.imagemCel ? c.wc && c.hc : c.w && c.h) ? ` style="--ar:${+(c.imagemCel ? c.wc : c.w)} / ${+(c.imagemCel ? c.hc : c.h)}"` : ''}>${c.imagemCel && c.imagem ? `<picture><source media="(max-width: 759px)" srcset="${esc(asset(c.imagemCel))}"${c.wc ? ` width="${+c.wc}" height="${+c.hc}"` : ''}>${img(c, false)}</picture>` : img(c, false)}</div>
+        <article class="card hero${al(c)} reveal" id="hero" data-id="${id}">
+          <div class="img">${img(c, false)}</div>
           <div class="content">
             ${c.kicker ? `<span class="kicker" data-f="kicker"${zk(c.id, 'kicker')}>${nl(c.kicker)}</span>` : ''}
             <h2 data-f="titulo"${zk(c.id, 'titulo')}>${nl(c.titulo)}</h2>
@@ -475,14 +448,14 @@ setTimeout(function(){document.documentElement.classList.add('ready')},3000);</s
           <a class="link" target="_blank" rel="noopener" aria-label="${esc(c.aria || c.cta || c.titulo)}" href="${esc(url(c.link))}"></a>
         </article>`;
       if (c.tipo === 'destaque') return `
-        <article class="card growth${al(c)} reveal"${cat}${wa(c)} data-id="${id}"${cs(c)}>
+        <article class="card growth${al(c)} reveal"${cat}${wa(c)} data-id="${id}">
           <div class="brand" data-f="marca"${zk(c.id, 'marca')}>${esc(c.marca)}</div>
           <div class="big"><span data-f="valor"${zk(c.id, 'valor')}>${esc(c.valor)}</span><small data-f="sufixo"${zk(c.id, 'sufixo')}>${esc(c.sufixo)}</small></div>
           <p data-f="texto"${zk(c.id, 'texto')}>${nl(c.texto)}</p>
           <div class="actions">${code(c)}${go(c)}</div>
         </article>`;
       return `
-        <article class="card partner${c.claro ? ' light' : ''}${c.imagem ? '' : ' noimg'}${c._last ? ' lastp' : ''}${al(c)} reveal"${cat}${wa(c)} data-id="${id}"${cs(c)}>
+        <article class="card partner${c.claro ? ' light' : ''}${c.imagem ? '' : ' noimg'}${c._last ? ' lastp' : ''}${al(c)} reveal"${cat}${wa(c)} data-id="${id}">
           <div class="img">${img(c, true)}${c.selo ? `<span class="badge" data-f="selo"${zk(c.id, 'selo')}>${esc(c.selo)}</span>` : ''}</div>
           <div class="body">
             <h3 data-f="titulo"${zk(c.id, 'titulo')}>${nl(c.titulo)}</h3>
@@ -508,7 +481,7 @@ setTimeout(function(){document.documentElement.classList.add('ready')},3000);</s
         ${usedCats.map(k => `<button class="chip" type="button" data-filter="${esc(k)}" aria-pressed="false">${esc(cats[k])}</button>`).join('')}
       </nav>` : ''}
       <section class="cards${MODE === 'pc' && Object.keys(WM).length ? ' manual' : ''}${MODE === 'cel' && Object.values(WM).includes('meia') ? ' mcel' : ''}">${(() => {
-        const seen = new Set(), base = (cfg.cards || []).map((c, i) => { let id = c.id || 'card-' + (i + 1); while (seen.has(id)) id += 'x'; seen.add(id); return id === c.id ? c : { ...c, id }; }), all = [];
+        const base = [...(cfg.cards || [])], all = [];
         const byId = new Map(base.map(c => [c.id, c]));
         (LY.ordem || []).forEach(i => { if (byId.has(i)) { all.push(byId.get(i)); byId.delete(i); } });
         byId.forEach(c => all.push(c));
@@ -530,12 +503,11 @@ setTimeout(function(){document.documentElement.classList.add('ready')},3000);</s
       })()}</section>
       <footer>
         <strong>© ${esc(cfg.nome)}</strong><br>
-        <a class="credit" href="https://www.creativecodex.com.br/" target="_blank" rel="noopener" aria-label="Desenvolvido por BlinkBio, Creative Codex Studio"><img src="assets/${HX.test((cfg.tema || {}).fundo) && lum(cfg.tema.fundo) > .45 ? 'logo.png' : 'logo-dark.png'}" width="208" height="52" alt="BlinkBio by Creative Codex" loading="lazy" decoding="async"></a>
+        <a class="credit" href="https://www.creativecodex.com.br/" target="_blank" rel="noopener" aria-label="Desenvolvido por BlinkBio, Creative Codex Studio"><img src="assets/logo-dark.png" width="208" height="52" alt="BlinkBio by Creative Codex" loading="lazy" decoding="async"></a>
       </footer>`;
     $('#fab-slot').innerHTML = fabC?.texto ? `<a class="fab" id="fab" data-id="${esc(fabC.id || 'fab')}" target="_blank" rel="noopener" aria-label="${esc(fabC.aria || fabC.texto)}" href="${esc(url(fabC.link))}">${esc(fabC.texto)} ${ARROW}</a>` : '';
 
     /* Interações */
-    document.addEventListener('click', e => { if (e.target.closest('a[href="#"]')) e.preventDefault(); }, sig);
     track('page_view', { ref: document.referrer });
     document.addEventListener('click', e => {
       const el = e.target.closest('a, button');
@@ -771,7 +743,7 @@ setTimeout(function(){document.documentElement.classList.add('ready')},3000);</s
     parent.postMessage({ type: 'bb-ready' }, location.origin);
     return;
   }
-  const slug = (window.BB_SLUG || params.get('c') || document.documentElement.dataset.default || '').toLowerCase();
+  const slug = (params.get('c') || document.documentElement.dataset.default || '').toLowerCase();
   try {
     if (!/^[a-z0-9-]{1,32}$/.test(slug)) throw 0;
     mount(await loadConfig(slug), slug);
