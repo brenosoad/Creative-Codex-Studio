@@ -825,7 +825,7 @@ function vList() {
   const l = filtered(), cnt = (k) => k === 'todos' ? S.prospects.filter((p) => p.status !== 'perdido').length : S.prospects.filter((p) => p.status === k).length;
   const th = (k, t) => `<th class="s ${S.sort === k ? 'on' : ''}" data-act="sort" data-k="${k}">${t}${S.sort === k ? (S.dir === 'asc' ? ' ↑' : ' ↓') : ''}</th>`;
   return `<div class="tools"><div class="search">${ic('search')}<input id="q" type="search" placeholder="Buscar lead ( / )" value="${esc(S.q)}" aria-label="Buscar"></div>
-    ${!isIntern() ? `<button class="btn gh" data-act="export">${ic('dl')}CSV</button><button class="btn gh" data-act="backup">${ic('dl')}Backup</button><button class="btn gh" data-act="restore">${ic('ul')}Restaurar</button>` : `<button class="btn gh" data-act="export">${ic('dl')}CSV</button>`}</div>
+    ${!isIntern() ? `<button class="btn gh" data-act="export">${ic('dl')}CSV</button><button class="btn gh" data-act="backup">${ic('dl')}Backup</button><button class="btn gh" data-act="restore">${ic('ul')}Restaurar</button><button class="btn gh" data-act="import-leads">${ic('ul')}Importar leads</button>` : `<button class="btn gh" data-act="export">${ic('dl')}CSV</button>`}</div>
   <div class="chips" role="group" aria-label="Status">${['todos', ...Object.keys(STATUS)].map((k) => `<button class="chip ${S.filter === k ? 'on' : ''}" data-act="filter" data-k="${k}">${k === 'todos' ? 'Todos' : STATUS[k]}<b>${cnt(k)}</b></button>`).join('')}</div>
   ${(() => { const o = isIntern() ? [['todos', 'Todos os leads'], ['livres', 'Só livres'], ['meus', 'Só meus']] : [['todos', 'Todos os responsáveis'], ['dono', 'Do dono'], ...staff().map(([k, n]) => [k, 'De ' + n])]; return `<div class="tools" style="margin-bottom:12px"><select data-act="resp-sel" aria-label="Filtrar por responsável" style="width:auto;padding:.5rem .8rem;border-radius:10px;border:1px solid var(--line);background:var(--panel)">${o.map(([k, t]) => `<option value="${k}" ${S.resp === k ? 'selected' : ''}>${t}</option>`).join('')}</select></div>`; })()}
   <div class="tw">${l.length ? `<table><thead><tr>${th('name', 'Cliente')}<th>Serviço</th><th class="money s ${S.sort === 'value' ? 'on' : ''}" data-act="sort" data-k="value">Valor${S.sort === 'value' ? (S.dir === 'asc' ? ' ↑' : ' ↓') : ''}</th><th>Status</th>${th('date', 'Cadastro')}${th('next', 'Próximo contato')}<th></th></tr></thead>
@@ -1375,6 +1375,33 @@ function restore() {
   inp.click();
 }
 
+function importLeads() {
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
+  inp.onchange = () => {
+    inp.files[0].text().then((txt) => {
+      const d = JSON.parse(txt), src = Array.isArray(d) ? d : d.prospects;
+      if (!Array.isArray(src)) throw new Error('arquivo inválido');
+      const dg = (v) => String(v || '').replace(/\D/g, '').slice(-9), nm = (v) => String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+      const ph = new Set(S.prospects.map((p) => dg(p.contact)).filter((x) => x.length >= 8)), nms = new Set(S.prospects.map((p) => nm(p.name))), ids = new Set(S.prospects.map((p) => p.id));
+      const add = [];
+      src.forEach((p) => {
+        if (!p || !p.name || ids.has(p.id)) return;
+        const k = dg(p.contact), n = nm(p.name);
+        if ((k.length >= 8 && ph.has(k)) || nms.has(n)) return;
+        ph.add(k); nms.add(n); add.push(p);
+      });
+      const dup = src.length - add.length;
+      if (!add.length) { toast('Nenhum lead novo: todos já estão no painel.', { type: 'err' }); return; }
+      dialog({ title: 'Importar leads', body: `<p style="color:var(--dim)"><b style="color:var(--text)">${add.length}</b> lead(s) novo(s) entram como <b style="color:var(--text)">Novo</b>, sem responsável.${dup ? ` ${dup} já existe(m) e será(ão) ignorado(s).` : ''}</p>`, ok: 'Importar', onOk: () => {
+        const now = Date.now();
+        add.forEach((p) => S.prospects.push({ ...p, id: p.id || uid(), status: 'novo', responsavel: 'dono', claimedBy: '', closedAt: null, history: [{ at: new Date().toISOString(), type: 'new', text: 'Importado' }], updatedAt: now }));
+        save(); render(); toast(add.length + ' lead(s) importado(s).', { type: 'ok' });
+      } });
+    }).catch((e) => toast('Não consegui ler o arquivo: ' + e.message, { type: 'err' }));
+  };
+  inp.click();
+}
+
 /* ---------- eventos ---------- */
 document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-act]'); if (!t) return;
@@ -1392,6 +1419,7 @@ document.addEventListener('click', (e) => {
     case 'export': exportCsv(); break;
     case 'backup': download(`backup_painel_${today()}.json`, JSON.stringify({ prospects: S.prospects, goals: S.goals, goal: S.goal, at: new Date().toISOString() }, null, 1), 'application/json'); break;
     case 'restore': restore(); break;
+    case 'import-leads': importLeads(); break;
     case 'emp-new': empDialog(null); break;
     case 'owner-pw': ownerPwDialog(); break;
     case 'emp-edit': empDialog((S.team || []).find((x) => x.id === id)); break;
