@@ -135,6 +135,13 @@ body.as{padding-top:40px}body.as .side{top:40px!important;height:calc(100vh - 40
 .st.perdido{background:rgba(248,113,113,.15);color:var(--red)}
 .nc{font-size:.85rem;color:var(--dim)}.nc.over{color:var(--red);font-weight:700}.nc.today{color:var(--amber);font-weight:700}
 .acts{display:flex;gap:4px;justify-content:flex-end}
+@media (min-width:901px){.staff-t{table-layout:fixed;width:100%}
+.staff-t th:nth-child(1){width:26%}.staff-t th:nth-child(2){width:12%}.staff-t th:nth-child(3){width:16%}.staff-t th:nth-child(4){width:12%}.staff-t th:nth-child(5){width:34%}}
+.staff-t td{vertical-align:middle}
+.staff-t .acts .btn{justify-content:center;text-align:center;padding-left:8px;padding-right:8px}
+.staff-t .acts>:nth-child(1){width:92px}.staff-t .acts>:nth-child(2){width:100px}.staff-t .acts>:nth-child(3){width:118px}.staff-t .acts>:nth-child(4){width:88px}
+.staff-t .acts .ph{display:inline-block}
+@media (max-width:900px){.staff-t .acts{flex-wrap:wrap;width:100%}.staff-t .acts .ph{display:none}.staff-t .acts>*{width:auto!important;flex:1 1 calc(50% - 4px);white-space:nowrap}}
 .ib{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;border:0;background:none;color:var(--dim)}
 .ib:hover{background:var(--panel2);color:var(--text)}.ib.del:hover{color:var(--red)}
 .empty{padding:50px 20px;text-align:center;color:var(--dim)}
@@ -883,11 +890,11 @@ function vTeam() {
   const t = S.team;
   const head = `<div class="tools"><div class="hint" style="margin:0;flex:1">Cada pessoa entra com a própria senha. Quem pega um lead primeiro fica com ele, e os outros não veem o nome.</div><button class="btn gh" data-act="owner-pw">Trocar minha senha</button><button class="btn pri" data-act="emp-new">${ic('plus')}Novo funcionário</button></div>`;
   if (!t) return head + '<div class="card empty"><p>Carregando...</p></div>';
-  const staffH = head + `<div class="tw"><table><thead><tr><th>Nome</th><th>Status</th><th>Leads atendendo</th><th>Fechados</th><th></th></tr></thead><tbody>${t.map((e) => `<tr>
+  const staffH = head + `<div class="tw"><table class="staff-t"><thead><tr><th>Nome</th><th>Status</th><th>Leads atendendo</th><th>Fechados</th><th></th></tr></thead><tbody>${t.map((e) => `<tr>
     <td class="c-main"><div class="nm">${esc(e.name)}</div></td>
     <td data-l="Status"><span class="tag" style="margin:0;${e.active ? '' : 'color:var(--dim);background:rgba(255,255,255,.06)'}">${e.active ? 'Ativo' : 'Inativo'}</span></td>
     <td data-l="Leads">${e.leads}</td><td data-l="Fechados">${e.closed}</td>
-    <td class="c-act"><div class="acts"><button class="btn sm gh" data-act="emp-edit" data-id="${esc(e.id)}">${ic('edit')}Editar</button><button class="btn sm gh" data-act="emp-toggle" data-id="${esc(e.id)}">${e.active ? 'Desativar' : 'Reativar'}</button>${e.leads ? `<button class="btn sm gh" data-act="emp-release" data-id="${esc(e.id)}">Liberar leads</button>` : ''}<button class="btn sm gh" data-act="emp-del" data-id="${esc(e.id)}" title="Excluir funcionário" aria-label="Excluir ${esc(e.name)}" style="color:#ff8f8f">Excluir</button></div></td></tr>`).join('')}</tbody></table></div>`
+    <td class="c-act"><div class="acts"><button class="btn sm gh" data-act="emp-edit" data-id="${esc(e.id)}">${ic('edit')}Editar</button><button class="btn sm gh" data-act="emp-toggle" data-id="${esc(e.id)}">${e.active ? 'Desativar' : 'Reativar'}</button>${e.leads ? `<button class="btn sm gh" data-act="emp-release" data-id="${esc(e.id)}">Liberar leads</button>` : '<span class="ph" aria-hidden="true"></span>'}<button class="btn sm gh" data-act="emp-del" data-id="${esc(e.id)}" title="Excluir funcionário" aria-label="Excluir ${esc(e.name)}" style="color:#ff8f8f">Excluir</button></div></td></tr>`).join('')}</tbody></table></div>`
   ;const logH = `${S.log.length ? `<div class="card">${S.log.slice(0, 40).map(logLine).join('')}</div>` : '<div class="card empty"><p>Nada registrado ainda.</p></div>'}`
   ;const bakH = `<div class="tools"><div class="hint" style="margin:0;flex:1">Backup automático todo dia, guarda os últimos 14.</div><button class="btn gh" data-act="bak-new">${ic('dl')}Fazer backup agora</button></div>`
     + (S.baks.length ? `<div class="tw"><table><thead><tr><th>Data</th><th>Tipo</th><th>Leads</th><th></th></tr></thead><tbody>${S.baks.map((b) => `<tr><td class="c-main"><div class="nm">${new Date(b.at).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</div></td><td data-l="Tipo">${esc(b.kind)}</td><td data-l="Leads">${b.count}</td><td class="c-act"><div class="acts"><button class="btn sm gh" data-act="bak-dl" data-id="${esc(b.id)}">${ic('dl')}Baixar</button><button class="btn sm gh" data-act="bak-restore" data-id="${esc(b.id)}">Restaurar</button></div></td></tr>`).join('')}</tbody></table></div>` : '<div class="card empty"><p>Nenhum backup ainda.</p></div>');
