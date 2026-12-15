@@ -517,6 +517,16 @@ export default async function handler(req, res) {
         const name = trim(b.name, 40), pw = String(b.password || '');
         let e = b.id ? emps.find((x) => x.id === String(b.id)) : null;
         if (b.id && !e) return res.status(404).json({ error: 'Funcionário não encontrado.' });
+        if (e && b.remove === true) { // exclui de vez: leads em aberto voltam para a fila, vendas fechadas ficam no histórico
+          for (const p of current.prospects) {
+            if (claimOf(p) === e.id && p.status !== 'fechado' && p.status !== 'perdido') { p.claimedBy = ''; if (p.responsavel === e.id) p.responsavel = 'dono'; p.status = 'novo'; p.updatedAt = Date.now(); }
+          }
+          emps.splice(emps.indexOf(e), 1);
+          await kv.set(KEY, current);
+          await kv.set(EMP_KEY, emps);
+          await logPush([{ at: Date.now(), by: 'dono', type: 'security', text: `Funcionário excluído: ${e.name}` }]);
+          return res.status(200).json({ ok: true });
+        }
         if (!e && name.length < 2) return res.status(400).json({ error: 'Informe o nome.' });
         if (!e && pw.length < 6) return res.status(400).json({ error: 'A senha precisa ter pelo menos 6 caracteres.' });
         if (e && pw && pw.length < 6) return res.status(400).json({ error: 'A senha precisa ter pelo menos 6 caracteres.' });
