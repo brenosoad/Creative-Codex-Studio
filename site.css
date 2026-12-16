@@ -738,3 +738,12 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
 /* depoimentos: tom violeta para separar de processo */
 .testi{--bg:#1A1352;background:radial-gradient(900px 500px at 50% 0%,rgba(139,124,255,.22),transparent 70%),linear-gradient(180deg,#1A1352,#140F3C)}
 .sec,.work{overflow-x:clip!important;overflow-y:visible!important}
+/* ondas só no BlinkBio; demais seções voltam aos cantos arredondados */
+.sec::after,.work::after{display:none!important}
+.sec,.work{border-radius:40px 40px 0 0;margin-top:-40px}
+.sec.light,.work.light{box-shadow:0 -22px 50px -30px rgba(0,0,0,.45)!important}
+.sec.dark:not(.hero){box-shadow:0 -22px 50px -30px rgba(0,0,0,.6)!important}
+.sec.bb{border-radius:0;margin-top:-59px;padding-top:calc(clamp(5rem,10vw,8.5rem) + 59px);box-shadow:none!important;overflow:hidden!important;
+-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 38C160 6 320 6 480 30s320 30 480 4 320-30 480-2V60H0z'/%3E%3C/svg%3E") top/100% 60px no-repeat,linear-gradient(#000,#000) bottom/100% calc(100% - 59px) no-repeat;
+mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 38C160 6 320 6 480 30s320 30 480 4 320-30 480-2V60H0z'/%3E%3C/svg%3E") top/100% 60px no-repeat,linear-gradient(#000,#000) bottom/100% calc(100% - 59px) no-repeat}
+@media(max-width:700px){.sec.bb{margin-top:-35px;padding-top:calc(4.2rem + 35px)}}
