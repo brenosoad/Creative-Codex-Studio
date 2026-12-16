@@ -666,3 +666,4 @@ html.js .hero-art .ha-2{animation-delay:.15s}html.js .hero-art .ha-3{animation-d
 .work-track .pc-cta-in h3{flex:1 1 280px}
 .work-track .pc-cta-in p{flex:1 1 280px}
 .work .pc-img img{object-position:50% 50%}
+.hero .hl .ln>span{white-space:nowrap}
