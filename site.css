@@ -781,3 +781,13 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
 .h2,h1,h2,h3{letter-spacing:-.02em}
 .eyebrow,.chip,.tag-c,.tags span,.in-code,.in-small,.scroll-hint span{font-family:var(--f-b);font-weight:600;letter-spacing:.01em}
 @media(max-width:860px){.sec p,.acc-p p{text-align:left;hyphens:manual;-webkit-hyphens:manual}.sec-head p,.sec-head .sub{text-align:center}}
+/* processo v2 */
+.process{background:radial-gradient(700px 420px at 12% 18%,rgba(109,59,255,.18),transparent 70%),#0D0B1A}
+.proc-grid{grid-template-columns:.8fr 1.2fr}
+.proc-head .h2{font-size:clamp(2rem,3.3vw,3rem);line-height:1.08}
+.proc-cta{margin-top:1.8rem}
+.proc-note{margin-top:.8rem;font-size:.85rem;color:var(--mut)}
+.steps li{opacity:.7}
+.steps li.on{opacity:1;background:linear-gradient(155deg,#1f1a3d,#17142B)}
+.steps li:hover{opacity:1}
+@media(max-width:860px){.proc-cta{width:100%;justify-content:center}}
