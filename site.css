@@ -791,3 +791,15 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
 .steps li.on{opacity:1;background:linear-gradient(155deg,#1f1a3d,#17142B)}
 .steps li:hover{opacity:1}
 @media(max-width:860px){.proc-cta{width:100%;justify-content:center}}
+/* áreas de toque (celular) */
+@media(max-width:860px){
+.nav .lang{min-height:40px;min-width:40px;display:inline-flex;align-items:center;justify-content:center}
+.lnk{display:inline-flex;align-items:center;min-height:44px}
+.work-filter button{min-height:40px}
+footer a,.foot a,.foot-bot a,.foot-nav a,.foot-links a{display:inline-flex;align-items:center;min-height:40px;padding-block:.4rem}
+.foot-bot span:last-child{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem}
+.pc-cta .follow a{min-height:44px}
+.bb-note a{display:inline-block;padding-block:.5rem}
+.contact a{min-height:44px}
+}
+@media(max-width:860px){.foot-bot span:last-child{justify-content:flex-start}.foot-bot span:last-child a{margin:0}}
