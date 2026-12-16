@@ -2,7 +2,7 @@
 :root{
   --blue:#4B32D9;--cyan:#8B7CFF;--amber:#ffb547;
   --bg:#0D0B1A;--bg2:#17142B;--card:#17142B;--txt:#F4F3F8;--mut:#A29FB8;--line:rgba(255,255,255,.1);
-  --f-d:'Satoshi','DM Sans',system-ui,sans-serif;--f-b:'Satoshi','DM Sans',system-ui,-apple-system,Segoe UI,sans-serif;--f-m:'JetBrains Mono',ui-monospace,monospace;
+  --f-d:'Montserrat',system-ui,sans-serif;--f-b:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;--f-m:'Inter',system-ui,sans-serif;
   --ease:cubic-bezier(.2,.8,.2,1);--r:24px;--gut:clamp(20px,5vw,56px);
   color-scheme:dark;
 }
@@ -523,7 +523,7 @@ html.js .hero-foot[data-r].in{transform:translateX(-50%)}
 @media (max-width:900px){.bb-for{text-align:center}}
 
 /* ---------- hero v4: tipografia Montserrat/Inter, esfera maior, ondas ---------- */
-.nav,.hero{--f-h:'Montserrat','Satoshi','DM Sans',system-ui,sans-serif;--f-i:'Inter','Satoshi',system-ui,-apple-system,sans-serif}
+.nav,.hero{--f-h:var(--f-d);--f-i:var(--f-b)}
 .nav{width:min(1350px,calc(100% - 28px));padding:.6rem .7rem .6rem 1.1rem}
 .nav .brand{font:800 1.3rem/1 var(--f-h);letter-spacing:-.02em}
 .nav .brand b{color:#8B5CFF}
@@ -776,3 +776,8 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
 .cc-act .cc-yes{background:#6D3BFF;border-color:#6D3BFF}
 .cc-act button:hover{filter:brightness(1.15)}
 @media(max-width:600px){.cc-banner{left:10px;bottom:84px;width:calc(100% - 20px)}}
+
+/* tipografia: apenas Montserrat (títulos) e Inter (texto) */
+.h2,h1,h2,h3{letter-spacing:-.02em}
+.eyebrow,.chip,.tag-c,.tags span,.in-code,.in-small,.scroll-hint span{font-family:var(--f-b);font-weight:600;letter-spacing:.01em}
+@media(max-width:860px){.sec p,.acc-p p{text-align:left;hyphens:manual;-webkit-hyphens:manual}.sec-head p,.sec-head .sub{text-align:center}}
