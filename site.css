@@ -632,3 +632,23 @@ html.js .hero-art .ha-2{animation-delay:.15s}html.js .hero-art .ha-3{animation-d
   .ha-1 img{aspect-ratio:16/9.4}
   .ha-ph{right:12%;bottom:5%}
 }
+
+/* hero v7: colunas de sites em movimento + celular */
+.hero-art{display:flex;gap:18px;pointer-events:none}
+.ha{all:unset}
+.hero-art .hcol{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)}
+.htrk{display:flex;flex-direction:column;gap:18px;animation:hcUp 46s linear infinite}
+.c2 .htrk{animation-name:hcDown;animation-duration:54s}
+@keyframes hcUp{to{transform:translateY(calc(-50% - 9px))}}
+@keyframes hcDown{from{transform:translateY(calc(-50% - 9px))}to{transform:translateY(0)}}
+.hc{border-radius:14px;overflow:hidden;background:#15112b;border:1px solid rgba(255,255,255,.12);flex:none;box-shadow:0 20px 40px -20px rgba(0,0,0,.7)}
+.hc img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 0;display:block}
+.hero-art .hb{display:flex;gap:5px;padding:7px 10px;background:#1d1838;border-bottom:1px solid rgba(255,255,255,.08)}
+.hero-art .hb i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.22)}
+.hero-art .ha-ph{position:absolute;left:50%;top:50%;right:auto;bottom:auto;width:36%;transform:translate(-50%,-50%) translate3d(calc(var(--mx)*14px),calc(var(--my)*10px),0);margin:0;padding:7px;border-radius:34px;background:#0a0816;border:1px solid rgba(255,255,255,.25);box-shadow:0 0 0 3px #15112b,0 40px 90px -20px rgba(0,0,0,.95),0 0 90px -10px rgba(109,59,255,.55);overflow:hidden;z-index:3}
+.hero-art .ha-ph img{width:100%;height:auto;aspect-ratio:1/2;border-radius:28px;display:block;object-fit:cover}
+.hero-art .ha-ph .pn{position:absolute;z-index:2;top:14px;left:50%;width:34%;height:14px;border-radius:99px;background:#05040c;transform:translateX(-50%)}
+@media (min-width:861px){.hero-art{width:min(42vw,660px);height:min(76vh,720px);aspect-ratio:auto;right:max(2%,calc((100vw - 1350px)/2));top:50%;transform:translateY(-44%)}}
+@media (max-width:860px){.hero-art{width:min(92vw,420px);height:340px;left:50%;right:auto;bottom:20px;top:auto;transform:translateX(-50%)}.hero-art .ha-ph{width:38%}}
+@media (prefers-reduced-motion:reduce){.htrk{animation:none}}
+@media (min-width:861px){.hero-art{width:min(37vw,610px);right:max(2%,calc((100vw - 1350px)/2 - 6px))}}
