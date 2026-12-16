@@ -125,7 +125,7 @@
     var so = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) navA.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); }); });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['sobre', 'servicos', 'projetos', 'parceiros', 'depoimentos', 'faq', 'contato'].forEach(function (id) { var s = d.getElementById(id); if (s) so.observe(s); });
+    ['sobre', 'servicos', 'projetos', 'sistema', 'blinkbio', 'parceiros', 'depoimentos', 'faq', 'contato'].forEach(function (id) { var s = d.getElementById(id); if (s) so.observe(s); });
   }
 
   // transição de cortina entre seções distantes
