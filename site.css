@@ -654,3 +654,15 @@ html.js .hero-art .ha-2{animation-delay:.15s}html.js .hero-art .ha-3{animation-d
 @media (min-width:861px){.hero-art{width:min(37vw,610px);right:max(2%,calc((100vw - 1350px)/2 - 6px))}}
 .hero .hl{line-height:.92}
 .hero .hl .ln{padding:.05em 0 .17em;margin-bottom:-.13em}
+/* portfólio v4: grade uniforme com capas; CTA em faixa */
+.work-track.is-all .pc:not(.pc-cta):first-child{grid-column:auto;flex-direction:column}
+.work-track.is-all .pc:not(.pc-cta):first-child .pc-img{flex:none;aspect-ratio:16/10;min-height:0}
+.work-track.is-all .pc:not(.pc-cta):first-child .pc-body{padding:1.2rem 1.35rem 1.4rem;justify-content:flex-start}
+.work-track.is-all .pc:not(.pc-cta):first-child h3{font-size:1.25rem}
+.work-track.is-all .pc:not(.pc-cta):first-child .pc-body>p{-webkit-line-clamp:3;font-size:.95rem}
+.work-track.is-all .pc:not(.pc-cta):first-child .pc-img img{object-position:50% 0}
+.work-track .pc-cta,.work-track.is-all .pc-cta{grid-column:1/-1}
+.work-track .pc-cta-in{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.2rem 2rem;padding:2rem 2.2rem}
+.work-track .pc-cta-in h3{flex:1 1 280px}
+.work-track .pc-cta-in p{flex:1 1 280px}
+.work .pc-img img{object-position:50% 50%}
