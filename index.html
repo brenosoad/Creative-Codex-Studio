@@ -78,7 +78,11 @@
 <main>
 <!-- HERO -->
 <section class="hero dark" id="inicio">
-  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="hero-art" id="heroArt" aria-hidden="true">
+    <figure class="ha ha-1"><div class="hb"><i></i><i></i><i></i></div><img src="img/dreamcars.jpg" alt="" width="1200" height="750" decoding="async"></figure>
+    <figure class="ha ha-2"><div class="hb"><i></i><i></i><i></i></div><img src="img/amalia-site.jpg" alt="" width="1200" height="750" decoding="async"></figure>
+    <figure class="ha ha-3"><div class="hb"><i></i><i></i><i></i></div><img src="img/palestra-site.jpg" alt="" width="1200" height="750" decoding="async"></figure>
+  </div>
   <svg class="hero-waves" viewBox="0 0 1742 903" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hw1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7B3FF2" stop-opacity="0"/><stop offset=".55" stop-color="#8B5CFF" stop-opacity=".55"/><stop offset="1" stop-color="#A78BFF" stop-opacity=".9"/></linearGradient></defs><g fill="none" stroke="url(#hw1)" stroke-linecap="round"><path d="M-20 200C120 170 260 90 330 70" stroke-width="4"/><path d="M-20 300C150 270 300 150 390 75" stroke-width="1.8" opacity=".6"/><path d="M1760 600C1640 640 1560 760 1500 903" stroke-width="4"/><path d="M1760 700C1680 720 1620 800 1590 903" stroke-width="1.2" opacity=".55"/></g></svg>
   <div class="hero-fade" aria-hidden="true"></div>
   <div class="wrap hero-grid">
@@ -231,7 +235,7 @@
         <h2 class="h2 split">Projetos em destaque</h2>
         <p class="sub">Trabalhos recentes de design e desenvolvimento</p>
       </div>
-      <div class="work-nav" aria-hidden="true"><span class="work-count" id="workCount"></span><div class="work-prog" aria-hidden="true"><i id="workBar"></i></div></div>
+      <div class="work-filter" role="group" aria-label="Filtrar projetos"><button type="button" class="on" data-f="all">Todos</button><button type="button" data-f="sites">Sites e landing pages</button><button type="button" data-f="design">Design gráfico</button><button type="button" data-f="sistemas">Sistemas</button></div>
     </div>
     <div class="work-track" id="workTrack">
             <article class="pc">
@@ -538,7 +542,6 @@
 
 <a href="https://wa.me/5516997837454" class="wa-float" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg class="i" viewBox="0 0 24 24"><use href="#i-whatsapp"/></svg></a>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="site.js" defer></script>

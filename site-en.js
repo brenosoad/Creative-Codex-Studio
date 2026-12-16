@@ -243,6 +243,32 @@
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es[0].isIntersecting ? restart() : clearInterval(timer); }).observe(cf);
   })();
 
+    // projetos: filtro por categoria
+    (function () {
+      var track = $('#workTrack'), btns = $$('.work-filter button');
+      if (!track) return;
+      var cards = $$('.pc:not(.pc-cta)', track);
+      cards.forEach(function (c) {
+        var t = ($('.tag-c', c) || {}).textContent || '';
+        c.dataset.cat = /design|graphic/i.test(t) ? 'design' : /sistema|system/i.test(t) ? 'sistemas' : 'sites';
+      });
+      track.classList.add('is-all');
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var f = b.dataset.f;
+          btns.forEach(function (x) { x.classList.toggle('on', x === b); });
+          track.classList.toggle('is-all', f === 'all');
+          cards.forEach(function (c) { c.hidden = !(f === 'all' || c.dataset.cat === f); });
+        });
+      });
+    })();
+    // hero: leve paralaxe da composição
+    (function () {
+      var art = $('#heroArt'); if (!art || reduce || !fine) return;
+      var tx = 0, ty = 0, x = 0, y = 0, on = false;
+      window.addEventListener('pointermove', function (e) { tx = (e.clientX / innerWidth - 0.5) * 2; ty = (e.clientY / innerHeight - 0.5) * 2; if (!on) { on = true; tick(); } }, { passive: true });
+      function tick() { x += (tx - x) * 0.06; y += (ty - y) * 0.06; art.style.setProperty('--mx', x.toFixed(3)); art.style.setProperty('--my', y.toFixed(3)); if (Math.abs(tx - x) + Math.abs(ty - y) > 0.002) requestAnimationFrame(tick); else on = false; }
+    })();
   /* ---------- GSAP / ScrollTrigger ---------- */
   function initScroll() {
     if (!hasGsap() || reduce) return;
@@ -260,17 +286,6 @@
       });
     });
 
-    // projetos: rolagem horizontal presa
-    var mm = gsap.matchMedia();
-    mm.add('(min-width: 861px)', function () {
-      var work = $('#projetos'), track = $('#workTrack'), bar = $('#workBar');
-      work.classList.add('pinned');
-      var dist = function () { return Math.max(0, track.scrollWidth - innerWidth); };
-      gsap.to(track, { x: function () { return -dist(); }, ease: 'none',
-        scrollTrigger: { trigger: '#workPin', start: 'top top', end: function () { return '+=' + dist(); }, pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true,
-          onUpdate: function (s) { bar.style.transform = 'scaleX(' + s.progress + ')'; } } });
-      return function () { work.classList.remove('pinned'); track.style.transform = ''; };
-    });
 
     // processo: linha que preenche
     var steps = $('#steps'), lis = $$('li', steps);
