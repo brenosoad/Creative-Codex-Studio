@@ -548,3 +548,15 @@ html.js .hero-foot[data-r].in{transform:translateX(-50%)}
 .in-small{height:auto;line-height:1.7;padding:.15em 0}
 .in-small span{line-height:1.7;transform:translateY(130%)}
 .intro.b .in-small span{transform:none}
+
+/* portfólio v2 */
+.work-nav{display:flex;align-items:center;gap:1rem;flex:0 1 320px;margin-bottom:.4rem}
+.work-nav .work-prog{flex:1;margin:0}
+.work-count{font:600 .95rem/1 var(--f-i,var(--f-b));color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.work-count b{color:#fff;font-weight:800}
+.pc{flex-basis:min(86vw,560px)}
+.work.pinned .pc{flex-basis:560px}
+.pc-img img{object-position:50% 0}
+.work.pinned .pc-body>p{min-height:calc(2 * 1.5em)}
+.pc .tags span{font-family:var(--f-i,var(--f-b));font-weight:500}
+.pc .tag-c{font-family:var(--f-i,var(--f-b));font-weight:600;letter-spacing:0}

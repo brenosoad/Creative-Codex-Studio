@@ -264,11 +264,11 @@
     var mm = gsap.matchMedia();
     mm.add('(min-width: 861px)', function () {
       var work = $('#projetos'), track = $('#workTrack'), bar = $('#workBar');
-      work.classList.add('pinned');
+      work.classList.add('pinned'); var cnt = $('#workCount'), nPc = $$('.pc:not(.pc-cta)', track).length; if (cnt) cnt.innerHTML = '<b>01</b> / ' + (nPc < 10 ? '0' : '') + nPc;
       var dist = function () { return Math.max(0, track.scrollWidth - innerWidth); };
       gsap.to(track, { x: function () { return -dist(); }, ease: 'none',
         scrollTrigger: { trigger: '#workPin', start: 'top top', end: function () { return '+=' + dist(); }, pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true,
-          onUpdate: function (s) { bar.style.transform = 'scaleX(' + s.progress + ')'; } } });
+          onUpdate: function (s) { bar.style.transform = 'scaleX(' + s.progress + ')'; if (cnt) { var i = Math.round(s.progress * (nPc - 1)) + 1; cnt.innerHTML = '<b>' + (i < 10 ? '0' : '') + i + '</b> / ' + (nPc < 10 ? '0' : '') + nPc; } } } });
       return function () { work.classList.remove('pinned'); track.style.transform = ''; };
     });
 
