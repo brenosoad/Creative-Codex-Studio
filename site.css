@@ -718,3 +718,10 @@ html.js .hero-art .ha-2{animation-delay:.15s}html.js .hero-art .ha-3{animation-d
 .work.light .pc:hover{border-color:rgba(75,50,217,.4);box-shadow:0 30px 60px -30px rgba(75,50,217,.35)}
 .work.light .pc-cta,.work.light .pc-cta h3{color:#F4F3F8}
 .work.light .pc-cta .follow a{color:#C9C6DB}
+/* transições entre seções: cada seção sobrepõe a anterior com cantos arredondados */
+.sis{z-index:auto}
+.bb{box-shadow:0 -24px 60px -30px rgba(75,50,217,.55)}
+.bb::before{content:"";position:absolute;inset:0 0 auto 0;height:220px;background:linear-gradient(180deg,rgba(13,11,26,.55),transparent);pointer-events:none;border-radius:40px 40px 0 0}
+.sec.light,.work.light{box-shadow:0 -22px 50px -30px rgba(0,0,0,.45)}
+.sec.dark:not(.hero){box-shadow:0 -22px 50px -30px rgba(0,0,0,.6)}
+.work{z-index:auto}
