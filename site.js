@@ -206,41 +206,23 @@
     if (!w) location.href = url;
   });
 
-  /* ---------- coverflow de depoimentos ---------- */
+  /* ---------- depoimentos ---------- */
   (function () {
     var cf = $('#cf'); if (!cf) return;
-    var stage = $('.cf-stage', cf), items = $$('.cf-i', cf), dotsBox = $('#cfDots'), idx = 0, timer = null, dots = [];
-    items.forEach(function (_, i) {
-      var b = d.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Depoimento ' + (i + 1));
-      b.addEventListener('click', function () { go(i, true); }); dotsBox.appendChild(b); dots.push(b);
-    });
-    function layout() {
-      var w = items[0].offsetWidth, narrow = innerWidth < 700, X = w * (narrow ? 0.92 : 0.74);
-      items.forEach(function (it, i) {
-        var o = i - idx, a = Math.abs(o);
-        it.style.transform = 'translateX(calc(-50% + ' + (o * X) + 'px)) translateZ(' + (-a * 220) + 'px) rotateY(' + (-o * (narrow ? 28 : 36)) + 'deg) scale(' + (a ? 0.9 : 1) + ')';
-        it.style.opacity = a > 1 ? 0 : (a ? (narrow ? 0.35 : 0.55) : 1);
-        it.style.filter = a ? 'brightness(.6)' : 'none';
-        it.style.zIndex = 10 - a;
-        it.style.pointerEvents = a > 1 ? 'none' : 'auto';
-        it.classList.toggle('act', !a); it.setAttribute('aria-hidden', a ? 'true' : 'false');
-      });
-      dots.forEach(function (b, i) { b.classList.toggle('on', i === idx); });
+    var qs = $$('.tq-q', cf), ts = $$('.tq-t', cf), idx = 0, timer = null, DUR = 7000;
+    function go(i, user) {
+      idx = (i + qs.length) % qs.length;
+      qs.forEach(function (q, k) { q.classList.toggle('on', k === idx); });
+      ts.forEach(function (t, k) { t.classList.toggle('on', k === idx); t.setAttribute('aria-pressed', k === idx ? 'true' : 'false'); });
+      var main = $('.tq-main', cf), h = 0; qs.forEach(function (q) { h = Math.max(h, q.scrollHeight); }); main.style.minHeight = h + 'px';
+      if (user) restart();
     }
-    function size() { var h = 0; items.forEach(function (it) { it.style.minHeight = ''; h = Math.max(h, it.offsetHeight); }); items.forEach(function (it) { it.style.minHeight = h + 'px'; }); stage.style.height = (h + 30) + 'px'; }
-    function go(i, user) { idx = (i + items.length) % items.length; layout(); if (user) restart(); }
-    function restart() { clearInterval(timer); if (reduce) return; timer = setInterval(function () { go(idx + 1); }, 7500); }
-    items.forEach(function (it, i) { it.addEventListener('click', function () { if (i !== idx) go(i, true); }); });
-    $('#cfPrev').addEventListener('click', function () { go(idx - 1, true); });
-    $('#cfNext').addEventListener('click', function () { go(idx + 1, true); });
-    var sx = null;
-    stage.addEventListener('pointerdown', function (e) { sx = e.clientX; });
-    stage.addEventListener('pointerup', function (e) { if (sx === null) return; var dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 50) go(idx + (dx < 0 ? 1 : -1), true); });
-    cf.addEventListener('mouseenter', function () { clearInterval(timer); });
+    function restart() { clearInterval(timer); cf.classList.remove('run'); if (reduce) return; void cf.offsetWidth; cf.classList.add('run'); timer = setInterval(function () { go(idx + 1); cf.classList.remove('run'); void cf.offsetWidth; cf.classList.add('run'); }, DUR); }
+    ts.forEach(function (t, k) { t.addEventListener('click', function () { go(k, true); }); });
+    cf.addEventListener('mouseenter', function () { clearInterval(timer); cf.classList.remove('run'); });
     cf.addEventListener('mouseleave', restart);
-    function init() { size(); layout(); }
-    init(); window.addEventListener('resize', init); window.addEventListener('load', init);
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es[0].isIntersecting ? restart() : clearInterval(timer); }).observe(cf);
+    go(0); window.addEventListener('resize', function () { go(idx); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es[0].isIntersecting ? restart() : (clearInterval(timer), cf.classList.remove('run')); }).observe(cf);
   })();
 
     // projetos: filtro por categoria
