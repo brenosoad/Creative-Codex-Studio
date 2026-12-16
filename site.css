@@ -705,3 +705,16 @@ html.js .hero-art .ha-2{animation-delay:.15s}html.js .hero-art .ha-3{animation-d
 @media (max-width:560px){.sr{grid-template-columns:1fr;padding:1.4rem 0}.sr-tags,.sr-cta{grid-column:auto}}
 @media (min-width:1001px){.sr{grid-template-columns:64px minmax(0,1fr) 340px 270px}.sr-cta{justify-self:end}}
 @media (min-width:1001px){.sr-cta{width:100%;justify-content:space-between}}
+/* projetos em fundo claro (quebra a sequência de seções escuras) */
+.work.light{border-radius:40px 40px 0 0;margin-top:-40px;border-top:0}
+.work.light .tag-c{color:#4B32D9;background:rgba(75,50,217,.08);border-color:rgba(75,50,217,.22)}
+.work.light .tags span{background:rgba(13,11,26,.06);color:#3b3757}
+.work.light .lnk{color:#0D0B1A;border-bottom-color:rgba(13,11,26,.3)}
+.work.light .lnk:hover{border-color:#4B32D9}
+.work.light .work-filter button{color:#4a4666;border-color:rgba(13,11,26,.18)}
+.work.light .work-filter button:hover{color:#0D0B1A;border-color:rgba(13,11,26,.45)}
+.work.light .work-filter button.on{color:#fff;border-color:#6D3BFF}
+.work.light .pc{box-shadow:0 24px 50px -34px rgba(30,20,80,.35)}
+.work.light .pc:hover{border-color:rgba(75,50,217,.4);box-shadow:0 30px 60px -30px rgba(75,50,217,.35)}
+.work.light .pc-cta,.work.light .pc-cta h3{color:#F4F3F8}
+.work.light .pc-cta .follow a{color:#C9C6DB}
