@@ -685,3 +685,23 @@ html.js .hero-art .ha-2{animation-delay:.15s}html.js .hero-art .ha-3{animation-d
 .sv .btn{margin-top:auto;align-self:flex-start;padding:.7rem 1.2rem;font-size:.92rem}
 @media (max-width:1000px){.sv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.sv-grid{grid-template-columns:1fr}}
+
+/* serviços v3: lista editorial (diferente da grade do portfólio) */
+.sr-list{border-top:1px solid var(--line)}
+.sr{position:relative;display:grid;grid-template-columns:64px minmax(0,1.2fr) minmax(0,1fr) auto;align-items:center;gap:1.2rem 2rem;padding:1.7rem .5rem;border-bottom:1px solid var(--line);transition:background .35s}
+.sr::before{content:"";position:absolute;inset:0 -1rem;border-radius:18px;background:linear-gradient(90deg,rgba(109,59,255,.14),transparent 70%);opacity:0;transition:opacity .35s;pointer-events:none}
+.sr:hover::before{opacity:1}
+.sr>*{position:relative}
+.sr-ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#B9AEFF;background:rgba(139,124,255,.12);border:1px solid rgba(139,124,255,.28);transition:background .3s,color .3s}
+.sr-ic .i{width:26px;height:26px}
+.sr:hover .sr-ic{background:#6D3BFF;color:#fff}
+.sr h3{font:700 clamp(1.3rem,2vw,1.6rem)/1.15 var(--f-d);letter-spacing:-.01em}
+.sr-main p{color:#B4B1C9;margin-top:.4rem;font-size:.98rem;line-height:1.5;max-width:44ch}
+.sr-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.sr-tags li{font-size:.82rem;font-weight:500;padding:.3rem .7rem;border-radius:999px;background:rgba(255,255,255,.06);color:#D5D2E6;border:1px solid rgba(255,255,255,.08)}
+.sr-cta{display:inline-flex;align-items:center;gap:.6rem;padding:.75rem 1.2rem;border-radius:999px;font-weight:600;font-size:.92rem;color:#fff;border:1px solid rgba(255,255,255,.22);white-space:nowrap;transition:background .3s,border-color .3s,gap .3s}
+.sr:hover .sr-cta,.sr-cta:hover{background:#6D3BFF;border-color:#6D3BFF;gap:.9rem}
+@media (max-width:1000px){.sr{grid-template-columns:56px minmax(0,1fr);}.sr-tags,.sr-cta{grid-column:2}.sr-cta{justify-self:start}}
+@media (max-width:560px){.sr{grid-template-columns:1fr;padding:1.4rem 0}.sr-tags,.sr-cta{grid-column:auto}}
+@media (min-width:1001px){.sr{grid-template-columns:64px minmax(0,1fr) 340px 270px}.sr-cta{justify-self:end}}
+@media (min-width:1001px){.sr-cta{width:100%;justify-content:space-between}}
