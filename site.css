@@ -618,3 +618,17 @@ html.js .hero-art .ha-2{animation-delay:.15s}html.js .hero-art .ha-3{animation-d
 @media (min-width:861px){.ha-1{left:0;width:74%}.ha-2{left:3%;width:50%;bottom:0}}
 @media (max-width:860px){.ha-ph{width:28%}}
 @media (min-width:861px){.hero-art{width:min(36vw,620px);right:max(1.5%,calc((100vw - 1350px)/2 - 20px))}}
+
+/* hero v6: composição única e limpa (janela + celular), sangrando para a direita */
+@media (min-width:861px){
+  .hero-art{width:min(46vw,800px);aspect-ratio:1.18;right:-4vw;top:50%;transform:translateY(-46%)}
+  .ha-1{left:0;top:4%;width:88%;transform:translate3d(calc(var(--mx)*-8px),calc(var(--my)*-6px),0);border-radius:18px}
+  .ha-ph{right:7%;bottom:0;width:27%;transform:translate3d(calc(var(--mx)*16px),calc(var(--my)*10px),0) rotate(0deg)}
+}
+@media (max-width:860px){.ha-1{left:0;top:0;width:88%;transform:none}.ha-ph{right:2%;bottom:0;width:30%;transform:none}}
+@media (min-width:861px){
+  .hero-art{right:-2vw;width:min(45vw,780px)}
+  .ha-1{width:90%}
+  .ha-1 img{aspect-ratio:16/9.4}
+  .ha-ph{right:12%;bottom:5%}
+}
