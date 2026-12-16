@@ -545,3 +545,6 @@ html.js .hero-foot[data-r].in{transform:translateX(-50%)}
 .hero{background:radial-gradient(900px 640px at 74% 42%,rgba(109,59,255,.26),transparent 66%),radial-gradient(700px 500px at 5% 5%,rgba(109,59,255,.18),transparent 60%),#0A0818}
 @media (max-width:860px){.hero .hl{font-size:clamp(2rem,9vw,3rem)}.hero .btn-lg{padding:1.05rem 1.5rem;font-size:1.05rem}.hero-waves{opacity:.6}}
 @media (max-height:520px){.in-logo{width:64px;height:64px;margin-bottom:.8rem}.in-logo img{inset:6px;width:52px;height:52px}.in-title{font-size:clamp(2rem,15vh,4rem)}.in-sub{margin-top:.6rem}.in-skip{bottom:auto;top:14px}}
+.in-small{height:auto;line-height:1.7;padding:.15em 0}
+.in-small span{line-height:1.7;transform:translateY(130%)}
+.intro.b .in-small span{transform:none}
