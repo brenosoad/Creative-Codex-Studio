@@ -652,3 +652,5 @@ html.js .hero-art .ha-2{animation-delay:.15s}html.js .hero-art .ha-3{animation-d
 @media (max-width:860px){.hero-art{width:min(92vw,420px);height:340px;left:50%;right:auto;bottom:20px;top:auto;transform:translateX(-50%)}.hero-art .ha-ph{width:38%}}
 @media (prefers-reduced-motion:reduce){.htrk{animation:none}}
 @media (min-width:861px){.hero-art{width:min(37vw,610px);right:max(2%,calc((100vw - 1350px)/2 - 6px))}}
+.hero .hl{line-height:.92}
+.hero .hl .ln{padding:.05em 0 .17em;margin-bottom:-.13em}
