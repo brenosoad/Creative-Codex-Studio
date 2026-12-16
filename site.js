@@ -308,20 +308,20 @@
       'vN=normalize(normalMatrix*nn);vec4 mv=modelViewMatrix*vec4(q,1.0);vV=normalize(-mv.xyz);vD=d;gl_Position=projectionMatrix*mv;}';
     var frag = 'varying vec3 vN;varying vec3 vV;varying float vD;' +
       'void main(){vec3 n=normalize(vN);vec3 v=normalize(vV);float f=pow(1.0-max(dot(n,v),0.0),2.4);' +
-      'vec3 deep=vec3(0.05,0.03,0.18);vec3 blue=vec3(0.29,0.2,0.85);vec3 cyan=vec3(0.55,0.49,1.0);' +
+      'vec3 deep=vec3(0.07,0.03,0.22);vec3 blue=vec3(0.38,0.16,0.92);vec3 cyan=vec3(0.62,0.42,1.0);' +
       'float band=0.5+0.5*sin(vD*9.0+n.y*3.0);vec3 base=mix(deep,blue,0.35+0.5*band*(0.4+f));' +
       'vec3 col=mix(base,cyan,f*0.95);vec3 L=normalize(vec3(-0.5,0.8,0.7));float sp=pow(max(dot(reflect(-L,n),v),0.0),38.0);' +
       'col+=vec3(0.88,0.85,1.0)*sp*0.7;col+=cyan*pow(f,3.0)*0.35;gl_FragColor=vec4(col,1.0);}';
-    var mat = new THREE.ShaderMaterial({ vertexShader: vert, fragmentShader: frag, uniforms: { uTime: { value: 0 }, uAmp: { value: 0.3 } } });
+    var mat = new THREE.ShaderMaterial({ vertexShader: vert, fragmentShader: frag, uniforms: { uTime: { value: 0 }, uAmp: { value: 0.22 } } });
     var orb = new THREE.Mesh(new THREE.IcosahedronGeometry(1.7, 48), mat); group.add(orb);
 
     var wire = new THREE.Mesh(new THREE.IcosahedronGeometry(2.25, 2), new THREE.MeshBasicMaterial({ color: 0x8b7cff, wireframe: true, transparent: true, opacity: 0.12, depthWrite: false }));
     group.add(wire);
-    var ring = new THREE.Mesh(new THREE.TorusGeometry(2.75, 0.008, 8, 220), new THREE.MeshBasicMaterial({ color: 0xa79cff, transparent: true, opacity: 0.55 }));
+    var ring = new THREE.Mesh(new THREE.TorusGeometry(2.75, 0.014, 8, 240), new THREE.MeshBasicMaterial({ color: 0xe9e3ff, transparent: true, opacity: 0.95 }));
     ring.rotation.set(1.25, 0.3, 0); group.add(ring);
     var ring2 = new THREE.Mesh(new THREE.TorusGeometry(3.2, 0.006, 8, 220), new THREE.MeshBasicMaterial({ color: 0x6f5cf0, transparent: true, opacity: 0.35 }));
     ring2.rotation.set(1.9, -0.5, 0.4); group.add(ring2);
-    var dotG = new THREE.SphereGeometry(0.06, 12, 12), dot1 = new THREE.Mesh(dotG, new THREE.MeshBasicMaterial({ color: 0xc9c2ff })), dot2 = new THREE.Mesh(dotG, new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    var dotG = new THREE.SphereGeometry(0.1, 16, 16), dot1 = new THREE.Mesh(dotG, new THREE.MeshBasicMaterial({ color: 0xc9c2ff })), dot2 = new THREE.Mesh(dotG, new THREE.MeshBasicMaterial({ color: 0xffffff }));
     ring.add(dot1); ring2.add(dot2);
 
     var N = 420, arr = new Float32Array(N * 3);
@@ -356,7 +356,7 @@
       group.position.set(px + mx * 0.25, py - my * 0.15 + p * 2.2, -(1 - k) * 4);
       group.scale.setScalar((narrow ? 0.6 : 0.88) * (0.6 + 0.4 * k) * (1 - p * 0.25));
       group.rotation.y = mx * 0.35 + T * 0.1; group.rotation.x = my * 0.2;
-      mat.uniforms.uTime.value = T; mat.uniforms.uAmp.value = 0.28 + vel * 0.25;
+      mat.uniforms.uTime.value = T; mat.uniforms.uAmp.value = 0.22 + vel * 0.25;
       wire.rotation.y = -T * 0.08; wire.rotation.x = T * 0.05;
       ring.rotation.z = T * 0.22; ring2.rotation.z = -T * 0.15;
       dot1.position.set(2.75, 0, 0); dot2.position.set(3.2, 0, 0);

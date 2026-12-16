@@ -521,3 +521,26 @@ html.js .hero-foot[data-r].in{transform:translateX(-50%)}
 .bb-head .sub,.bb-for,.bb-t span,.bb-steps span{text-align:center;hyphens:none;-webkit-hyphens:none}
 .bb-t span,.bb-steps span,.bb-for{text-align:left}
 @media (max-width:900px){.bb-for{text-align:center}}
+
+/* ---------- hero v4: tipografia Montserrat/Inter, esfera maior, ondas ---------- */
+.nav,.hero{--f-h:'Montserrat','Satoshi','DM Sans',system-ui,sans-serif;--f-i:'Inter','Satoshi',system-ui,-apple-system,sans-serif}
+.nav{width:min(1350px,calc(100% - 28px));padding:.6rem .7rem .6rem 1.1rem}
+.nav .brand{font:800 1.3rem/1 var(--f-h);letter-spacing:-.02em}
+.nav .brand b{color:#8B5CFF}
+.nav-links a{font:500 .98rem/1 var(--f-i)}
+.nav .lang{font-family:var(--f-i)}
+.nav-right .btn{font:600 .98rem/1 var(--f-i);padding:.85rem 1.35rem;background:#6D3BFF;box-shadow:0 10px 30px -10px rgba(109,59,255,.8)}
+.hero .wrap{max-width:1350px}
+.hero-waves{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;filter:drop-shadow(0 0 10px rgba(139,92,255,.6))}
+.hero .chip{font:500 1rem/1 var(--f-i);padding:.75rem 1.1rem;color:#fff;background:rgba(255,255,255,.06);margin-bottom:1.8rem}
+.hero .hl{font:800 clamp(2.1rem,4.28vw,4.4rem)/1.02 var(--f-h);letter-spacing:-.035em}
+.hero .grad{background:linear-gradient(95deg,#9B5CFF,#7B3FF2 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font:400 clamp(1.05rem,1.45vw,1.3rem)/1.55 var(--f-i);color:#C9C6DB;max-width:36em;margin-top:1.8rem}
+.hero .hero-cta{margin-top:2.4rem;gap:1rem}
+.hero .btn-lg{font:600 1.15rem/1 var(--f-i);padding:1.25rem 2.1rem}
+.hero .btn:not(.btn-ghost){background:#6D3BFF;box-shadow:0 14px 40px -12px rgba(109,59,255,.9)}
+.hero .btn .i{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hero .btn-ghost{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25)}
+.hero-copy{max-width:720px;padding-top:2.2rem}
+.hero{background:radial-gradient(900px 640px at 74% 42%,rgba(109,59,255,.26),transparent 66%),radial-gradient(700px 500px at 5% 5%,rgba(109,59,255,.18),transparent 60%),#0A0818}
+@media (max-width:860px){.hero .hl{font-size:clamp(2rem,9vw,3rem)}.hero .btn-lg{padding:1.05rem 1.5rem;font-size:1.05rem}.hero-waves{opacity:.6}}
