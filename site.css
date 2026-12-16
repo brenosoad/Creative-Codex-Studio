@@ -765,3 +765,14 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
 @keyframes tqbar{to{width:100%}}
 @media(max-width:860px){.tq{grid-template-columns:1fr}.tq-side{flex-direction:row;overflow-x:auto;gap:.6rem;padding-bottom:.3rem;scrollbar-width:none}.tq-t{flex:none;min-width:230px}}
 @media(prefers-reduced-motion:reduce){.tq-q{transition:none}}
+/* banner de cookies */
+.cc-banner{position:fixed;z-index:120;left:18px;bottom:18px;width:min(380px,calc(100% - 36px));padding:1.1rem 1.2rem;border-radius:20px;background:rgba(17,14,36,.96);border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 60px -20px rgba(0,0,0,.7);backdrop-filter:blur(14px);color:#fff;font-family:var(--f-b);opacity:0;transform:translateY(16px);transition:opacity .4s,transform .4s}
+.cc-banner.on{opacity:1;transform:none}
+.cc-banner b{display:block;font:700 1rem/1.2 var(--f-d);margin-bottom:.35rem}
+.cc-banner p{font-size:.88rem;line-height:1.5;color:#C9C6DB;margin:0 0 .9rem}
+.cc-banner a{color:#B7ABFF;text-decoration:underline;text-underline-offset:2px}
+.cc-act{display:flex;gap:.6rem}
+.cc-act button{flex:1;padding:.7rem 1rem;border-radius:999px;font:600 .9rem/1 var(--f-b);cursor:pointer;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff}
+.cc-act .cc-yes{background:#6D3BFF;border-color:#6D3BFF}
+.cc-act button:hover{filter:brightness(1.15)}
+@media(max-width:600px){.cc-banner{left:10px;bottom:84px;width:calc(100% - 20px)}}
