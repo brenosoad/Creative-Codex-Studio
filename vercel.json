@@ -4,6 +4,9 @@
     "api/blinkbio/page.js": {
       "includeFiles": "blinkbio/{index.html,clients/**}"
     },
+    "api/blinkbio/img.js": {
+      "includeFiles": "blinkbio/clients/**"
+    },
     "api/blinkbio/track.js": {
       "includeFiles": "blinkbio/clients/index.json"
     }

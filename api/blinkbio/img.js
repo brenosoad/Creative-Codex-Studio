@@ -1,4 +1,6 @@
 const crypto = require('crypto');
+const fs = require('fs');
+const path = require('path');
 const { pipeline } = require('./_redis');
 const { isAdmin, deny } = require('./_auth');
 
@@ -13,8 +15,15 @@ module.exports = async (req, res) => {
   try {
     if (req.method === 'GET') {
       const c = String(req.query.c || ''), f = String(req.query.f || '');
-      if (!SLUG.test(c) || !NAME.test(f)) return res.status(400).end();
-      const [v] = await pipeline([['GET', `bbimg:${c}:${f}`]]);
+      const FILE = /^[A-Za-z0-9_-]{1,60}\.(webp|png|jpg)$/;
+      if (!SLUG.test(c) || !(NAME.test(f) || FILE.test(f))) return res.status(400).end();
+      let v = null;
+      if (NAME.test(f)) [v] = await pipeline([['GET', `bbimg:${c}:${f}`]]);
+      if (!v) {
+        for (const d of ['img', '']) {
+          try { v = fs.readFileSync(path.join(process.cwd(), 'blinkbio', 'clients', c, d, f)).toString('base64'); break; } catch {}
+        }
+      }
       if (!v) return res.status(404).end();
       res.setHeader('Content-Type', MIME[f.split('.')[1]]);
       res.setHeader('X-Content-Type-Options', 'nosniff');
