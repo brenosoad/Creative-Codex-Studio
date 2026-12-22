@@ -41,7 +41,7 @@ function cleanCard(c, i) {
   return o;
 }
 
-const LARG = { pc: ['terco', 'meia', 'cheia'], cel: ['meia', 'cheia'] };
+const LARG = { pc: ['quarto', 'terco', 'meia', 'cheia'], cel: ['meia', 'cheia'] };
 function cleanLayout(l) {
   const out = {};
   for (const m of ['pc', 'cel']) {

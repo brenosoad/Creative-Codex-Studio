@@ -313,19 +313,26 @@ setTimeout(function(){document.documentElement.classList.add('ready')},3000);</s
   }
   @media (min-width: 1100px) {
     main { max-width: 1180px; }
-    .cards { grid-template-columns: repeat(6, 1fr); }
-    .cards > .card { grid-column: span 2; }
+    .cards { grid-template-columns: repeat(12, 1fr); }
+    .cards > .card { grid-column: span 4; }
     .cards > .hero { grid-column: 1 / -1; }
     .cards > .partner.noimg:not([data-w]) { grid-column: 1 / -1; }
-    .cards > .partner.lastp { grid-column: span 2; flex-direction: column; }
+    .cards > .partner.lastp { grid-column: span 4; flex-direction: column; }
     .cards > .partner[data-w=meia] { flex-direction: column; }
     .cards > .partner[data-w=terco] .img { aspect-ratio: 1 / 1; }
     .cards > .partner.lastp .img { flex: none; aspect-ratio: 2 / 1; min-height: 0; }
     .cards > .partner.lastp .body { justify-content: flex-start; padding: 16px; }
     .cards > .partner.lastp .body p { margin-bottom: 14px; }
     .cards > .partner.lastp .actions { margin-top: auto; }
-    .cards > article.card[data-w=terco] { grid-column: span 2; }
-    .cards > article.card[data-w=meia] { grid-column: span 3; }
+    .cards > article.card[data-w=quarto] { grid-column: span 3; }
+    .cards > article.card[data-w=terco] { grid-column: span 4; }
+    .cards > article.card[data-w=meia] { grid-column: span 6; }
+    .cards > .partner[data-w=quarto] { flex-direction: column; }
+    .cards > .partner[data-w=quarto] .img { aspect-ratio: 1 / 1; }
+    .cards > .partner[data-w=quarto] h3 { font-size: 16px; }
+    .cards > .partner[data-w=quarto] .body { padding: 12px; }
+    .cards > .growth[data-w=quarto] .big { font-size: 64px; }
+    .cards > .growth[data-w=quarto] { padding: 14px; }
     .cards > article.card[data-w=cheia] { grid-column: 1 / -1; }
     .hero { min-height: 430px; }
     .growth .big { font-size: 104px; }
@@ -650,7 +657,7 @@ setTimeout(function(){document.documentElement.classList.add('ready')},3000);</s
       if (CANVAS && c.dataset.id === SEL) {
         const w = c.dataset.w || '', hero = c.classList.contains('hero'), pc = matchMedia('(min-width: 760px)').matches;
         const b = (a, t, on, title) => `<button type="button" data-cv="${a}" title="${title}" aria-label="${title}"${on ? ' class="on"' : ''}>${t}</button>`;
-        c.insertAdjacentHTML('beforeend', `<div class="cv-bar">${hero ? '' : (pc ? b('w:terco', '⅓', w === 'terco', 'Largura 1/3') : '') + b('w:meia', '½', w === 'meia', 'Meia largura') + b('w:cheia', '▭', w === 'cheia', 'Largura total') + b('w:auto', 'Auto', !w, 'Largura automática') + '<i></i>'}${b('mv:-1', '←', 0, 'Mover para antes')}${b('mv:1', '→', 0, 'Mover para depois')}${b('dup', '⧉', 0, 'Duplicar')}${b('del', '✕', 0, 'Remover')}</div>`);
+        c.insertAdjacentHTML('beforeend', `<div class="cv-bar">${hero ? '' : (pc ? b('w:quarto', '¼', w === 'quarto', 'Largura 1/4') + b('w:terco', '⅓', w === 'terco', 'Largura 1/3') : '') + b('w:meia', '½', w === 'meia', 'Meia largura') + b('w:cheia', '▭', w === 'cheia', 'Largura total') + b('w:auto', 'Auto', !w, 'Largura automática') + '<i></i>'}${b('mv:-1', '←', 0, 'Mover para antes')}${b('mv:1', '→', 0, 'Mover para depois')}${b('dup', '⧉', 0, 'Duplicar')}${b('del', '✕', 0, 'Remover')}</div>`);
       }
     });
     $$('.cards img').forEach(i => (i.draggable = false));
