@@ -27,7 +27,7 @@ module.exports = async (req, res) => {
   const ogUrl = !og ? '' : /^img:/.test(og) ? `${host}/api/blinkbio/img?c=${slug}&f=${encodeURIComponent(og.slice(4))}`
     : /^https?:\/\//.test(og) ? og : og.startsWith('/') ? host + og : `${host}/blinkbio/clients/${slug}/${og}`;
   const title = String(cfg.titulo || cfg.nome || 'BlinkBio');
-  const desc = String(cfg.descricao || '');
+  const desc = String(cfg.descricao || String(cfg.tagline || '').replace(/[{}]/g, '') || '');
   const tags = [
     `<base href="/blinkbio/">`,
     `<script>window.BB_SLUG=${JSON.stringify(slug).replace(/</g, '\\u003c')}</script>`,
@@ -35,6 +35,17 @@ module.exports = async (req, res) => {
     `<meta data-bb property="og:title" content="${esc(title)}">`,
     desc && `<meta data-bb property="og:description" content="${esc(desc)}">`,
     ogUrl && `<meta data-bb property="og:image" content="${esc(ogUrl)}">`,
+    ogUrl && `<meta data-bb property="og:image:secure_url" content="${esc(ogUrl)}">`,
+    ogUrl && `<meta data-bb property="og:image:width" content="1200">`,
+    ogUrl && `<meta data-bb property="og:image:height" content="630">`,
+    ogUrl && `<meta data-bb name="twitter:image" content="${esc(ogUrl)}">`,
+    `<meta data-bb property="og:type" content="website">`,
+    `<meta data-bb property="og:site_name" content="${esc(String(cfg.nome || title))}">`,
+    `<meta data-bb property="og:locale" content="pt_BR">`,
+    `<meta data-bb name="twitter:card" content="${ogUrl ? 'summary_large_image' : 'summary'}">`,
+    `<meta data-bb name="twitter:title" content="${esc(title)}">`,
+    desc && `<meta data-bb name="twitter:description" content="${esc(desc)}">`,
+    `<link data-bb rel="canonical" href="${esc(`${host}/b/${slug}/`)}">`,
     `<meta data-bb property="og:url" content="${esc(`${host}/b/${slug}/`)}">`
   ].filter(Boolean).join('\n');
   const HX = /^#[0-9a-f]{6}$/i, t = cfg.tema || {}, vars = [];
