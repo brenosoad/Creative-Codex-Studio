@@ -29,24 +29,24 @@ module.exports = async (req, res) => {
   const title = String(cfg.titulo || cfg.nome || 'BlinkBio');
   const desc = String(cfg.descricao || String(cfg.tagline || '').replace(/[{}]/g, '') || '');
   const tags = [
+    desc && `<meta name="description" content="${esc(desc)}" data-bb="1">`,
+    `<meta property="og:title" content="${esc(title)}" data-bb="1">`,
+    desc && `<meta property="og:description" content="${esc(desc)}" data-bb="1">`,
+    ogUrl && `<meta property="og:image" content="${esc(ogUrl)}" data-bb="1">`,
+    ogUrl && `<meta property="og:image:secure_url" content="${esc(ogUrl)}" data-bb="1">`,
+    ogUrl && `<meta property="og:image:width" content="1200" data-bb="1">`,
+    ogUrl && `<meta property="og:image:height" content="630" data-bb="1">`,
+    ogUrl && `<meta name="twitter:image" content="${esc(ogUrl)}" data-bb="1">`,
+    `<meta property="og:type" content="website" data-bb="1">`,
+    `<meta property="og:site_name" content="${esc(String(cfg.nome || title))}" data-bb="1">`,
+    `<meta property="og:locale" content="pt_BR" data-bb="1">`,
+    `<meta name="twitter:card" content="${ogUrl ? 'summary_large_image' : 'summary'}" data-bb="1">`,
+    `<meta name="twitter:title" content="${esc(title)}" data-bb="1">`,
+    desc && `<meta name="twitter:description" content="${esc(desc)}" data-bb="1">`,
+    `<link rel="canonical" href="${esc(`${host}/b/${slug}/`)}" data-bb="1">`,
+    `<meta property="og:url" content="${esc(`${host}/b/${slug}/`)}" data-bb="1">`,
     `<base href="/blinkbio/">`,
-    `<script>window.BB_SLUG=${JSON.stringify(slug).replace(/</g, '\\u003c')}</script>`,
-    desc && `<meta data-bb name="description" content="${esc(desc)}">`,
-    `<meta data-bb property="og:title" content="${esc(title)}">`,
-    desc && `<meta data-bb property="og:description" content="${esc(desc)}">`,
-    ogUrl && `<meta data-bb property="og:image" content="${esc(ogUrl)}">`,
-    ogUrl && `<meta data-bb property="og:image:secure_url" content="${esc(ogUrl)}">`,
-    ogUrl && `<meta data-bb property="og:image:width" content="1200">`,
-    ogUrl && `<meta data-bb property="og:image:height" content="630">`,
-    ogUrl && `<meta data-bb name="twitter:image" content="${esc(ogUrl)}">`,
-    `<meta data-bb property="og:type" content="website">`,
-    `<meta data-bb property="og:site_name" content="${esc(String(cfg.nome || title))}">`,
-    `<meta data-bb property="og:locale" content="pt_BR">`,
-    `<meta data-bb name="twitter:card" content="${ogUrl ? 'summary_large_image' : 'summary'}">`,
-    `<meta data-bb name="twitter:title" content="${esc(title)}">`,
-    desc && `<meta data-bb name="twitter:description" content="${esc(desc)}">`,
-    `<link data-bb rel="canonical" href="${esc(`${host}/b/${slug}/`)}">`,
-    `<meta data-bb property="og:url" content="${esc(`${host}/b/${slug}/`)}">`
+    `<script>window.BB_SLUG=${JSON.stringify(slug).replace(/</g, '\\u003c')}</script>`
   ].filter(Boolean).join('\n');
   const HX = /^#[0-9a-f]{6}$/i, t = cfg.tema || {}, vars = [];
   if (HX.test(t.cor)) vars.push(`--orange:${t.cor}`, `--o-rgb:${[1, 3, 5].map(i => parseInt(t.cor.slice(i, i + 2), 16)).join(', ')}`);
@@ -58,8 +58,8 @@ module.exports = async (req, res) => {
     vars.push(`--bg:${t.fundo}`, `--sep:${light ? 'rgba(0,0,0,.32)' : 'rgba(255,255,255,.1)'}`, `--page-ink:${light ? '#111111' : '#ffffff'}`, `--page-mut:${light ? '#3d3d3d' : '#8a8a8a'}`);
   }
   const themeStyle = vars.length ? `<style>:root{${vars.join(';')}}</style>\n<script>document.documentElement.classList.add('ready')</script>` : '';
-  const titleTag = `<title>${esc(title)}</title>`, headTags = `<head>\n${tags}\n${themeStyle}`;
-  html = html.replace('<title>Carregando…</title>', () => titleTag).replace('<head>', () => headTags);
+  const titleTag = `<title>${esc(title)}</title>`, headTags = `<head>\n<meta charset="UTF-8">\n${titleTag}\n${tags}\n${themeStyle}`;
+  html = html.replace('<title>Carregando…</title>', () => '').replace('<head>', () => headTags);
   res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
   return res.status(200).end(html);
 };
