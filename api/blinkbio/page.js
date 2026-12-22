@@ -45,8 +45,8 @@ module.exports = async (req, res) => {
     `<meta data-bb name="twitter:card" content="${ogUrl ? 'summary_large_image' : 'summary'}">`,
     `<meta data-bb name="twitter:title" content="${esc(title)}">`,
     desc && `<meta data-bb name="twitter:description" content="${esc(desc)}">`,
-    `<link data-bb rel="canonical" href="${esc(`${host}/blinkbio/${slug}/`)}">`,
-    `<meta data-bb property="og:url" content="${esc(`${host}/blinkbio/${slug}/`)}">`
+    `<link data-bb rel="canonical" href="${esc(`${host}/b/${slug}/`)}">`,
+    `<meta data-bb property="og:url" content="${esc(`${host}/b/${slug}/`)}">`
   ].filter(Boolean).join('\n');
   const HX = /^#[0-9a-f]{6}$/i, t = cfg.tema || {}, vars = [];
   if (HX.test(t.cor)) vars.push(`--orange:${t.cor}`, `--o-rgb:${[1, 3, 5].map(i => parseInt(t.cor.slice(i, i + 2), 16)).join(', ')}`);

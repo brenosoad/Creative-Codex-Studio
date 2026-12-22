@@ -10,10 +10,6 @@
   },
   "rewrites": [
     {
-      "source": "/blinkbio/:slug([a-z0-9-]+)/",
-      "destination": "/api/blinkbio/page?c=:slug"
-    },
-    {
       "source": "/b/:slug/",
       "destination": "/api/blinkbio/page?c=:slug"
     }
@@ -34,12 +30,7 @@
           "key": "embed"
         }
       ],
-      "destination": "/blinkbio/:slug/",
-      "permanent": false
-    },
-    {
-      "source": "/b/:slug([a-z0-9-]+)/",
-      "destination": "/blinkbio/:slug/",
+      "destination": "/b/:slug/",
       "permanent": false
     }
   ],

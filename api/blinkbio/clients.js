@@ -124,7 +124,6 @@ module.exports = async (req, res) => {
       return res.status(200).json({ items });
     }
     if (!SLUG.test(slug)) return res.status(400).json({ error: 'slug' });
-    if (['painel', 'clients', 'assets', 'api', 'index'].includes(slug) && req.method !== 'GET' && req.method !== 'DELETE') return res.status(400).json({ error: 'slug_reservado' });
 
     if (req.method === 'POST' && req.query.action === 'restore') {
       if (!(await isAdmin(req))) return deny(req, res);
