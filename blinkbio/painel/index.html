@@ -654,13 +654,7 @@ function fbar() {
     : '<span class="hint">Clique nos gráficos para filtrar · arraste no gráfico de dias para escolher um período</span>';
 }
 
-/* Link para compartilhar: leva uma versão que muda sozinha quando título, descrição ou imagem de compartilhamento mudam, assim o WhatsApp sempre refaz a prévia. */
-const shareUrl = (slug, c) => {
-  const t = c ? [c.titulo || c.nome || '', c.descricao || '', c.og || ''].join('|') : '';
-  let h = 5381; for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) >>> 0;
-  return new URL(`/b/${encodeURIComponent(slug)}/`, location.origin).href + (t.replace(/\|/g, '') ? `?v=${h.toString(36)}` : '');
-};
-const pageUrl = () => site ? shareUrl(site, conf[site]) : '';
+const pageUrl = () => site ? new URL(`/b/${encodeURIComponent(site)}/`, location.origin).href : '';
 function pageLink() { const u = DEMO ? '' : pageUrl(); $('#openPg').hidden = $('#copyPg').hidden = !u; if (u) $('#openPg').href = u; }
 $('#copyPg').onclick = async () => { const u = pageUrl(); try { await navigator.clipboard.writeText(u); ptoast('Link copiado: ' + u); } catch { prompt('Copie o link:', u); } };
 
@@ -1305,7 +1299,7 @@ function onAct(e) {
   if (b.closest('summary')) e.preventDefault();
   if (e.target.closest('a[href]')) return;
   if (a === 'fabreset') { if (c.botaoFlutuante) delete c.botaoFlutuante.cor; renderForm(); return markDirty(); }
-  if (a === 'glink') { e.stopPropagation(); return navigator.clipboard.writeText(shareUrl(b.dataset.s, conf[b.dataset.s])).then(() => ptoast('Link copiado.'), () => ptoast('Não consegui copiar.', true)); }
+  if (a === 'glink') { e.stopPropagation(); return navigator.clipboard.writeText(`${location.origin}/b/${b.dataset.s}/`).then(() => ptoast('Link copiado.'), () => ptoast('Não consegui copiar.', true)); }
   if (a === 'report') { e.stopPropagation(); return askReport(b.dataset.s); }
   if (a === 'wipeone') {
     e.stopPropagation(); if (DEMO) return ptoast('Modo demonstração: nada é apagado.');
@@ -1355,7 +1349,7 @@ function onAct(e) {
     return fetch(`${EAPI}/clients?c=${ed.slug}&action=key`, { method: 'POST', headers: { 'X-Key': key } }).then(r => r.ok ? r.json() : Promise.reject()).then(j => { ed.ckey = j.key; ed.sec.add('acesso'); renderForm(); ptoast('Chave gerada.'); }, () => ptoast('Não consegui gerar a chave.', true));
   }
   if (a === 'copykey') return navigator.clipboard.writeText(ed.ckey).then(() => ptoast('Chave copiada.'), () => ptoast('Não consegui copiar.', true));
-  if (a === 'copylink') return navigator.clipboard.writeText(shareUrl(ed.slug, ed.cfg)).then(() => ptoast('Link copiado.'), () => ptoast('Não consegui copiar.', true));
+  if (a === 'copylink') return navigator.clipboard.writeText(`${location.origin}/b/${ed.slug}/`).then(() => ptoast('Link copiado.'), () => ptoast('Não consegui copiar.', true));
 }
 edForm.addEventListener('click', onAct);
 $('#edList').addEventListener('click', onAct);
