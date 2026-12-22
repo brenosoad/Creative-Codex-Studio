@@ -220,7 +220,7 @@ tr.click:hover td{background:var(--card-2)}
 .cbar input{flex:1 1 220px;max-width:360px;background:var(--card);color:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit}
 .cbar input:focus{outline:2px solid var(--brand);border-color:transparent}
 .cbar .mut{margin-right:auto;font-size:13px}
-.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
 .ccard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;display:grid;gap:14px;transition:border-color .15s,transform .15s}
 .ccard:hover{border-color:var(--brand-2);transform:translateY(-1px)}
 .cc-h{display:flex;gap:12px;align-items:center;min-width:0}
@@ -230,7 +230,8 @@ tr.click:hover td{background:var(--card-2)}
 .cc-st{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .cc-st div{min-width:0}.cc-st span{display:block;font-size:11px;color:var(--mut);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .cc-st b{font-size:18px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.cc-act{display:flex;gap:5px;flex-wrap:nowrap}
+.cc-act{display:flex;gap:5px;flex-wrap:wrap}
+.cc-act [data-act=wipeone]{flex:1 1 100%;margin-top:2px}
 .cc-act .btn{flex:1 1 auto;min-width:0;white-space:nowrap;padding-left:7px;padding-right:7px;font-size:12px;justify-content:center;text-align:center}
 .ed-list{display:none}
 @media(min-width:1180px){.ed{grid-template-columns:minmax(0,1fr) 400px!important}}
