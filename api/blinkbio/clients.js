@@ -83,7 +83,7 @@ function clean(c) {
   const t = c.tema || {}, cats = {};
   Object.entries(c.categorias || {}).slice(0, 8).forEach(([k, v]) => { if (SLUG.test(k)) cats[k] = str(v, 30); });
   const logo = c.logo?.arquivo ? { arquivo: imgRef(c.logo.arquivo), w: num(c.logo.w), h: num(c.logo.h), largura: (+c.logo.largura >= 60 && +c.logo.largura <= 400) ? Math.round(+c.logo.largura) : undefined } : undefined;
-  const fab = c.botaoFlutuante?.texto ? { texto: str(c.botaoFlutuante.texto, 24), id: 'fab', link: link(c.botaoFlutuante.link), aria: str(c.botaoFlutuante.aria, 120) } : undefined;
+  const fab = c.botaoFlutuante?.texto ? { texto: str(c.botaoFlutuante.texto, 24), id: 'fab', link: link(c.botaoFlutuante.link), aria: str(c.botaoFlutuante.aria, 120), cor: HEX.test(c.botaoFlutuante.cor) ? c.botaoFlutuante.cor : undefined } : undefined;
   return {
     nome: str(c.nome, 80), titulo: str(c.titulo, 120), descricao: str(c.descricao, 300), tagline: str(c.tagline, 160), mostrarNome: c.mostrarNome === true ? true : undefined,
     tema: { cor: HEX.test(t.cor) ? t.cor : '#EE5A0C', cor2: HEX.test(t.cor2) ? t.cor2 : '#FF8A3D', fundo: HEX.test(t.fundo) ? t.fundo : '#101214', numeros: HEX.test(t.numeros) ? t.numeros : undefined },
