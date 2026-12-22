@@ -539,7 +539,7 @@ setTimeout(function(){document.documentElement.classList.add('ready')},3000);</s
       })()}</section>
       <footer>
         <strong>© ${esc(cfg.nome)}</strong><br>
-        <a class="credit" href="https://www.creativecodex.com.br/" target="_blank" rel="noopener" aria-label="Desenvolvido por BlinkBio, Creative Codex Studio"><img src="assets/${HX.test((cfg.tema || {}).fundo) && lum(cfg.tema.fundo) > .45 ? 'logo.png' : 'logo-dark.png'}" width="208" height="52" alt="BlinkBio by Creative Codex" loading="lazy" decoding="async"></a>
+        ${(() => { const f = (cfg.tema || {}).fundo, ok = HX.test(f), L = ok ? lum(f) : 0, ct = x => (Math.max(L, x) + .05) / (Math.min(L, x) + .05), cDark = ct(.09), cLight = ct(.5), best = Math.max(cDark, cLight); const src = cDark >= cLight ? 'logo.png' : 'logo-dark.png', fl = best >= 3.2 ? '' : (L > .25 ? ' style="filter:brightness(0)"' : ' style="filter:brightness(0) invert(1)"'); return `<a class="credit" href="https://www.creativecodex.com.br/" target="_blank" rel="noopener" aria-label="Desenvolvido por BlinkBio, Creative Codex Studio"><img src="assets/${fl ? 'logo.png' : src}"${fl} width="208" height="52" alt="BlinkBio by Creative Codex" loading="lazy" decoding="async"></a>`; })()}
       </footer>`;
     $('#fab-slot').innerHTML = fabC?.texto ? `<a class="fab" id="fab" data-id="${esc(fabC.id || 'fab')}" target="_blank" rel="noopener" aria-label="${esc(fabC.aria || fabC.texto)}" href="${esc(url(fabC.link))}">${esc(fabC.texto)} ${ARROW}</a>` : '';
 
