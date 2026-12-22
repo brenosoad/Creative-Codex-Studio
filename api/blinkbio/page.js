@@ -24,7 +24,7 @@ module.exports = async (req, res) => {
 
   const host = 'https://www.creativecodex.com.br'; // fixo: evita injeção pelo cabeçalho Host (a resposta fica em cache)
   const og = String(cfg.og || '');
-  const ogUrl = !og ? '' : /^img:/.test(og) ? `${host}/api/blinkbio/img?c=${slug}&f=${encodeURIComponent(og.slice(4))}`
+  const ogUrl = !og ? '' : /^img:/.test(og) ? `${host}/og/${slug}/${encodeURIComponent(og.slice(4))}`
     : /^https?:\/\//.test(og) ? og : og.startsWith('/') ? host + og : `${host}/blinkbio/clients/${slug}/${og}`;
   const title = String(cfg.titulo || cfg.nome || 'BlinkBio');
   const desc = String(cfg.descricao || String(cfg.tagline || '').replace(/[{}]/g, '') || '');

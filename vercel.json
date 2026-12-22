@@ -10,6 +10,10 @@
   },
   "rewrites": [
     {
+      "source": "/og/:c/:f",
+      "destination": "/api/blinkbio/img?c=:c&f=:f"
+    },
+    {
       "source": "/b/:slug/",
       "destination": "/api/blinkbio/page?c=:slug"
     }
