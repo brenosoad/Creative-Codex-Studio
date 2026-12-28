@@ -347,6 +347,19 @@ html.js .fc:not(.in) .viz i{transform:scaleY(0)}.viz i{transition-delay:calc(var
 @media (max-width:900px){.qt{grid-template-columns:1fr}.qt small{display:block}}
 footer.sheet.ft{padding-top:calc(clamp(3rem,6vw,4.5rem) + 40px);padding-bottom:1.5rem}
 @media (max-width:700px){footer.sheet.ft{padding-top:calc(3rem + 28px)}}
+/* secao Creative Codex */
+.cx{background:radial-gradient(800px 460px at 90% 0,rgba(169,156,255,.4),transparent 60%),linear-gradient(160deg,#5a40f0,#3a24b8);color:#fff;box-shadow:0 -22px 50px -30px rgba(0,0,0,.6)}
+.cx .eb{color:#d9d2ff}.cx .eb::before{background:#d9d2ff}
+.cx-g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.cx .sub{color:rgba(255,255,255,.82);max-width:34rem}
+.cxb{display:inline-flex;align-items:center;gap:.6rem;margin-top:2rem;padding:.9rem 1.4rem;border-radius:999px;background:#fff;color:#14102b;font-weight:700;transition:transform .3s var(--ease)}
+.cxb:hover{transform:translateY(-2px)}
+.cxl{list-style:none;margin:0;padding:0}
+.cxl li{display:grid;gap:.2rem;padding:1.3rem 0;border-bottom:1px solid rgba(255,255,255,.22)}.cxl li:first-child{border-top:1px solid rgba(255,255,255,.22)}
+.cxl b{font:700 1.35rem var(--fd)}.cxl span{color:rgba(255,255,255,.78)}
+@media (max-width:900px){.cx-g{grid-template-columns:1fr}}
+#duvidas{padding-bottom:calc(clamp(5rem,10vw,8.5rem) + 40px)}
+.cxbrand{display:flex;width:max-content;align-items:center;gap:.7rem;margin-bottom:1.8rem;font:700 1.25rem/1 var(--fd);color:#fff}.cxbrand svg{width:46px;height:29px;flex:none}.cxbrand b{margin-left:.15em;color:#d9d2ff}
 </style>
 </head>
 <body>
@@ -417,6 +430,10 @@ footer.sheet.ft{padding-top:calc(clamp(3rem,6vw,4.5rem) + 40px);padding-bottom:1
  <details><summary>Quanto custa?</summary><p>Depende do que você precisa na página. Peça o seu e eu envio uma proposta pelo WhatsApp.</p></details>
  <details><summary>Posso ver como fica antes?</summary><p>Pode. Use as páginas de exemplo no topo ou monte uma prévia com as suas cores e textos.</p></details>
  <details><summary>Quem faz o BlinkBio?</summary><p>O BlinkBio é um produto da Creative Codex, estúdio de design e desenvolvimento web de São Carlos, SP. <a href="https://www.creativecodex.com.br/" target="_blank" rel="noopener">Conheça o site da Creative Codex</a>.</p></details></div>
+</div></section>
+<section class="sheet cx" id="creative"><div class="wrap cx-g">
+ <div data-r><a class="cxbrand" href="https://www.creativecodex.com.br/" target="_blank" rel="noopener" aria-label="Creative Codex"><svg viewBox="0 0 64 40" aria-hidden="true"><g fill="none" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8 8 20l12 12M44 8l12 12-12 12" stroke="#fff"/><path d="M36 6 28 34" stroke="#c9c0ff"/></g></svg><span>Creative<b>Codex</b></span></a><span class="eb">Quem faz</span><h2>Feito pela Creative Codex</h2><p class="sub">O BlinkBio nasceu dentro da Creative Codex, estúdio de design e desenvolvimento web de São Carlos, SP. Quem monta a sua página é quem cria sites e identidades para negócios de verdade.</p><a class="cxb" href="https://www.creativecodex.com.br/" target="_blank" rel="noopener">Conhecer a Creative Codex <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+ <ul class="cxl" data-r><li><b>Sites</b><span>Institucionais, lojas e páginas de venda.</span></li><li><b>Identidade visual</b><span>Logo, cores e tipografia para a sua marca.</span></li><li><b>Artes para redes sociais</b><span>Posts, stories e materiais gráficos.</span></li><li><b>Sistemas sob medida</b><span>Painéis e ferramentas para o seu dia a dia.</span></li></ul>
 </div></section>
 <footer class="sheet ft"><div class="wrap">
  <div class="ft-g">
