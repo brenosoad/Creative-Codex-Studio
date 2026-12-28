@@ -13,6 +13,26 @@
   },
   "rewrites": [
     {
+      "source": "/exemplo/:slug/",
+      "has": [
+        {
+          "type": "host",
+          "value": "creativecodex.com.br"
+        }
+      ],
+      "destination": "/api/blinkbio/page?c=:slug"
+    },
+    {
+      "source": "/exemplo/:slug/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.creativecodex.com.br"
+        }
+      ],
+      "destination": "/api/blinkbio/page?c=:slug"
+    },
+    {
       "source": "/inicio/",
       "has": [
         {
