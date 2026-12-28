@@ -263,23 +263,37 @@ setTimeout(function(){document.documentElement.classList.add('ready')},3000);</s
     55%, 100% { opacity: 0; box-shadow: 0 0 0 16px rgba(169, 156, 255, 0); }
   }
   @media (prefers-reduced-motion: reduce) { .bbpromo.show::after { animation: none; } }
-  /* Celular: o selo aparece e some em ciclo (não cobre o botão dos cards o tempo todo).
-     Ajuste o tempo em --bb-ciclo: quanto tempo fica visível e, depois, escondido. */
+  .bbpromo .ic { display: flex; align-items: center; }
+  .bbpromo .ic img { margin-right: 0; }
+  .bbpromo .tx, .bbpromo .ring { display: contents; }
+  .bbpromo .ic { margin-right: 9px; }
+  /* Celular: o logo fica fixo num círculo; o texto sai dele para a direita, pulsa e volta (ciclo).
+     Ajuste o tempo em --bb-ciclo (o ciclo todo dura o dobro). */
   @media (max-width: 768px) {
-    .bbpromo { --bb-ciclo: 3s; transition: none; }
-    .bbpromo.show { transform: none; animation: bbciclo calc(var(--bb-ciclo) * 2) ease-in-out infinite; }
-    @keyframes bbciclo {
-      0%   { opacity: 0; visibility: hidden;  pointer-events: none; }
-      10%  { opacity: 1; visibility: visible; pointer-events: auto; }
-      40%  { opacity: 1; visibility: visible; pointer-events: auto; }
-      50%  { opacity: 0; visibility: hidden;  pointer-events: none; }
-      100% { opacity: 0; visibility: hidden;  pointer-events: none; }
+    .bbpromo { --bb-ciclo: 4s; transition: none; padding: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; min-height: 46px; height: 46px; }
+    .bbpromo.show { transform: none; }
+    .bbpromo::after { display: none; }
+    .bbpromo .ic { position: relative; z-index: 2; width: 46px; height: 46px; margin-right: 0; border-radius: 50%; background: #12101e; justify-content: center; flex: none; box-shadow: 0 8px 24px rgba(0, 0, 0, .35); }
+    .bbpromo .tx { display: flex; align-items: center; position: relative; z-index: 1; margin-left: -23px; padding: 0 20px 0 31px; height: 46px; border-radius: 0 999px 999px 0; background: #12101e; box-shadow: 0 8px 24px rgba(0, 0, 0, .35); clip-path: inset(-24px 100% -24px 0); }
+    .bbpromo.show .tx { animation: bbtx calc(var(--bb-ciclo) * 2) infinite; }
+    .bbpromo .ring { display: block; position: absolute; inset: 0; border-radius: 999px; pointer-events: none; opacity: 0; }
+    .bbpromo.show .ring { animation: bbring calc(var(--bb-ciclo) * 2) infinite; }
+    .bbpromo .ring::after { content: ""; position: absolute; inset: 0; border-radius: inherit; animation: bbpulse 3s ease-out infinite; }
+    @keyframes bbtx {
+      0%, 3% { clip-path: inset(-24px 100% -24px 0); animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+      12%    { clip-path: inset(-24px 0 -24px 0); animation-timing-function: linear; }
+      60%    { clip-path: inset(-24px 0 -24px 0); animation-timing-function: cubic-bezier(.64, 0, .78, 0); }
+      69%, 100% { clip-path: inset(-24px 100% -24px 0); }
     }
+    @keyframes bbring { 0%, 12% { opacity: 0; } 13%, 59% { opacity: 1; } 60%, 100% { opacity: 0; } }
   }
   /* Celular com "reduzir movimento": sem animação, o selo só aparece no fim da página */
   @media (max-width: 768px) and (prefers-reduced-motion: reduce) {
-    .bbpromo.show { animation: none; opacity: 0; visibility: hidden; pointer-events: none; }
+    .bbpromo.show .tx, .bbpromo.show .ring { animation: none; }
+    .bbpromo.show .ring { display: none; }
+    .bbpromo.show { opacity: 0; visibility: hidden; pointer-events: none; }
     .bbpromo.show.fim { opacity: 1; visibility: visible; pointer-events: auto; }
+    .bbpromo.show .tx { clip-path: none; }
   }
 
   .toast {
@@ -422,7 +436,7 @@ setTimeout(function(){document.documentElement.classList.add('ready')},3000);</s
 <div class="bg" aria-hidden="true"><i class="glow"></i><i class="c-tl"></i><i class="c-br"></i></div>
 <main id="app"></main>
 <div id="fab-slot"></div>
-<a class="bbpromo" id="bbpromo" href="https://blinkbio.com.br/?utm_source=blinkbio&utm_medium=pagina#pedir" target="_blank" rel="noopener"><img src="/blinkbio/assets/simbolo.png" alt="" width="22" height="22">Peça já o seu <b>BlinkBio</b></a>
+<a class="bbpromo" id="bbpromo" href="https://blinkbio.com.br/?utm_source=blinkbio&utm_medium=pagina#pedir" target="_blank" rel="noopener"><span class="ic"><img src="/blinkbio/assets/simbolo.png" alt="" width="22" height="22"></span><span class="tx">Peça já o seu <b>BlinkBio</b></span><span class="ring"></span></a>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
