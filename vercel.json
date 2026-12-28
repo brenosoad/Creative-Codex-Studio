@@ -13,6 +13,16 @@
   },
   "rewrites": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "blinkbio.com.br"
+        }
+      ],
+      "destination": "/blinkbio/monte/"
+    },
+    {
       "source": "/og/:c/:f",
       "destination": "/api/blinkbio/img?c=:c&f=:f"
     },
@@ -22,6 +32,28 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.blinkbio.com.br"
+        }
+      ],
+      "destination": "https://blinkbio.com.br/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/painel/",
+      "has": [
+        {
+          "type": "host",
+          "value": "blinkbio.com.br"
+        }
+      ],
+      "destination": "/blinkbio/painel/",
+      "permanent": false
+    },
     {
       "source": "/blinkbio/",
       "has": [

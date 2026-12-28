@@ -3,6 +3,7 @@ Allow: /
 Disallow: /api/
 Disallow: /painel.html
 Disallow: /blinkbio/painel/
+Disallow: /painel/
 Disallow: /assinar/
 Disallow: /demo-sistema/
 Disallow: /demo-aprovacao/
