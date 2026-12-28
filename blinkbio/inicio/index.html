@@ -48,7 +48,8 @@ h1 .ln{display:block;overflow:hidden;padding-bottom:.08em}h1 .ln span{display:bl
 .note{margin-top:1.4rem;font-size:.9rem;color:var(--mut)}
 .stage{display:flex;flex-direction:column;align-items:center;gap:1.4rem}
 .phone{--ac:#1fa971;--pg:#0f1a14;--cd:#17261d;--tx:#f2f8f4;--mt:#9bb5a6;position:relative;width:300px;height:600px;border-radius:44px;padding:9px;background:#1d1b2e;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 40px 80px -20px rgba(0,0,0,.7),0 0 90px -10px rgba(75,50,217,.5)}
-.phone iframe{display:block;width:100%;height:100%;border:0;border-radius:36px;background:#0D0B1A}
+.fr{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#0D0B1A}
+.fr iframe{position:absolute;left:0;top:0;display:block;width:390px;height:805px;border:0;transform:scale(.7231);transform-origin:0 0}
 .scr{height:100%;border-radius:36px;overflow:hidden;background:var(--pg);color:var(--tx);padding:34px 16px 16px;display:flex;flex-direction:column;gap:10px;transition:background .5s var(--ease),color .5s var(--ease)}
 .scr .av{width:64px;height:64px;border-radius:50%;margin:0 auto;background:var(--ac);display:grid;place-items:center;font:800 1.3rem var(--fd);color:#fff;transition:background .5s var(--ease)}
 .scr .nm{text-align:center;font:800 1.05rem var(--fd);margin-top:2px}.scr .tg{text-align:center;font-size:.78rem;color:var(--mt);margin-top:-6px}
@@ -126,7 +127,7 @@ html.js [data-r]{opacity:0;transform:translateY(24px);transition:opacity .8s var
   <p class="note">Já é cliente? Veja ao lado como ficam as páginas de quem usa.</p>
  </div>
  <div class="stage">
-  <div class="phone" aria-label="Exemplo de página BlinkBio"><iframe id="ph" src="/sancaporai/" title="Exemplo de BlinkBio" loading="lazy"></iframe></div>
+  <div class="phone" aria-label="Exemplo de página BlinkBio"><div class="fr"><iframe id="ph" src="/sancaporai/" title="Exemplo de BlinkBio" loading="lazy"></iframe></div></div>
   <div class="chips" role="group" aria-label="Escolha um exemplo"><button type="button" aria-pressed="true" data-s="sancaporai">Sanca Por Aí</button><button type="button" aria-pressed="false" data-s="gelaboca">Gela Boca</button><button type="button" aria-pressed="false" data-s="injoy">In Joy</button><button type="button" aria-pressed="false" data-s="cantosecontos">Cantos e Contos</button></div>
  </div>
 </div></section>
