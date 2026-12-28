@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
@@ -12,160 +12,185 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://blinkbio.com.br/img/og.jpg">
 <link rel="icon" href="/blinkbio/assets/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F7F6FD;--card:#fff;--ink:#14112B;--mut:#5C5877;--line:#E4E1F3;--pr:#4B32D9;--pr2:#6A55F0;--dk:#0D0B1A;--f-d:Montserrat,Inter,sans-serif;--f-b:Inter,system-ui,sans-serif}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{font:16px/1.6 var(--f-b);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
-a{color:inherit}
-img{max-width:100%;display:block}
-.wrap{max-width:1120px;margin:0 auto;padding:0 max(20px,4vw)}
-h1,h2,h3{font-family:var(--f-d);font-weight:800;line-height:1.1;letter-spacing:-.02em}
-h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-bottom:.8rem}
-.sub{color:var(--mut);max-width:38rem}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.6rem;border-radius:999px;font:600 .95rem var(--f-b);text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background .2s}
-.btn-p{background:var(--pr);color:#fff}.btn-p:hover{background:#5B42E9;transform:translateY(-1px)}
-.btn-g{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);background:#fff}.btn-g:hover{box-shadow:inset 0 0 0 1.5px var(--pr)}
-:focus-visible{outline:2px solid var(--pr2);outline-offset:3px}
-header{position:sticky;top:0;z-index:20;background:rgba(247,246,253,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.nav img{height:34px;width:auto}
-.nav nav{display:flex;align-items:center;gap:1.6rem;font-size:.92rem;font-weight:500}
-.nav nav a{text-decoration:none;color:var(--mut)}.nav nav a:hover{color:var(--ink)}
-.nav .btn{min-height:42px;padding:0 1.2rem;font-size:.88rem;color:#fff}
-.hero{padding:clamp(2.5rem,6vw,5rem) 0 clamp(3rem,6vw,5rem);overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:3rem;align-items:center}
-.hero h1{font-size:clamp(2.2rem,5.4vw,3.8rem);margin-bottom:1.1rem}
-.hero h1 em{font-style:normal;color:var(--pr)}
-.hero .sub{font-size:1.08rem;margin-bottom:1.8rem}
-.cta{display:flex;gap:.8rem;flex-wrap:wrap}
-.note{font-size:.85rem;color:var(--mut);margin-top:1rem}
-.stage{display:flex;flex-direction:column;align-items:center;gap:1.1rem}
-.phone{width:min(340px,86vw);aspect-ratio:340/690;background:var(--dk);border-radius:42px;padding:10px;box-shadow:0 40px 70px -30px rgba(40,25,140,.55),0 0 0 1px rgba(255,255,255,.08) inset}
-.phone iframe{width:100%;height:100%;border:0;border-radius:32px;background:#fff;display:block}
-.chips{display:flex;gap:.45rem;flex-wrap:wrap;justify-content:center;max-width:26rem}
-.chips button{font:500 .84rem var(--f-b);color:var(--mut);background:#fff;border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:999px;padding:.5rem .95rem;min-height:40px;cursor:pointer;transition:all .2s}
-.chips button:hover{color:var(--ink)}
-.chips button[aria-pressed=true]{background:var(--pr);color:#fff;box-shadow:none}
-section{padding:clamp(3.5rem,7vw,6rem) 0}
-.alt{background:#fff;border-block:1px solid var(--line)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.4rem;counter-reset:s}
-.step{position:relative;padding-top:1rem;border-top:2px solid var(--pr)}
-.step::before{counter-increment:s;content:counter(s);font:800 .9rem var(--f-d);color:var(--pr);display:block;margin-bottom:.6rem}
-.step h3{font-size:1.15rem;margin-bottom:.4rem}
-.step p{color:var(--mut);font-size:.95rem}
-.feat{display:grid;grid-template-columns:1fr 1fr;gap:0 3rem;margin-top:2rem}
-.feat div{padding:1.2rem 0;border-bottom:1px solid var(--line)}
-.feat h3{font-size:1.05rem;margin-bottom:.3rem}
-.feat p{color:var(--mut);font-size:.94rem}
-.who{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.6rem}
-.who span{background:#fff;box-shadow:inset 0 0 0 1px var(--line);border-radius:999px;padding:.55rem 1.1rem;font-weight:500;font-size:.95rem}
-.cform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem;align-items:start}
-form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(1.3rem,3vw,2rem);display:grid;gap:1rem;box-shadow:0 24px 50px -34px rgba(40,25,140,.4)}
-label{display:grid;gap:.35rem;font-size:.85rem;font-weight:500;color:var(--mut)}
-input,select,textarea{font:inherit;font-size:1rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:.75rem .9rem;width:100%;min-height:46px}
-textarea{resize:vertical;min-height:84px}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--pr2);outline-offset:1px;border-color:transparent}
-.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
-.msg{font-size:.92rem;min-height:1.3em}
-.msg.ok{color:#0E7A4B}.msg.err{color:#B3261E}
-.alt-wa{font-size:.9rem;color:var(--mut);text-align:center}
-.alt-wa a{color:var(--pr);font-weight:600}
-details{border-bottom:1px solid var(--line);padding:1.1rem 0}
-summary{font:700 1.02rem var(--f-d);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--pr);font-size:1.3rem;line-height:1}
-details[open] summary::after{content:"−"}
-details p{color:var(--mut);margin-top:.6rem;max-width:40rem}
-footer{background:var(--dk);color:rgba(255,255,255,.7);padding:2.4rem 0;font-size:.88rem}
-footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
-footer a{text-decoration:none;color:#fff}
-@media (max-width:860px){
-.hero .wrap,.cform{grid-template-columns:1fr;gap:2.4rem}
-.steps,.feat{grid-template-columns:1fr}
-.nav nav a:not(.btn){display:none}
-.cta .btn{flex:1 1 100%}
-.stage{order:-1}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+:root{--blue:#4B32D9;--cyan:#8B7CFF;--bg:#0D0B1A;--bg2:#17142B;--txt:#F4F3F8;--mut:#A29FB8;--line:rgba(255,255,255,.1);--ease:cubic-bezier(.2,.8,.2,1);--gut:clamp(20px,5vw,56px);--fd:'Montserrat',system-ui,sans-serif;--fb:'Inter',system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;font-family:var(--fb);background:var(--bg);color:var(--txt);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,svg{display:block;max-width:100%}a{color:inherit;text-decoration:none}h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:var(--gut)}
+.light{--bg:#F1EFF8;--txt:#0D0B1A;--mut:#5d5978;--line:rgba(13,11,26,.12);background:var(--bg);color:var(--txt)}
+section{padding-block:clamp(4rem,9vw,7.5rem)}
+h2{font:800 clamp(1.9rem,4vw,3rem)/1.08 var(--fd);letter-spacing:-.02em}
+.sub{color:var(--mut);font-size:1.05rem;max-width:34rem;margin-top:1rem}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:.9rem 1.6rem;border-radius:999px;border:0;cursor:pointer;font-weight:700;font-size:.95rem;line-height:1;background:linear-gradient(135deg,#4B32D9,#6D3BFF);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25);transition:box-shadow .3s var(--ease),transform .3s var(--ease)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35),transparent 70%);transform:translateX(-120%);transition:transform .7s var(--ease)}
+.btn:hover::after{transform:translateX(120%)}.btn:hover{box-shadow:0 14px 36px -8px rgba(75,50,217,.85),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn-g{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}.btn-g:hover{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.btn-sm{padding:.65rem 1.1rem;font-size:.88rem}
+/* nav */
+.nav{position:fixed;z-index:50;top:14px;left:50%;transform:translateX(-50%);width:min(1180px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;padding:.5rem .6rem .5rem 1.1rem;border-radius:999px;background:rgba(13,11,26,.72);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line),0 12px 40px -12px rgba(0,0,0,.6)}
+.nav img{height:28px;width:auto}.nav nav{display:flex;align-items:center;gap:.2rem}
+.nav nav a:not(.btn){padding:.5rem .8rem;border-radius:999px;font-size:.9rem;font-weight:500;color:#C9C6DB;transition:color .2s,background .2s}.nav nav a:not(.btn):hover{color:#fff;background:rgba(255,255,255,.08)}
+/* hero */
+.hero{position:relative;padding-top:clamp(7.5rem,12vw,10rem);padding-bottom:clamp(3rem,6vw,5rem);overflow:hidden}
+.hero::before{content:"";position:absolute;right:-8%;top:8%;width:62vw;height:62vw;max-width:820px;max-height:820px;border-radius:50%;background:radial-gradient(closest-side,rgba(75,50,217,.45),rgba(75,50,217,0));pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+h1{font:800 clamp(2.5rem,5.6vw,4.7rem)/1.02 var(--fd);letter-spacing:-.03em}
+h1 .ln{display:block;overflow:hidden;padding-bottom:.08em}h1 .ln span{display:block;animation:up .9s var(--ease) both;animation-delay:calc(var(--k)*110ms + 150ms)}
+@keyframes up{from{transform:translateY(110%)}}
+.hero .sub{font-size:1.15rem;margin-top:1.4rem}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.note{margin-top:1.4rem;font-size:.9rem;color:var(--mut)}
+.stage{display:flex;flex-direction:column;align-items:center;gap:1.4rem}
+.phone{--ac:#1fa971;--pg:#0f1a14;--cd:#17261d;--tx:#f2f8f4;--mt:#9bb5a6;position:relative;width:300px;height:600px;border-radius:44px;padding:9px;background:#1d1b2e;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 40px 80px -20px rgba(0,0,0,.7),0 0 90px -10px rgba(75,50,217,.5)}
+.phone iframe{display:block;width:100%;height:100%;border:0;border-radius:36px;background:#0D0B1A}
+.scr{height:100%;border-radius:36px;overflow:hidden;background:var(--pg);color:var(--tx);padding:34px 16px 16px;display:flex;flex-direction:column;gap:10px;transition:background .5s var(--ease),color .5s var(--ease)}
+.scr .av{width:64px;height:64px;border-radius:50%;margin:0 auto;background:var(--ac);display:grid;place-items:center;font:800 1.3rem var(--fd);color:#fff;transition:background .5s var(--ease)}
+.scr .nm{text-align:center;font:800 1.05rem var(--fd);margin-top:2px}.scr .tg{text-align:center;font-size:.78rem;color:var(--mt);margin-top:-6px}
+.cd{background:var(--cd);border-radius:16px;padding:12px 14px;transition:background .5s var(--ease)}
+.cd small{display:block;color:var(--mt);font-size:.72rem}.cd b{display:block;font-size:.9rem;margin-top:1px}
+.cd .code{display:inline-block;margin-top:8px;padding:5px 10px;border-radius:8px;border:1px dashed var(--ac);color:var(--ac);font:700 .75rem var(--fd);letter-spacing:.06em;transition:color .5s,border-color .5s}
+.bt{display:block;text-align:center;padding:12px;border-radius:14px;font-weight:700;font-size:.85rem;background:var(--ac);color:#fff;transition:background .5s var(--ease)}
+.bt.o{background:var(--cd);color:var(--tx)}
+.scr .ft{margin-top:auto;text-align:center;font-size:.66rem;color:var(--mt)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
+.chips button{cursor:pointer;border:0;padding:.55rem 1rem;border-radius:999px;font-size:.85rem;font-weight:600;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);color:#C9C6DB;transition:.25s}
+.chips button[aria-pressed=true]{background:#fff;color:#0D0B1A;box-shadow:none}
+/* tags */
+.tags{padding-block:1.6rem;border-block:1px solid var(--line);overflow:hidden}
+.mq{display:flex;gap:2.2rem;width:max-content;animation:mq 32s linear infinite}
+.mq span{font:700 1rem var(--fd);color:var(--mut);white-space:nowrap;display:flex;align-items:center;gap:2.2rem}
+.mq span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* como */
+.como .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,6vw,5rem)}
+.como .head{position:sticky;top:110px;align-self:start}
+.steps{position:relative;display:flex;flex-direction:column;gap:2.4rem;padding-left:4.2rem}
+.steps::before,.steps::after{content:"";position:absolute;left:1.55rem;top:1.6rem;bottom:1.6rem;width:2px;background:var(--line)}
+.steps::after{background:linear-gradient(var(--blue),var(--cyan));transform-origin:top;transform:scaleY(var(--p,0))}
+.step{position:relative;opacity:.45;transition:opacity .5s var(--ease)}.step.on{opacity:1}
+.step .n{position:absolute;left:-4.2rem;top:0;width:3.2rem;height:3.2rem;border-radius:50%;display:grid;place-items:center;font:800 1.05rem var(--fd);background:#fff;box-shadow:inset 0 0 0 2px var(--line);color:var(--mut);transition:.4s var(--ease)}
+.step.on .n{background:var(--blue);color:#fff;box-shadow:0 0 0 6px rgba(75,50,217,.18)}
+.step h3{font:700 1.35rem/1.25 var(--fd)}.step p{color:var(--mut);margin-top:.5rem;max-width:30rem}
+/* recursos */
+.feat{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem;margin-top:3rem}
+.fc{background:var(--bg2);border-radius:24px;padding:1.6rem;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:1.2rem;min-height:250px}
+.fc:nth-child(1){grid-column:span 4}.fc:nth-child(2){grid-column:span 2}.fc:nth-child(3){grid-column:span 2}.fc:nth-child(4){grid-column:span 4}
+.fc h3{font:700 1.2rem var(--fd)}.fc p{color:var(--mut);font-size:.95rem;margin-top:.3rem}
+.viz{margin-top:auto;display:flex;align-items:flex-end;gap:.55rem;height:84px}
+.viz i{flex:1;height:100%;border-radius:8px 8px 3px 3px;background:linear-gradient(var(--cyan),var(--blue));transform-origin:bottom;transform:scaleY(var(--h));transition:transform 1s var(--ease)}
+.tk{margin-top:auto;display:flex;align-items:center;border-radius:14px;background:rgba(139,124,255,.14);box-shadow:inset 0 0 0 1px rgba(139,124,255,.35);padding:.8rem 1rem;justify-content:space-between;font:700 .85rem var(--fd)}
+.tk span:last-child{color:var(--cyan);letter-spacing:.08em}
+.sw{margin-top:auto;display:flex;gap:.5rem}.sw i{width:38px;height:38px;border-radius:50%;box-shadow:0 0 0 2px var(--bg2),0 0 0 3px rgba(255,255,255,.2)}
+.wa{margin-top:auto;display:flex;gap:.6rem;flex-wrap:wrap}.wa span{padding:.6rem 1rem;border-radius:999px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);font-size:.85rem;font-weight:600}.wa span:first-child{background:#1fa971;box-shadow:none}
+/* band */
+.band{background:linear-gradient(135deg,#4B32D9,#2a1a9c);padding-block:clamp(3rem,6vw,4.5rem)}
+.band .wrap{display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.band h2{font-size:clamp(1.6rem,3vw,2.4rem);max-width:30rem}.band .btn{background:#fff;color:#0D0B1A}
+/* form */
+.cform{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+form{background:#fff;border-radius:28px;padding:clamp(1.4rem,3vw,2.2rem);display:grid;gap:1rem;box-shadow:0 30px 60px -30px rgba(40,20,140,.35)}
+label{display:grid;gap:.4rem;font-size:.85rem;font-weight:600;color:#0D0B1A}
+input,select,textarea{width:100%;border:0;border-radius:14px;padding:.85rem 1rem;background:#F1EFF8;color:#0D0B1A;box-shadow:inset 0 0 0 1px rgba(13,11,26,.12)}
+textarea{min-height:92px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+form .btn{width:100%}.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.msg.err{color:#b3261e}.msg{min-height:1.3em;font-size:.9rem;color:#1b7a52;font-weight:600}.alt-wa{font-size:.88rem;color:#5d5978;text-align:center}.alt-wa a{color:var(--blue);font-weight:700}
+/* faq */
+.faq{max-width:820px}.faq details{border-bottom:1px solid var(--line);padding:1.2rem 0}.faq summary{cursor:pointer;font:700 1.1rem var(--fd);list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";color:var(--cyan);font-size:1.5rem;line-height:1;transition:transform .3s var(--ease)}.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{color:var(--mut);margin-top:.8rem;max-width:40rem}
+footer{background:var(--bg2);border-top:1px solid var(--line);padding-top:clamp(3rem,6vw,4.5rem);color:var(--mut);font-size:.92rem}
+.fg{display:grid;grid-template-columns:1.4fr .8fr .8fr;gap:clamp(2rem,5vw,4rem)}
+.fg img{height:34px;width:auto;margin-bottom:1rem}.fg p{max-width:22rem}.fg .btn{margin-top:1.2rem}
+.fg h3{font:700 .95rem var(--fd);color:var(--txt);margin-bottom:.9rem}.fg li+li{margin-top:.55rem}
+.fg li a{color:#C9C6DB;transition:color .2s}.fg li a:hover{color:#fff}
+.fb{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:clamp(2rem,5vw,3.5rem);padding-block:1.4rem;border-top:1px solid var(--line);font-size:.85rem}
+.fb a{color:#C9C6DB;text-decoration:underline;text-underline-offset:3px}
+html.js [data-r]{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}html.js [data-r].in{opacity:1;transform:none}
+@media (max-width:900px){.fg{grid-template-columns:1fr 1fr}.fg>div:first-child{grid-column:1/-1}.hero .wrap,.como .wrap,.cform{grid-template-columns:1fr}.como .head{position:static}.feat{grid-template-columns:1fr}.fc:nth-child(n){grid-column:auto}.nav nav a:not(.btn){display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html.js [data-r]{opacity:1;transform:none}.viz i{transform:none!important}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav">
-<a href="/" aria-label="BlinkBio"><img src="/blinkbio/assets/logo.png" alt="BlinkBio" width="134" height="34"></a>
-<nav><a href="#como">Como funciona</a><a href="#recursos">Recursos</a><a href="#duvidas">Dúvidas</a><a class="btn btn-p" href="#pedir">Quero o meu</a></nav>
-</div></header>
-
+<header><div class="nav"><a href="#" aria-label="BlinkBio"><img src="/blinkbio/assets/logo-dark.png" alt="BlinkBio" width="110" height="28"></a><nav><a href="#como">Como funciona</a><a href="#recursos">Recursos</a><a href="#duvidas">Dúvidas</a><a class="btn btn-sm" href="#pedir">Quero o meu</a></nav></div></header>
 <main>
-<section class="hero" style="padding-bottom:clamp(3rem,6vw,5rem)"><div class="wrap">
-<div>
-<h1>O link da sua bio, com <em>cara de site.</em></h1>
-<p class="sub">Cupons, botões, mapa e WhatsApp em uma página só, com as cores e o logo da sua marca. Eu monto para você.</p>
-<div class="cta"><a class="btn btn-p" href="#pedir">Pedir o meu BlinkBio</a><a class="btn btn-g" href="/monte/">Montar uma prévia</a></div>
-<p class="note">Já é cliente? Veja ao lado como ficam as páginas de quem usa.</p>
-</div>
-<div class="stage">
-<div class="phone"><iframe id="ph" src="/sancaporai/" title="Exemplo de BlinkBio" loading="lazy"></iframe></div>
-<div class="chips" role="group" aria-label="Escolha um exemplo">
-<button type="button" aria-pressed="true" data-s="sancaporai">Sanca Por Aí</button>
-<button type="button" aria-pressed="false" data-s="gelaboca">Gela Boca</button>
-<button type="button" aria-pressed="false" data-s="injoy">In Joy</button>
-<button type="button" aria-pressed="false" data-s="cantosecontos">Cantos e Contos</button>
-</div>
-</div>
+<section class="hero"><div class="wrap">
+ <div>
+  <h1><span class="ln" style="--k:0"><span>O link da sua</span></span><span class="ln" style="--k:1"><span>bio, com cara</span></span><span class="ln" style="--k:2"><span>de site.</span></span></h1>
+  <p class="sub">Cupons, botões, mapa e WhatsApp em uma página só, com as cores e o logo da sua marca. Eu monto para você.</p>
+  <div class="cta"><a class="btn" href="#pedir">Pedir o meu BlinkBio</a><a class="btn btn-g" href="/monte/">Montar uma prévia</a></div>
+  <p class="note">Já é cliente? Veja ao lado como ficam as páginas de quem usa.</p>
+ </div>
+ <div class="stage">
+  <div class="phone" aria-label="Exemplo de página BlinkBio"><iframe id="ph" src="/sancaporai/" title="Exemplo de BlinkBio" loading="lazy"></iframe></div>
+  <div class="chips" role="group" aria-label="Escolha um exemplo"><button type="button" aria-pressed="true" data-s="sancaporai">Sanca Por Aí</button><button type="button" aria-pressed="false" data-s="gelaboca">Gela Boca</button><button type="button" aria-pressed="false" data-s="injoy">In Joy</button><button type="button" aria-pressed="false" data-s="cantosecontos">Cantos e Contos</button></div>
+ </div>
 </div></section>
-
-<section class="alt" id="como"><div class="wrap">
-<h2>Como funciona</h2>
-<p class="sub">Você não precisa entender de site. Eu cuido de tudo.</p>
-<div class="steps">
-<div class="step"><h3>Você me passa as informações</h3><p>Logo, cores, textos, links e o que quer destacar: cupons, cardápio, endereço, WhatsApp.</p></div>
-<div class="step"><h3>Eu monto a sua página</h3><p>Fica com a cara da sua marca e já pronta para abrir bem no celular.</p></div>
-<div class="step"><h3>Você coloca na bio</h3><p>Um único link para o Instagram, o WhatsApp e onde mais você divulga.</p></div>
-</div></div></section>
-
+<div class="tags" aria-hidden="true"><div class="mq"><span>Academias</span><span>Restaurantes</span><span>Igrejas</span><span>Lojas</span><span>Criadores</span><span>Profissionais autônomos</span><span>Academias</span><span>Restaurantes</span><span>Igrejas</span><span>Lojas</span><span>Criadores</span><span>Profissionais autônomos</span></div></div>
+<section class="como light" id="como"><div class="wrap">
+ <div class="head" data-r><h2>Como funciona</h2><p class="sub">Você não precisa entender de site. Eu cuido de tudo.</p></div>
+ <div class="steps" id="steps">
+  <div class="step"><span class="n">1</span><h3>Você me passa as informações</h3><p>Logo, cores, textos, links e o que quer destacar: cupons, cardápio, endereço, WhatsApp.</p></div>
+  <div class="step"><span class="n">2</span><h3>Eu monto a sua página</h3><p>Fica com a cara da sua marca e já pronta para abrir bem no celular.</p></div>
+  <div class="step"><span class="n">3</span><h3>Você coloca na bio</h3><p>Um único link para o Instagram, o WhatsApp e onde mais você divulga.</p></div>
+ </div>
+</div></section>
 <section id="recursos"><div class="wrap">
-<h2>Tudo o que o seu link precisa</h2>
-<div class="feat">
-<div><h3>Painel com números</h3><p>Veja quantas pessoas visitaram e em quais botões clicaram.</p></div>
-<div><h3>Cupons e ofertas</h3><p>Destaque promoções e parcerias para quem chega pela bio.</p></div>
-<div><h3>A sua marca</h3><p>Cores, logo e textos do jeito que o seu negócio se apresenta.</p></div>
-<div><h3>WhatsApp e contato</h3><p>Um toque para chamar, pedir, reservar ou ver como chegar.</p></div>
-</div>
-<h3 style="font-size:1.1rem;margin-top:2.6rem">Para quem é</h3>
-<div class="who"><span>Academias</span><span>Restaurantes</span><span>Igrejas</span><span>Lojas</span><span>Criadores</span><span>Profissionais autônomos</span></div>
+ <h2 data-r>Tudo o que o seu link precisa</h2>
+ <div class="feat">
+  <div class="fc" data-r><div><h3>Painel com números</h3><p>Veja quantas pessoas visitaram e em quais botões clicaram.</p></div><div class="viz" aria-hidden="true"><i style="--h:.35"></i><i style="--h:.5"></i><i style="--h:.42"></i><i style="--h:.7"></i><i style="--h:.58"></i><i style="--h:.85"></i><i style="--h:1"></i></div></div>
+  <div class="fc" data-r><div><h3>Cupons e ofertas</h3><p>Destaque promoções e parcerias para quem chega pela bio.</p></div><div class="tk" aria-hidden="true"><span>Cupom</span><span>BIO10</span></div></div>
+  <div class="fc" data-r><div><h3>A sua marca</h3><p>Cores, logo e textos do jeito que o seu negócio se apresenta.</p></div><div class="sw" aria-hidden="true"><i style="background:#4B32D9"></i><i style="background:#1fa971"></i><i style="background:#d6402b"></i><i style="background:#e0408a"></i></div></div>
+  <div class="fc" data-r><div><h3>WhatsApp e contato</h3><p>Um toque para chamar, pedir, reservar ou ver como chegar.</p></div><div class="wa" aria-hidden="true"><span>Chamar no WhatsApp</span><span>Como chegar</span><span>Ligar agora</span></div></div>
+ </div>
 </div></section>
-
-<section class="alt" id="pedir"><div class="wrap cform">
-<div>
-<h2>Peça o seu BlinkBio</h2>
-<p class="sub">Preencha ao lado e eu falo com você pelo WhatsApp, com uma proposta para o seu caso. Sem compromisso.</p>
-</div>
-<form id="f" novalidate>
-<label>Seu nome<input name="name" autocomplete="name" required maxlength="80"></label>
-<label>WhatsApp com DDD<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(16) 99999-9999" required maxlength="30"></label>
-<label>Tipo de negócio<select name="type"><option value="">Escolha</option><option>Academia</option><option>Restaurante</option><option>Igreja</option><option>Loja</option><option>Criador de conteúdo</option><option>Profissional autônomo</option><option>Outro</option></select></label>
-<label>Quer contar mais? (opcional)<textarea name="msg" maxlength="500"></textarea></label>
-<div class="hp" aria-hidden="true"><label>Não preencha<input name="site" tabindex="-1" autocomplete="off"></label></div>
-<button class="btn btn-p" type="submit" id="go">Enviar pedido</button>
-<p class="msg" id="m" role="status" aria-live="polite"></p>
-<p class="alt-wa">Prefere conversar agora? <a href="https://wa.me/5516997837454?text=Ol%C3%A1!%20Quero%20meu%20BlinkBio." target="_blank" rel="noopener">Chamar no WhatsApp</a></p>
-</form>
+<div class="band"><div class="wrap"><h2>Quer ver como fica com as suas cores?</h2><a class="btn" href="/monte/">Montar uma prévia</a></div></div>
+<section class="light" id="pedir"><div class="wrap cform">
+ <div data-r><h2>Peça o seu BlinkBio</h2><p class="sub">Preencha ao lado e eu falo com você pelo WhatsApp, com uma proposta para o seu caso. Sem compromisso.</p></div>
+ <form id="f" novalidate data-r>
+  <label>Seu nome<input name="name" autocomplete="name" required maxlength="80"></label>
+  <label>WhatsApp com DDD<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(16) 99999-9999" required maxlength="30"></label>
+  <label>Tipo de negócio<select name="type"><option value="">Escolha</option><option>Academia</option><option>Restaurante</option><option>Igreja</option><option>Loja</option><option>Criador de conteúdo</option><option>Profissional autônomo</option><option>Outro</option></select></label>
+  <label>Quer contar mais? (opcional)<textarea name="msg" maxlength="500"></textarea></label>
+  <div class="hp" aria-hidden="true"><label>Não preencha<input name="site" tabindex="-1" autocomplete="off"></label></div>
+  <button class="btn" type="submit" id="go">Enviar pedido</button><p class="msg" id="m" role="status" aria-live="polite"></p>
+  <p class="alt-wa">Prefere conversar agora? <a href="https://wa.me/5516997837454?text=Ol%C3%A1!%20Quero%20meu%20BlinkBio." target="_blank" rel="noopener">Chamar no WhatsApp</a></p>
+ </form>
 </div></section>
-
-<section id="duvidas"><div class="wrap" style="max-width:820px">
-<h2>Dúvidas frequentes</h2>
-<details><summary>Preciso ter um site?</summary><p>Não. O BlinkBio é uma página simples, feita para ser o link da sua bio. Funciona com ou sem site.</p></details>
-<details><summary>Quanto custa?</summary><p>Depende do que você precisa na página. Peça o seu e eu envio uma proposta pelo WhatsApp.</p></details>
-<details><summary>Posso ver como fica antes?</summary><p>Pode. Use as páginas de exemplo no topo ou monte uma prévia com as suas cores e textos.</p></details>
-<details><summary>Quem faz o BlinkBio?</summary><p>O BlinkBio é um produto da Creative Codex, estúdio de design e desenvolvimento web de São Carlos, SP.</p></details>
+<section id="duvidas"><div class="wrap faq">
+ <h2 data-r>Dúvidas frequentes</h2>
+ <div style="margin-top:2rem">
+ <details><summary>Preciso ter um site?</summary><p>Não. O BlinkBio é uma página simples, feita para ser o link da sua bio. Funciona com ou sem site.</p></details>
+ <details><summary>Quanto custa?</summary><p>Depende do que você precisa na página. Peça o seu e eu envio uma proposta pelo WhatsApp.</p></details>
+ <details><summary>Posso ver como fica antes?</summary><p>Pode. Use as páginas de exemplo no topo ou monte uma prévia com as suas cores e textos.</p></details>
+ <details><summary>Quem faz o BlinkBio?</summary><p>O BlinkBio é um produto da Creative Codex, estúdio de design e desenvolvimento web de São Carlos, SP.</p></details>
+ </div>
 </div></section>
 </main>
-
-<footer><div class="wrap"><span>© 2026 BlinkBio, um produto <a href="https://www.creativecodex.com.br/">Creative Codex</a></span><span><a href="https://www.creativecodex.com.br/privacidade.html">Política de Privacidade</a></span></div></footer>
-
+<footer><div class="wrap">
+ <div class="fg">
+  <div><img src="/blinkbio/assets/logo-dark.png" alt="BlinkBio" width="134" height="34"><p>O link da sua bio com cara de site, feito para o seu negócio.</p><a class="btn btn-sm" href="#pedir">Pedir o meu BlinkBio</a></div>
+  <div><h3>Navegação</h3><ul><li><a href="#como">Como funciona</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#duvidas">Dúvidas</a></li><li><a href="#pedir">Pedir o meu</a></li></ul></div>
+  <div><h3>Contato</h3><ul><li><a href="https://wa.me/5516997837454?text=Ol%C3%A1!%20Quero%20meu%20BlinkBio." target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.creativecodex.com.br/" target="_blank" rel="noopener">Creative Codex</a></li><li><a href="/monte/">Montar uma prévia</a></li></ul></div>
+ </div>
+ <div class="fb"><span>© 2026 BlinkBio, um produto Creative Codex. São Carlos, SP.</span><a href="https://www.creativecodex.com.br/privacidade.html">Política de Privacidade</a></div>
+</div></footer>
+<script>
+document.documentElement.classList.add('js');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* passos acendem conforme a rolagem */
+const st=document.getElementById('steps'),sp=[...st.children];
+function upd(){const r=st.getBoundingClientRect(),ih=innerHeight;const p=Math.min(1,Math.max(0,(ih*.7-r.top)/(r.height+ih*.1)));st.style.setProperty('--p',p);
+ sp.forEach((s,i)=>s.classList.toggle('on',p>=(i/sp.length)+.02||RM))}
+let tick;addEventListener('scroll',()=>{cancelAnimationFrame(tick);tick=requestAnimationFrame(upd)},{passive:true});upd();
+/* revelar ao rolar */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('[data-r]').forEach(el=>io.observe(el));
+</script>
 <script>
 (function(){
 var ph=document.getElementById('ph');
@@ -190,5 +215,6 @@ else{m.className='msg err';m.textContent=x.j.error||'Não foi possível enviar a
 });
 })();
 </script>
+
 </body>
 </html>
