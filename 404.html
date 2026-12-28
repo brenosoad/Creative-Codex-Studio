@@ -1,139 +1,42 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Página não encontrada | Creative Codex</title>
-    <meta name="robots" content="noindex, follow">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
-    <link rel="icon" href="img/logo.png?v=2" type="image/png">
-    <style>
-        .error-page {
-            position: relative;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 100px 20px 60px;
-            background: linear-gradient(135deg, var(--dark) 0%, var(--secondary) 100%);
-            color: var(--white-fixed);
-            overflow: hidden;
-        }
-        .error-page::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(rgba(96, 165, 250, 0.07) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(96, 165, 250, 0.07) 1px, transparent 1px);
-            background-size: 48px 48px;
-            -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 40%, transparent 90%);
-            mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 40%, transparent 90%);
-            z-index: 1;
-        }
-        .error-page::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background:
-                radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.3), transparent 45%),
-                radial-gradient(circle at 80% 70%, rgba(6, 182, 212, 0.2), transparent 45%);
-            z-index: 1;
-        }
-        .error-content {
-            position: relative;
-            z-index: 2;
-        }
-        .error-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 16px;
-            background-color: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: var(--radius-full);
-            font-size: 14px;
-            font-weight: 500;
-            margin-bottom: 24px;
-        }
-        .error-code {
-            font-family: var(--font-heading);
-            font-size: clamp(5rem, 15vw, 9rem);
-            font-weight: 800;
-            line-height: 1;
-            background: linear-gradient(90deg, var(--accent-light), var(--primary-light));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .error-title {
-            font-family: var(--font-heading);
-            font-size: clamp(1.5rem, 3vw, 2rem);
-            color: var(--white-fixed);
-            margin: 16px 0 12px;
-        }
-        .error-text {
-            color: #cbd5e1;
-            max-width: 420px;
-            margin: 0 auto 32px;
-            line-height: 1.6;
-        }
-        .error-actions {
-            display: flex;
-            gap: 16px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        .error-actions .btn-outline {
-            color: var(--white-fixed);
-            border-color: rgba(255, 255, 255, 0.4);
-        }
-        .error-actions .btn-outline:hover {
-            background-color: rgba(255, 255, 255, 0.1);
-            color: var(--white-fixed);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página não encontrada | Creative Codex</title>
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="/img/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:Inter,system-ui,sans-serif;color:#fff;background:#0D0B1A;display:flex;align-items:center;justify-content:center;padding:24px;overflow:hidden;position:relative}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(60% 50% at 20% 25%,rgba(75,50,217,.45),transparent 70%),radial-gradient(50% 45% at 85% 80%,rgba(106,85,240,.28),transparent 70%)}
+main{position:relative;text-align:center;max-width:30rem}
+.code{font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:clamp(6rem,24vw,10rem);line-height:.95;letter-spacing:-.04em;background:linear-gradient(180deg,#fff 20%,#8B7CFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:clamp(1.4rem,4vw,1.8rem);margin:1rem 0 .7rem}
+p{color:rgba(255,255,255,.72);line-height:1.6;margin-bottom:2rem}
+.act{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
+a{display:inline-flex;align-items:center;min-height:46px;padding:0 1.5rem;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;transition:transform .2s,background .2s}
+.p{background:#4B32D9;color:#fff}
+.p:hover{background:#5B42E9;transform:translateY(-1px)}
+.s{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.s:hover{background:rgba(255,255,255,.08)}
+a:focus-visible{outline:2px solid #8B7CFF;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){a{transition:none}}
+</style>
 </head>
 <body>
-    <div class="error-page">
-        <div class="hero-stars"></div>
-        <div class="hero-aurora">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-        <div class="hero-shooting-stars" aria-hidden="true">
-            <span></span>
-            <span></span>
-        </div>
-        
-        <div class="error-content">
-            <div class="error-badge">
-                <i class="fas fa-satellite" aria-hidden="true"></i>
-                <span>Fora de órbita</span>
-            </div>
-            <div class="error-code">404</div>
-            <h1 class="error-title">Essa página saiu do ar</h1>
-            <p class="error-text">O link que você seguiu pode estar quebrado ou a página foi movida. Vamos te levar de volta pro caminho certo.</p>
-            <div class="error-actions">
-                <a href="index.html" class="btn btn-primary">
-                    <i class="fas fa-home" aria-hidden="true"></i>
-                    Voltar ao início
-                </a>
-                <a href="index.html#contact" class="btn btn-outline">
-                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
-                    Falar comigo
-                </a>
-            </div>
-        </div>
-        
-        <svg class="hero-wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0,40 C360,100 1080,0 1440,50 L1440,100 L0,100 Z"></path>
-        </svg>
-    </div>
+<main>
+<div class="code" aria-hidden="true">404</div>
+<h1>Essa página não existe</h1>
+<p>O link pode estar quebrado ou a página foi movida. Volte ao início ou fale comigo pelo WhatsApp.</p>
+<div class="act">
+<a class="p" href="https://www.creativecodex.com.br/">Voltar ao início</a>
+<a class="s" href="https://wa.me/5516997837454" target="_blank" rel="noopener">Falar no WhatsApp</a>
+</div>
+</main>
 </body>
 </html>
