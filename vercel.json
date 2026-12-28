@@ -13,6 +13,16 @@
   },
   "rewrites": [
     {
+      "source": "/:slug((?!(?:inicio|monte|painel|api|blinkbio|img|og|b|assets|assinar)$)[a-z0-9-]{1,32})/",
+      "has": [
+        {
+          "type": "host",
+          "value": "blinkbio.com.br"
+        }
+      ],
+      "destination": "/api/blinkbio/page?c=:slug"
+    },
+    {
       "source": "/inicio/",
       "has": [
         {
@@ -43,14 +53,36 @@
   ],
   "redirects": [
     {
-      "source": "/b/gelaboca/",
+      "source": "/b/sancaporai/",
       "has": [
         {
           "type": "host",
-          "value": "www.creativecodex.com.br"
+          "value": "blinkbio.com.br"
         }
       ],
-      "destination": "https://blinkbio.com.br/b/gelaboca/",
+      "destination": "/sancaporai/",
+      "permanent": false
+    },
+    {
+      "source": "/b/cantosecontos/",
+      "has": [
+        {
+          "type": "host",
+          "value": "blinkbio.com.br"
+        }
+      ],
+      "destination": "/cantosecontos/",
+      "permanent": false
+    },
+    {
+      "source": "/b/injoy/",
+      "has": [
+        {
+          "type": "host",
+          "value": "blinkbio.com.br"
+        }
+      ],
+      "destination": "/injoy/",
       "permanent": false
     },
     {
@@ -58,10 +90,10 @@
       "has": [
         {
           "type": "host",
-          "value": "creativecodex.com.br"
+          "value": "blinkbio.com.br"
         }
       ],
-      "destination": "https://blinkbio.com.br/b/gelaboca/",
+      "destination": "/gelaboca/",
       "permanent": false
     },
     {
@@ -72,7 +104,7 @@
           "value": "www.creativecodex.com.br"
         }
       ],
-      "destination": "https://blinkbio.com.br/b/sancaporai/",
+      "destination": "https://blinkbio.com.br/sancaporai/",
       "permanent": false
     },
     {
@@ -83,7 +115,7 @@
           "value": "creativecodex.com.br"
         }
       ],
-      "destination": "https://blinkbio.com.br/b/sancaporai/",
+      "destination": "https://blinkbio.com.br/sancaporai/",
       "permanent": false
     },
     {
@@ -94,7 +126,7 @@
           "value": "www.creativecodex.com.br"
         }
       ],
-      "destination": "https://blinkbio.com.br/b/cantosecontos/",
+      "destination": "https://blinkbio.com.br/cantosecontos/",
       "permanent": false
     },
     {
@@ -105,7 +137,7 @@
           "value": "creativecodex.com.br"
         }
       ],
-      "destination": "https://blinkbio.com.br/b/cantosecontos/",
+      "destination": "https://blinkbio.com.br/cantosecontos/",
       "permanent": false
     },
     {
@@ -116,7 +148,7 @@
           "value": "www.creativecodex.com.br"
         }
       ],
-      "destination": "https://blinkbio.com.br/b/injoy/",
+      "destination": "https://blinkbio.com.br/injoy/",
       "permanent": false
     },
     {
@@ -127,7 +159,40 @@
           "value": "creativecodex.com.br"
         }
       ],
-      "destination": "https://blinkbio.com.br/b/injoy/",
+      "destination": "https://blinkbio.com.br/injoy/",
+      "permanent": false
+    },
+    {
+      "source": "/b/gelaboca/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.creativecodex.com.br"
+        }
+      ],
+      "destination": "https://blinkbio.com.br/gelaboca/",
+      "permanent": false
+    },
+    {
+      "source": "/b/gelaboca/",
+      "has": [
+        {
+          "type": "host",
+          "value": "creativecodex.com.br"
+        }
+      ],
+      "destination": "https://blinkbio.com.br/gelaboca/",
+      "permanent": false
+    },
+    {
+      "source": "/b/:slug/",
+      "has": [
+        {
+          "type": "host",
+          "value": "blinkbio.com.br"
+        }
+      ],
+      "destination": "/:slug/",
       "permanent": false
     },
     {

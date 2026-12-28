@@ -22,7 +22,9 @@ module.exports = async (req, res) => {
   if (!cfg) { try { cfg = JSON.parse(read(`blinkbio/clients/${slug}/config.json`)); } catch {} }
   if (!cfg) return res.status(404).end(html.replace('<head>', () => `<head>\n<base href="/blinkbio/">\n<script>window.BB_SLUG=${JSON.stringify(slug)}</script>`));
 
-  const host = 'https://www.creativecodex.com.br'; // fixo: evita injeção pelo cabeçalho Host (a resposta fica em cache)
+  const NEW = /^(www\.)?blinkbio\.com\.br$/i.test(String(req.headers.host || '').split(':')[0]); // só dois domínios aceitos: evita injeção pelo cabeçalho Host
+  const host = NEW ? 'https://blinkbio.com.br' : 'https://www.creativecodex.com.br';
+  const pageUrl = NEW ? `${host}/${slug}/` : `${host}/b/${slug}/`;
   const og = String(cfg.og || '');
   const ogUrl = !og ? '' : /^img:/.test(og) ? `${host}/og/${slug}/${encodeURIComponent(og.slice(4))}`
     : /^https?:\/\//.test(og) ? og : og.startsWith('/') ? host + og : `${host}/og/${slug}/${encodeURIComponent(og.split('/').pop())}`;
@@ -43,8 +45,8 @@ module.exports = async (req, res) => {
     `<meta name="twitter:card" content="${ogUrl ? 'summary_large_image' : 'summary'}" data-bb="1">`,
     `<meta name="twitter:title" content="${esc(title)}" data-bb="1">`,
     desc && `<meta name="twitter:description" content="${esc(desc)}" data-bb="1">`,
-    `<link rel="canonical" href="${esc(`${host}/b/${slug}/`)}" data-bb="1">`,
-    `<meta property="og:url" content="${esc(`${host}/b/${slug}/`)}" data-bb="1">`,
+    `<link rel="canonical" href="${esc(pageUrl)}" data-bb="1">`,
+    `<meta property="og:url" content="${esc(pageUrl)}" data-bb="1">`,
     `<base href="/blinkbio/">`,
     `<script>window.BB_SLUG=${JSON.stringify(slug).replace(/</g, '\\u003c')}</script>`
   ].filter(Boolean).join('\n');

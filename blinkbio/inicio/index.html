@@ -107,7 +107,7 @@ footer a{text-decoration:none;color:#fff}
 <p class="note">Já é cliente? Veja ao lado como ficam as páginas de quem usa.</p>
 </div>
 <div class="stage">
-<div class="phone"><iframe id="ph" src="/b/sancaporai/" title="Exemplo de BlinkBio" loading="lazy"></iframe></div>
+<div class="phone"><iframe id="ph" src="/sancaporai/" title="Exemplo de BlinkBio" loading="lazy"></iframe></div>
 <div class="chips" role="group" aria-label="Escolha um exemplo">
 <button type="button" aria-pressed="true" data-s="sancaporai">Sanca Por Aí</button>
 <button type="button" aria-pressed="false" data-s="gelaboca">Gela Boca</button>
@@ -171,7 +171,7 @@ footer a{text-decoration:none;color:#fff}
 var ph=document.getElementById('ph');
 document.querySelectorAll('.chips button').forEach(function(b){b.addEventListener('click',function(){
 document.querySelectorAll('.chips button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
-ph.src='/b/'+b.dataset.s+'/';
+ph.src="/"+b.dataset.s+"/";
 })});
 var f=document.getElementById('f'),m=document.getElementById('m'),go=document.getElementById('go');
 f.addEventListener('submit',function(e){
