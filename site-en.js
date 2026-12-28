@@ -266,11 +266,19 @@
     var steps = $('#steps'), lis = $$('li', steps);
     function setEnd() { var l = lis[lis.length - 1]; steps.style.setProperty('--end', Math.max(0, l.offsetHeight - parseFloat(getComputedStyle(d.documentElement).fontSize) * 1.2 - 24) + 'px'); }
     setEnd(); window.addEventListener('resize', setEnd); window.addEventListener('load', setEnd);
-    ST.create({ trigger: steps, start: 'top 70%', end: 'bottom 60%', scrub: true,
-      onUpdate: function (s) {
-        steps.style.setProperty('--p', s.progress.toFixed(3));
-        lis.forEach(function (li) { li.classList.toggle('on', li.getBoundingClientRect().top < innerHeight * 0.66); });
-      } });
+    // progresso lido direto da posição na tela (não depende de posições pré-calculadas, que ficavam velhas quando o layout mudava)
+    var raf = 0;
+    function upd() {
+      raf = 0;
+      var r = steps.getBoundingClientRect(), ih = innerHeight;
+      var p = clamp((ih * 0.7 - r.top) / (r.height + ih * 0.1), 0, 1);
+      steps.style.setProperty('--p', p.toFixed(3));
+      lis.forEach(function (li) { li.classList.toggle('on', li.getBoundingClientRect().top < ih * 0.66); });
+    }
+    function queue() { if (!raf) raf = requestAnimationFrame(upd); }
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    upd();
     lis[0].classList.add('on');
     window.addEventListener('load', function () { ST.refresh(); });
   }
