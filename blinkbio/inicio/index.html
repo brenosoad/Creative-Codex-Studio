@@ -80,27 +80,32 @@ h1 .ln{display:block;overflow:hidden;padding-bottom:.08em}h1 .ln span{display:bl
 .step.on .n{background:var(--blue);color:#fff;box-shadow:0 0 0 6px rgba(75,50,217,.18)}
 .step h3{font:700 1.35rem/1.25 var(--fd)}.step p{color:var(--mut);margin-top:.5rem;max-width:30rem}
 /* recursos */
-.feat{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem;margin-top:3rem}
-.fc{background:var(--bg2);border-radius:24px;padding:1.6rem;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:1.2rem;min-height:250px}
-.fc:nth-child(1){grid-column:span 4}.fc:nth-child(2){grid-column:span 2}.fc:nth-child(3){grid-column:span 2}.fc:nth-child(4){grid-column:span 4}
-.fc h3{font:700 1.2rem var(--fd)}.fc p{color:var(--mut);font-size:.95rem;margin-top:.3rem}
-.viz{margin-top:auto;display:flex;align-items:flex-end;gap:.55rem;height:84px}
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;margin-top:3rem}
+.fc{background:var(--bg2);border-radius:24px;padding:clamp(1.4rem,2.6vw,2rem);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:1.2rem;min-height:280px}
+.fc h3{font:700 1.3rem var(--fd)}.fc p{color:var(--mut);font-size:.95rem;margin-top:.3rem}
+.viz{margin-top:auto;display:flex;align-items:flex-end;gap:.6rem;height:96px}
 .viz i{flex:1;height:100%;border-radius:8px 8px 3px 3px;background:linear-gradient(var(--cyan),var(--blue));transform-origin:bottom;transform:scaleY(var(--h));transition:transform 1s var(--ease)}
 .tk{margin-top:auto;display:flex;align-items:center;border-radius:14px;background:rgba(139,124,255,.14);box-shadow:inset 0 0 0 1px rgba(139,124,255,.35);padding:.8rem 1rem;justify-content:space-between;font:700 .85rem var(--fd)}
 .tk span:last-child{color:var(--cyan);letter-spacing:.08em}
-.sw{margin-top:auto;display:flex;gap:.5rem}.sw i{width:38px;height:38px;border-radius:50%;box-shadow:0 0 0 2px var(--bg2),0 0 0 3px rgba(255,255,255,.2)}
+.sw{margin-top:auto;display:flex;gap:.5rem}.sw i{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 2px var(--bg2),0 0 0 3px rgba(255,255,255,.2)}
 .wa{margin-top:auto;display:flex;gap:.6rem;flex-wrap:wrap}.wa span{padding:.6rem 1rem;border-radius:999px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);font-size:.85rem;font-weight:600}.wa span:first-child{background:#1fa971;box-shadow:none}
 /* band */
-.band{background:linear-gradient(135deg,#4B32D9,#2a1a9c);padding-block:clamp(3rem,6vw,4.5rem)}
-.band .wrap{display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
-.band h2{font-size:clamp(1.6rem,3vw,2.4rem);max-width:30rem}.band .btn{background:#fff;color:#0D0B1A}
+.band{padding-block:clamp(2rem,5vw,3.5rem)}
+.band .wrap{padding-inline:var(--gut)}
+.band .cta-card{display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;border-radius:32px;padding:clamp(1.8rem,4vw,3rem) clamp(1.6rem,4vw,3.2rem);background:linear-gradient(135deg,#4B32D9,#2a1a9c);box-shadow:0 30px 70px -30px rgba(75,50,217,.7),inset 0 1px 0 rgba(255,255,255,.18)}
+.band h2{font-size:clamp(1.6rem,3vw,2.3rem);max-width:28rem}
+.band p{margin-top:.6rem;color:#d8d2ff;max-width:28rem}
+.band .acts{display:flex;gap:.8rem;flex-wrap:wrap}
+.band .btn{background:#fff;color:#0D0B1A}.band .btn-g{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
 /* form */
-.cform{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+.cform{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.next{margin-top:2rem;display:grid;gap:1rem}.next li{display:flex;gap:.9rem;align-items:flex-start;color:var(--txt);font-weight:500}.next li b{flex:none;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font:800 .85rem var(--fd)}
+.wapill{display:inline-flex;margin-top:2rem}
 form{background:#fff;border-radius:28px;padding:clamp(1.4rem,3vw,2.2rem);display:grid;gap:1rem;box-shadow:0 30px 60px -30px rgba(40,20,140,.35)}
 label{display:grid;gap:.4rem;font-size:.85rem;font-weight:600;color:#0D0B1A}
 input,select,textarea{width:100%;border:0;border-radius:14px;padding:.85rem 1rem;background:#F1EFF8;color:#0D0B1A;box-shadow:inset 0 0 0 1px rgba(13,11,26,.12)}
 textarea{min-height:92px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
-form .btn{width:100%}.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.msg.err{color:#b3261e}.msg{min-height:1.3em;font-size:.9rem;color:#1b7a52;font-weight:600}.alt-wa{font-size:.88rem;color:#5d5978;text-align:center}.alt-wa a{color:var(--blue);font-weight:700}
+form .btn{width:100%}.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.msg.err{color:#b3261e}.msg:empty{display:none}.msg{min-height:0;margin:0;font-size:.9rem;color:#1b7a52;font-weight:600}.alt-wa{font-size:.88rem;color:#5d5978;text-align:center}.alt-wa a{color:var(--blue);font-weight:700}
 /* faq */
 .faq{max-width:820px}.faq details{border-bottom:1px solid var(--line);padding:1.2rem 0}.faq summary{cursor:pointer;font:700 1.1rem var(--fd);list-style:none;display:flex;justify-content:space-between;gap:1rem}
 .faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";color:var(--cyan);font-size:1.5rem;line-height:1;transition:transform .3s var(--ease)}.faq details[open] summary::after{transform:rotate(45deg)}
@@ -150,9 +155,10 @@ html.js [data-r]{opacity:0;transform:translateY(24px);transition:opacity .8s var
   <div class="fc" data-r><div><h3>WhatsApp e contato</h3><p>Um toque para chamar, pedir, reservar ou ver como chegar.</p></div><div class="wa" aria-hidden="true"><span>Chamar no WhatsApp</span><span>Como chegar</span><span>Ligar agora</span></div></div>
  </div>
 </div></section>
-<div class="band"><div class="wrap"><h2>Quer ver como fica com as suas cores?</h2><a class="btn" href="/monte/">Montar uma prévia</a></div></div>
+<div class="band"><div class="wrap"><div class="cta-card"><div><h2>Quer ver como fica com as suas cores?</h2><p>Monte uma prévia em minutos ou peça o seu e eu cuido do resto.</p></div><div class="acts"><a class="btn" href="/monte/">Montar uma prévia</a><a class="btn btn-g" href="#pedir">Pedir o meu</a></div></div></div></div>
 <section class="light" id="pedir"><div class="wrap cform">
- <div data-r><h2>Peça o seu BlinkBio</h2><p class="sub">Preencha ao lado e eu falo com você pelo WhatsApp, com uma proposta para o seu caso. Sem compromisso.</p></div>
+ <div data-r><h2>Peça o seu BlinkBio</h2><p class="sub">Preencha ao lado e eu falo com você pelo WhatsApp, com uma proposta para o seu caso. Sem compromisso.</p>
+ <ul class="next"><li><b>1</b><span>Eu respondo pelo WhatsApp e entendo o que o seu negócio precisa.</span></li><li><b>2</b><span>Você recebe uma proposta para o seu caso.</span></li><li><b>3</b><span>Aprovando, eu monto a sua página e te entrego o link.</span></li></ul></div>
  <form id="f" novalidate data-r>
   <label>Seu nome<input name="name" autocomplete="name" required maxlength="80"></label>
   <label>WhatsApp com DDD<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(16) 99999-9999" required maxlength="30"></label>
