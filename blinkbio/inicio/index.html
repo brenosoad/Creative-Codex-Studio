@@ -159,6 +159,66 @@ html.js .fc:not(.in) .viz i{transform:scaleY(0)}.viz i{transition-delay:calc(var
 .faq{max-width:none}.faq details[open] p{animation:fd .45s var(--ease)}@keyframes fd{from{opacity:0;transform:translateY(-6px)}}
 @media (max-width:900px){.feat{grid-template-columns:1fr}.fc:nth-child(1),.fc:nth-child(2){grid-column:auto;grid-row:auto}.faqg{grid-template-columns:1fr}.faqg .fh{position:static}.qh{flex-direction:column;align-items:flex-start}}
 @media (prefers-reduced-motion:reduce){.tl{transition:none!important}}
+
+/* ---- v5: mesma linguagem do site Creative Codex ---- */
+.sheet{position:relative;border-radius:28px 28px 0 0;margin-top:-28px;padding-top:calc(clamp(4rem,9vw,7rem) + 28px);padding-bottom:clamp(4rem,9vw,7rem)}
+.tags{padding-bottom:calc(1.6rem + 28px)}
+.eb{display:inline-flex;align-items:center;gap:.6rem;font-size:.85rem;font-weight:600;color:var(--cyan);margin-bottom:1rem}
+.eb::before{content:"";width:24px;height:2px;background:currentColor;border-radius:2px}
+.light .eb{color:var(--blue)}
+.mini{margin-top:.9rem;font-size:.85rem;color:var(--mut)}
+/* processo */
+.pr-g{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.pr-h .btn{margin-top:1.8rem}
+.pr .steps{gap:1rem;padding-left:4rem}
+.pr .steps::before,.pr .steps::after{left:1.35rem;top:2rem;width:2px}
+.step{opacity:1}
+.step .n{left:-4rem;top:.9rem;width:2.7rem;height:2.7rem;font-size:1rem;background:#fff;color:var(--mut);box-shadow:inset 0 0 0 1px var(--line)}
+.step.on .n{background:linear-gradient(135deg,#4B32D9,#8B7CFF);color:#fff;box-shadow:0 0 0 5px rgba(75,50,217,.16),0 8px 20px -6px rgba(75,50,217,.7)}
+.sc{background:#fff;border-radius:22px;padding:1.3rem 1.5rem;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .4s var(--ease),transform .4s var(--ease)}
+.step.on .sc{box-shadow:inset 0 0 0 1px rgba(75,50,217,.45),0 18px 40px -26px rgba(75,50,217,.6)}
+.step h3{font:700 1.15rem/1.3 var(--fd)}.step p{margin-top:.35rem;color:var(--mut);max-width:none}
+/* recursos em linhas, como os servicos do site principal */
+.sv-l{margin-top:3rem;border-top:1px solid var(--line)}
+.sv-row{display:grid;grid-template-columns:56px 1.3fr 1fr;gap:1.4rem;align-items:center;padding:1.6rem 0;border-bottom:1px solid var(--line)}
+.sv-i{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:rgba(139,124,255,.1);box-shadow:inset 0 0 0 1px rgba(139,124,255,.25);color:var(--cyan)}
+.sv-i svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sv-t h3{font:700 1.35rem var(--fd)}.sv-t p{color:var(--mut);margin-top:.25rem;max-width:30rem}
+.sv-g{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:flex-end}
+.sv-g li{padding:.4rem .85rem;border-radius:999px;font-size:.8rem;font-weight:600;color:#C9C6DB;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+/* para quem e */
+.quem{padding-bottom:clamp(3rem,6vw,5rem)}
+.qc{min-height:290px}.qc .ic{margin-bottom:1.3rem}
+.qc::before{display:none}
+/* contato / pedido */
+.ct{background:var(--bg);overflow:hidden}
+.ct::before{content:"";position:absolute;right:-10%;top:-20%;width:60vw;height:60vw;max-width:760px;max-height:760px;border-radius:50%;background:radial-gradient(closest-side,rgba(75,50,217,.28),transparent);pointer-events:none}
+.ct-g{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.ct-l{margin-top:2rem;display:grid;gap:1rem}
+.ct-l li{display:flex;gap:.9rem;align-items:center;color:#E6E4F2;font-weight:500}
+.ct-l i{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 .85rem var(--fd);font-style:normal;color:var(--cyan);background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.ct-o{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.6rem}
+.ct-o a{padding:.7rem 1.2rem;border-radius:999px;font-weight:600;font-size:.9rem;color:#E6E4F2;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);transition:.25s}.ct-o a:hover{background:rgba(255,255,255,.08)}
+.ct form{background:rgba(255,255,255,.035);border-radius:28px;padding:clamp(1.4rem,3vw,2rem);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);gap:1rem}
+.ct label{color:#E6E4F2}
+.ct input,.ct select,.ct textarea{background:rgba(255,255,255,.05);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.ct input::placeholder,.ct textarea::placeholder{color:#8f8ba8}.ct option{color:#0D0B1A}
+.ct input:focus,.ct select:focus,.ct textarea:focus{outline:2px solid var(--cyan);outline-offset:1px}
+.ct form .btn{box-shadow:0 14px 36px -12px rgba(75,50,217,.9),inset 0 1px 0 rgba(255,255,255,.25)}
+.ct .msg{color:#7be0b0}.ct .msg.err{color:#ff9b9b}.ct .alt-wa{color:#A29FB8}.ct .alt-wa a{color:var(--cyan)}
+/* faq */
+.fq-g{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+.fq .faq summary{font:700 1.1rem var(--fd);padding:.1rem 0}
+.fq .faq summary::after{content:"+";flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--txt);font-size:1.3rem;box-shadow:inset 0 0 0 1px var(--line);background:#fff}
+.fq .faq p{color:var(--mut)}.fq .faq a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.fq .faq details{border-bottom:1px solid var(--line);padding:1.3rem 0}.fq .faq details:first-child{border-top:1px solid var(--line)}
+/* rodape */
+.ft{background:var(--bg);border-top:0;padding-bottom:0;color:var(--mut)}
+.ft-g{display:grid;grid-template-columns:1.4fr .8fr .8fr 1fr;gap:clamp(1.5rem,4vw,3rem)}
+.ft img{height:34px;width:auto;margin-bottom:1rem}.ft p{max-width:22rem}
+.ft h3{font:700 .95rem var(--fd);color:var(--txt);margin-bottom:.9rem}.ft li+li{margin-top:.55rem}.ft li a{color:#C9C6DB;transition:color .2s}.ft li a:hover{color:#fff}
+.ft-b{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:clamp(2rem,5vw,3rem);padding-block:1.4rem;border-top:1px solid var(--line);font-size:.85rem}.ft-b a{color:#C9C6DB;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:900px){.pr-g,.ct-g,.fq-g{grid-template-columns:1fr}.sv-row{grid-template-columns:56px 1fr}.sv-g{grid-column:1/-1;justify-content:flex-start}.ft-g{grid-template-columns:1fr 1fr}.ft-g>div:first-child{grid-column:1/-1}.pr .steps{padding-left:3.4rem}.step .n{left:-3.4rem}}
 </style>
 </head>
 <body>
@@ -177,32 +237,32 @@ html.js .fc:not(.in) .viz i{transform:scaleY(0)}.viz i{transition-delay:calc(var
  </div>
 </div></section>
 <div class="tags" aria-hidden="true"><div class="mq"><span>Academias</span><span>Restaurantes</span><span>Igrejas</span><span>Lojas</span><span>Criadores</span><span>Profissionais autônomos</span><span>Academias</span><span>Restaurantes</span><span>Igrejas</span><span>Lojas</span><span>Criadores</span><span>Profissionais autônomos</span></div></div>
-<section class="como light" id="como"><div class="wrap">
- <div class="head" data-r><h2>Como funciona</h2><p class="sub">Você não precisa entender de site. Eu cuido de tudo.</p></div>
+<section class="sheet light pr" id="como"><div class="wrap pr-g">
+ <div class="pr-h" data-r><span class="eb">Processo</span><h2>Como funciona</h2><p class="sub">Você não precisa entender de site. Eu cuido de tudo.</p><a class="btn" href="#pedir">Pedir o meu BlinkBio</a><p class="mini">Tudo pelo WhatsApp.</p></div>
  <div class="steps" id="steps">
-  <div class="step"><span class="n">1</span><h3>Você me passa as informações</h3><p>Logo, cores, textos, links e o que quer destacar: cupons, cardápio, endereço, WhatsApp.</p></div>
-  <div class="step"><span class="n">2</span><h3>Eu monto a sua página</h3><p>Fica com a cara da sua marca e já pronta para abrir bem no celular.</p></div>
-  <div class="step"><span class="n">3</span><h3>Você coloca na bio</h3><p>Um único link para o Instagram, o WhatsApp e onde mais você divulga.</p></div>
+  <div class="step"><span class="n">1</span><div class="sc"><h3>Você me passa as informações</h3><p>Logo, cores, textos, links e o que quer destacar: cupons, cardápio, endereço, WhatsApp.</p></div></div>
+  <div class="step"><span class="n">2</span><div class="sc"><h3>Eu monto a sua página</h3><p>Fica com a cara da sua marca e já pronta para abrir bem no celular.</p></div></div>
+  <div class="step"><span class="n">3</span><div class="sc"><h3>Você coloca na bio</h3><p>Um único link para o Instagram, o WhatsApp e onde mais você divulga.</p></div></div>
  </div>
 </div></section>
-<section id="recursos"><div class="wrap">
- <h2 data-r>Tudo o que o seu link precisa</h2>
- <div class="feat">
-  <div class="fc" data-r><div><h3>Painel com números</h3><p>Veja quantas pessoas visitaram e em quais botões clicaram.</p></div><div class="viz" aria-hidden="true"><i style="--i:0;--h:.35"></i><i style="--i:1;--h:.5"></i><i style="--i:2;--h:.42"></i><i style="--i:3;--h:.7"></i><i style="--i:4;--h:.58"></i><i style="--i:5;--h:.85"></i><i style="--i:6;--h:1"></i></div></div>
-  <div class="fc" data-r><div><h3>Cupons e ofertas</h3><p>Destaque promoções e parcerias para quem chega pela bio.</p></div><div class="tks" aria-hidden="true"><div class="tk"><span>Cupom</span><span>BIO10</span></div><div class="tk"><span>Sorteio</span><span>Participe</span></div><div class="tk"><span>Parceria</span><span>Ver oferta</span></div></div></div>
-  <div class="fc" data-r><div><h3>A sua marca</h3><p>Cores, logo e textos do jeito que o seu negócio se apresenta.</p></div><div class="sw" aria-hidden="true"><i style="background:#4B32D9"></i><i style="background:#1fa971"></i><i style="background:#d6402b"></i><i style="background:#e0408a"></i></div></div>
-  <div class="fc" data-r><div><h3>WhatsApp e contato</h3><p>Um toque para chamar, pedir, reservar ou ver como chegar.</p></div><div class="wa" aria-hidden="true"><span>Chamar no WhatsApp</span><span>Como chegar</span><span>Ligar agora</span></div></div>
- </div>
+<section class="sheet sv" id="recursos"><div class="wrap">
+ <div data-r><span class="eb">Recursos</span><h2>Tudo o que o seu link precisa</h2><p class="sub">Uma página só, pronta para o celular.</p></div>
+ <div class="sv-l"><div class="sv-row" data-r><div class="sv-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><div class="sv-t"><h3>Painel com números</h3><p>Veja quantas pessoas visitaram e em quais botões clicaram.</p></div><ul class="sv-g"><li>Visitas</li><li>Cliques</li><li>Por botão</li></ul></div><div class="sv-row" data-r><div class="sv-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM14 7v10"/></svg></div><div class="sv-t"><h3>Cupons e ofertas</h3><p>Destaque promoções e parcerias para quem chega pela bio.</p></div><ul class="sv-g"><li>Cupons</li><li>Sorteios</li><li>Parcerias</li></ul></div><div class="sv-row" data-r><div class="sv-i"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="15.5" cy="10" r="1.2"/></svg></div><div class="sv-t"><h3>A sua marca</h3><p>Cores, logo e textos do jeito que o seu negócio se apresenta.</p></div><ul class="sv-g"><li>Cores</li><li>Logo</li><li>Textos</li></ul></div><div class="sv-row" data-r><div class="sv-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10H10l-5 4z"/></svg></div><div class="sv-t"><h3>WhatsApp e contato</h3><p>Um toque para chamar, pedir, reservar ou ver como chegar.</p></div><ul class="sv-g"><li>WhatsApp</li><li>Ligar</li><li>Como chegar</li></ul></div></div>
 </div></section>
-<section class="quem light" id="quem">
-<div class="wrap"><div class="qh" data-r><div><h2>Para quem é</h2><p class="sub">Para quem divulga no Instagram e quer levar o seguidor direto ao que importa.</p></div><div class="arrows"><button class="ar" type="button" id="prev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ar" type="button" id="next" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div>
+<section class="sheet quem light" id="quem">
+<div class="wrap"><div class="qh" data-r><div><span class="eb">Para quem é</span><h2>Feito para quem divulga no Instagram</h2><p class="sub">Leve o seguidor direto ao que importa.</p></div><div class="arrows"><button class="ar" type="button" id="prev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ar" type="button" id="next" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div>
 <div class="rail" id="rail" tabindex="0" aria-label="Tipos de negócio"><div class="qc" data-r style="--c:#1fa971"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></div><h3>Academias</h3><p>Planos, aulas e matrícula em um toque.</p><ul><li>Planos</li><li>Aulas</li><li>Matrícula</li></ul></div><div class="qc" data-r style="--c:#d6402b"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 2 2v8M7 3v5M11 3v5a2 2 0 0 1-2 2M17 3c-2 1-3 4-3 7h3v11"/></svg></div><h3>Restaurantes</h3><p>Cardápio, pedidos e reservas para quem chega pela bio.</p><ul><li>Cardápio</li><li>Pedidos</li><li>Reservas</li></ul></div><div class="qc" data-r style="--c:#2f5fd0"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v5M9.5 4.5h5M5 21V12l7-5 7 5v9zM10 21v-5a2 2 0 0 1 4 0v5"/></svg></div><h3>Igrejas</h3><p>Cultos, eventos e pedidos de oração em um só lugar.</p><ul><li>Cultos</li><li>Eventos</li><li>Oração</li></ul></div><div class="qc" data-r style="--c:#e0408a"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"/></svg></div><h3>Lojas</h3><p>Novidades, cupons e atendimento no WhatsApp.</p><ul><li>Novidades</li><li>Cupons</li><li>Atendimento</li></ul></div><div class="qc" data-r style="--c:#4B32D9"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div><h3>Criadores</h3><p>Parcerias, links e contato organizados.</p><ul><li>Parcerias</li><li>Links</li><li>Contato</li></ul></div><div class="qc" data-r style="--c:#b7791f"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></svg></div><h3>Profissionais autônomos</h3><p>Agenda, serviços e como chegar.</p><ul><li>Agenda</li><li>Serviços</li><li>Mapa</li></ul></div></div>
 </section>
-<div class="band"><div class="wrap"><div class="cta-card"><div><h2>Quer ver como fica com as suas cores?</h2><p>Monte uma prévia em minutos ou peça o seu.</p></div><div class="acts"><a class="btn" href="/monte/">Montar uma prévia</a><a class="btn btn-g" href="#pedir">Pedir o meu</a></div></div></div></div>
-<section class="light" id="pedir"><div class="wrap cform">
- <div data-r><h2>Peça o seu BlinkBio</h2><p class="sub">Preencha ao lado e eu falo com você pelo WhatsApp, com uma proposta para o seu caso. Sem compromisso.</p>
- <ul class="next"><li><b>1</b><span>Eu respondo pelo WhatsApp e entendo o que o seu negócio precisa.</span></li><li><b>2</b><span>Você recebe uma proposta para o seu caso.</span></li><li><b>3</b><span>Aprovando, eu monto a sua página e te entrego o link.</span></li></ul></div>
- <form id="f" novalidate data-r>
+<section class="sheet ct" id="pedir"><div class="wrap ct-g">
+ <div data-r><span class="eb">Pedido</span><h2>Peça o seu BlinkBio</h2><p class="sub">Preencha ao lado e eu falo com você pelo WhatsApp, com uma proposta para o seu caso. Sem compromisso.</p>
+  <ul class="ct-l">
+   <li><i>1</i><span>Eu respondo pelo WhatsApp e entendo o que o seu negócio precisa.</span></li>
+   <li><i>2</i><span>Você recebe uma proposta para o seu caso.</span></li>
+   <li><i>3</i><span>Aprovando, eu monto a sua página e te entrego o link.</span></li>
+  </ul>
+  <p class="ct-o"><a href="https://wa.me/5516997837454?text=Ol%C3%A1!%20Quero%20meu%20BlinkBio." target="_blank" rel="noopener">Chamar no WhatsApp</a><a href="/monte/">Montar uma prévia</a></p>
+ </div>
+ <div class="ct-f" data-r><form id="f" novalidate>
   <label>Seu nome<input name="name" autocomplete="name" required maxlength="80"></label>
   <label>WhatsApp com DDD<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(16) 99999-9999" required maxlength="30"></label>
   <label>Tipo de negócio<select name="type"><option value="">Escolha</option><option>Academia</option><option>Restaurante</option><option>Igreja</option><option>Loja</option><option>Criador de conteúdo</option><option>Profissional autônomo</option><option>Outro</option></select></label>
@@ -210,20 +270,23 @@ html.js .fc:not(.in) .viz i{transform:scaleY(0)}.viz i{transition-delay:calc(var
   <div class="hp" aria-hidden="true"><label>Não preencha<input name="site" tabindex="-1" autocomplete="off"></label></div>
   <button class="btn" type="submit" id="go">Enviar pedido</button><p class="msg" id="m" role="status" aria-live="polite"></p>
   <p class="alt-wa">Prefere conversar agora? <a href="https://wa.me/5516997837454?text=Ol%C3%A1!%20Quero%20meu%20BlinkBio." target="_blank" rel="noopener">Chamar no WhatsApp</a></p>
- </form>
+ </form></div>
 </div></section>
-<section id="duvidas"><div class="wrap faqg"><div class="fh" data-r><h2>Dúvidas frequentes</h2><p class="sub">Não achou o que procurava? Chame no WhatsApp que eu respondo.</p><a class="btn btn-g" href="https://wa.me/5516997837454?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20BlinkBio." target="_blank" rel="noopener">Chamar no WhatsApp</a></div><div class="faq" data-r><details><summary>Preciso ter um site?</summary><p>Para começar, não. Mas o BlinkBio não substitui um site. Ele é a vitrine rápida do link da bio, feita para levar o seguidor ao que importa. O site é a casa completa do seu negócio, com mais páginas, mais credibilidade e presença no Google.</p><p>O ideal é ter os dois: o BlinkBio atrai e direciona, e o site apresenta tudo com calma. A Creative Codex cria os dois. <a href="https://www.creativecodex.com.br/" target="_blank" rel="noopener">Conheça os sites da Creative Codex</a>.</p></details>
+<section class="sheet light fq" id="duvidas"><div class="wrap fq-g">
+ <div data-r><span class="eb">Dúvidas</span><h2>Dúvidas frequentes</h2><p class="sub">Tudo o que você precisa saber antes de pedir o seu.</p></div>
+ <div class="faq" data-r><details><summary>Preciso ter um site?</summary><p>Para começar, não. Mas o BlinkBio não substitui um site. Ele é a vitrine rápida do link da bio, feita para levar o seguidor ao que importa. O site é a casa completa do seu negócio, com mais páginas, mais credibilidade e presença no Google.</p><p>O ideal é ter os dois: o BlinkBio atrai e direciona, e o site apresenta tudo com calma. A Creative Codex cria os dois. <a href="https://www.creativecodex.com.br/" target="_blank" rel="noopener">Conheça os sites da Creative Codex</a>.</p></details>
  <details><summary>Quanto custa?</summary><p>Depende do que você precisa na página. Peça o seu e eu envio uma proposta pelo WhatsApp.</p></details>
  <details><summary>Posso ver como fica antes?</summary><p>Pode. Use as páginas de exemplo no topo ou monte uma prévia com as suas cores e textos.</p></details>
- <details><summary>Quem faz o BlinkBio?</summary><p>O BlinkBio é um produto da Creative Codex, estúdio de design e desenvolvimento web de São Carlos, SP.</p></details></div></div></section>
-</main>
-<footer><div class="wrap">
- <div class="fg">
-  <div><img src="/blinkbio/assets/logo-dark.png" alt="BlinkBio" width="134" height="34"><p>O link da sua bio com cara de site, feito para o seu negócio.</p><a class="btn btn-sm" href="#pedir">Pedir o meu BlinkBio</a></div>
-  <div><h3>Navegação</h3><ul><li><a href="#como">Como funciona</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#duvidas">Dúvidas</a></li><li><a href="#pedir">Pedir o meu</a></li></ul></div>
-  <div><h3>Contato</h3><ul><li><a href="https://wa.me/5516997837454?text=Ol%C3%A1!%20Quero%20meu%20BlinkBio." target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.creativecodex.com.br/" target="_blank" rel="noopener">Creative Codex</a></li><li><a href="/monte/">Montar uma prévia</a></li></ul></div>
+ <details><summary>Quem faz o BlinkBio?</summary><p>O BlinkBio é um produto da Creative Codex, estúdio de design e desenvolvimento web de São Carlos, SP.</p></details></div>
+</div></section>
+<footer class="sheet ft"><div class="wrap">
+ <div class="ft-g">
+  <div><img src="/blinkbio/assets/logo-dark.png" alt="BlinkBio" width="134" height="34"><p>O link da sua bio com cara de site, feito para o seu negócio.</p></div>
+  <div><h3>Navegação</h3><ul><li><a href="#como">Como funciona</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#quem">Para quem é</a></li><li><a href="#duvidas">Dúvidas</a></li><li><a href="#pedir">Pedir o meu</a></li></ul></div>
+  <div><h3>BlinkBio</h3><ul><li><a href="/monte/">Montar uma prévia</a></li><li><a href="https://www.creativecodex.com.br/" target="_blank" rel="noopener">Creative Codex</a></li></ul></div>
+  <div><h3>Entre em contato</h3><ul><li><a href="https://wa.me/5516997837454?text=Ol%C3%A1!%20Quero%20meu%20BlinkBio." target="_blank" rel="noopener">(16) 99783-7454</a></li><li><a href="https://www.instagram.com/creativecodex.studio/" target="_blank" rel="noopener">@creativecodex.studio</a></li></ul></div>
  </div>
- <div class="fb"><span>© 2026 BlinkBio, um produto Creative Codex. São Carlos, SP.</span><a href="https://www.creativecodex.com.br/privacidade.html">Política de Privacidade</a></div>
+ <div class="ft-b"><span>© 2026 BlinkBio, um produto Creative Codex. São Carlos, SP.</span><a href="https://www.creativecodex.com.br/privacidade.html">Política de Privacidade</a></div>
 </div></footer>
 <script>
 document.documentElement.classList.add('js');
