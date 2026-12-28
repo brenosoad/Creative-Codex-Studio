@@ -255,6 +255,13 @@ setTimeout(function(){document.documentElement.classList.add('ready')},3000);</s
   .bbpromo.show { transform: none; opacity: 1; }
   .bbpromo:active { transform: scale(.96); }
   .bbpromo b { color: #A99CFF; font-weight: 800; margin-left: .3em; }
+  .bbpromo::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; }
+  .bbpromo.show::after { animation: bbpulse 3s ease-out 2.2s infinite; }
+  @keyframes bbpulse {
+    0% { opacity: 1; box-shadow: 0 0 0 0 rgba(169, 156, 255, .7); }
+    55%, 100% { opacity: 0; box-shadow: 0 0 0 16px rgba(169, 156, 255, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) { .bbpromo.show::after { animation: none; } }
 
   .toast {
     position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));
