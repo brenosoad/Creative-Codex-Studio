@@ -33,6 +33,17 @@
   ],
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.blinkbio.com.br"
+        }
+      ],
+      "destination": "https://blinkbio.com.br/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
