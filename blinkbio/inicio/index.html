@@ -241,7 +241,7 @@ var e=root();if(!e)return;
 var dt=last?Math.min(t-last,64):0;last=t;
 if(wait>0){wait-=dt;if(wait<=0&&y>0){y=0;e.scrollTop=0;wait=1200}return}
 var max=e.scrollHeight-e.clientHeight;if(max<=0)return;
-y+=dt*0.035;
+y+=dt*0.09;
 if(y>=max){y=max;e.scrollTop=max;wait=1800;return}
 e.scrollTop=y;
 }
