@@ -13,16 +13,6 @@
   },
   "rewrites": [
     {
-      "source": "/:slug((?!(?:inicio|monte|painel|api|blinkbio|img|og|b|assets|assinar)$)[a-z0-9-]{1,32})/",
-      "has": [
-        {
-          "type": "host",
-          "value": "blinkbio.com.br"
-        }
-      ],
-      "destination": "/api/blinkbio/page?c=:slug"
-    },
-    {
       "source": "/inicio/",
       "has": [
         {
@@ -41,6 +31,36 @@
         }
       ],
       "destination": "/blinkbio/monte/"
+    },
+    {
+      "source": "/sancaporai/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.creativecodex.com.br"
+        }
+      ],
+      "destination": "/midiakit-sancaporai/:path*"
+    },
+    {
+      "source": "/sancaporai/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "creativecodex.com.br"
+        }
+      ],
+      "destination": "/midiakit-sancaporai/:path*"
+    },
+    {
+      "source": "/:slug([a-z0-9-]{1,32})/",
+      "has": [
+        {
+          "type": "host",
+          "value": "blinkbio.com.br"
+        }
+      ],
+      "destination": "/api/blinkbio/page?c=:slug"
     },
     {
       "source": "/og/:c/:f",
