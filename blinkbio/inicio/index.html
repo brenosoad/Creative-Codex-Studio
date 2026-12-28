@@ -121,6 +121,49 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding-top:clamp(
 html.js [data-r]{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}html.js [data-r].in{opacity:1;transform:none}
 @media (max-width:900px){.fg{grid-template-columns:1fr 1fr}.fg>div:first-child{grid-column:1/-1}.hero .wrap,.como .wrap,.cform{grid-template-columns:1fr}.como .head{position:static}.feat{grid-template-columns:1fr}.fc:nth-child(n){grid-column:auto}.nav nav a:not(.btn){display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html.js [data-r]{opacity:1;transform:none}.viz i{transform:none!important}}
+
+/* ---- animacoes e layouts (v4) ---- */
+.prog{position:fixed;left:0;top:0;height:3px;width:100%;z-index:80;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;z-index:1;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(75,50,217,.2),transparent);opacity:0;transition:opacity .4s;will-change:transform}
+.glow.on{opacity:1}@media (hover:none){.glow{display:none}}
+.nav{transition:transform .45s var(--ease)}.nav.hide{transform:translate(-50%,-140%)}
+html.js [data-r]{transition-delay:var(--d,0s)}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em .02em .14em;margin:-.06em -.02em -.14em}
+.w>span{display:inline-block;transition:transform .9s var(--ease);transition-delay:calc(var(--k,0)*55ms)}
+html.js .split:not(.in) .w>span{transform:translateY(115%)}
+.hero::before{transform:translateY(var(--sy,0px))}
+.phone{animation:fl 7s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-10px)}}
+.tl{transition:transform .2s var(--ease)!important}
+/* recursos em bento */
+.feat{grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(230px,auto)}
+.fc{position:relative;overflow:hidden}
+.fc:nth-child(1){grid-column:1/3}.fc:nth-child(2){grid-column:3;grid-row:1/3}
+.fc::before,.qc::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(139,124,255,.2),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.fc:hover::before,.qc:hover::before{opacity:1}
+html.js .fc:not(.in) .viz i{transform:scaleY(0)}.viz i{transition-delay:calc(var(--i,0)*90ms)}
+.tks{margin-top:auto;display:grid;gap:.8rem}
+.tks .tk{margin-top:0;animation:fl2 5s ease-in-out infinite}.tks .tk:nth-child(2){animation-delay:-1.6s;margin-left:1.2rem}.tks .tk:nth-child(3){animation-delay:-3.2s;margin-left:2.4rem}
+@keyframes fl2{50%{transform:translateX(8px)}}
+.sw i{animation:pop 3.2s ease-in-out infinite}.sw i:nth-child(2){animation-delay:.3s}.sw i:nth-child(3){animation-delay:.6s}.sw i:nth-child(4){animation-delay:.9s}
+@keyframes pop{0%,60%,100%{transform:scale(1)}30%{transform:scale(1.18)}}
+.wa span{animation:fl 4.5s ease-in-out infinite}.wa span:nth-child(2){animation-delay:-1.5s}.wa span:nth-child(3){animation-delay:-3s}
+/* para quem e: trilho horizontal */
+.quem{padding-inline:0;overflow:hidden}
+.qh{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem}
+.arrows{display:flex;gap:.5rem}.ar{width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 1px var(--line);transition:.25s}.ar:hover{background:var(--blue);color:#fff}.ar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rail{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2.4rem max(var(--gut),calc((100vw - 1200px)/2 + var(--gut))) 1rem;scroll-padding-inline:max(var(--gut),calc((100vw - 1200px)/2 + var(--gut)));cursor:grab}
+.rail::-webkit-scrollbar{display:none}.rail.drag{cursor:grabbing;scroll-snap-type:none}
+.qc{position:relative;overflow:hidden;flex:0 0 min(300px,78vw);scroll-snap-align:start;min-height:320px;border-radius:28px;padding:1.6rem;background:#fff;box-shadow:inset 0 0 0 1px var(--line),0 20px 40px -28px rgba(40,20,140,.35);display:flex;flex-direction:column;gap:.7rem;user-select:none}
+.qc .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--c);color:#fff;margin-bottom:auto;transition:transform .4s var(--ease)}
+.qc:hover .ic{transform:rotate(-8deg) scale(1.08)}.qc .ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.qc h3{font:700 1.35rem var(--fd)}.qc p{color:var(--mut);font-size:.95rem}
+.qc ul{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem}.qc li{padding:.3rem .7rem;border-radius:999px;font-size:.78rem;font-weight:600;background:#F1EFF8;color:#3b3560}
+/* duvidas em duas colunas */
+.faqg{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+.faqg .fh{position:sticky;top:110px}.faqg .btn{margin-top:1.6rem}
+.faq{max-width:none}.faq details[open] p{animation:fd .45s var(--ease)}@keyframes fd{from{opacity:0;transform:translateY(-6px)}}
+@media (max-width:900px){.feat{grid-template-columns:1fr}.fc:nth-child(1),.fc:nth-child(2){grid-column:auto;grid-row:auto}.faqg{grid-template-columns:1fr}.faqg .fh{position:static}.qh{flex-direction:column;align-items:flex-start}}
+@media (prefers-reduced-motion:reduce){.phone,.tks .tk,.sw i,.wa span{animation:none!important}.tl{transition:none!important}}
 </style>
 </head>
 <body>
@@ -150,12 +193,16 @@ html.js [data-r]{opacity:0;transform:translateY(24px);transition:opacity .8s var
 <section id="recursos"><div class="wrap">
  <h2 data-r>Tudo o que o seu link precisa</h2>
  <div class="feat">
-  <div class="fc" data-r><div><h3>Painel com números</h3><p>Veja quantas pessoas visitaram e em quais botões clicaram.</p></div><div class="viz" aria-hidden="true"><i style="--h:.35"></i><i style="--h:.5"></i><i style="--h:.42"></i><i style="--h:.7"></i><i style="--h:.58"></i><i style="--h:.85"></i><i style="--h:1"></i></div></div>
-  <div class="fc" data-r><div><h3>Cupons e ofertas</h3><p>Destaque promoções e parcerias para quem chega pela bio.</p></div><div class="tk" aria-hidden="true"><span>Cupom</span><span>BIO10</span></div></div>
+  <div class="fc" data-r><div><h3>Painel com números</h3><p>Veja quantas pessoas visitaram e em quais botões clicaram.</p></div><div class="viz" aria-hidden="true"><i style="--i:0;--h:.35"></i><i style="--i:1;--h:.5"></i><i style="--i:2;--h:.42"></i><i style="--i:3;--h:.7"></i><i style="--i:4;--h:.58"></i><i style="--i:5;--h:.85"></i><i style="--i:6;--h:1"></i></div></div>
+  <div class="fc" data-r><div><h3>Cupons e ofertas</h3><p>Destaque promoções e parcerias para quem chega pela bio.</p></div><div class="tks" aria-hidden="true"><div class="tk"><span>Cupom</span><span>BIO10</span></div><div class="tk"><span>Sorteio</span><span>Participe</span></div><div class="tk"><span>Parceria</span><span>Ver oferta</span></div></div></div>
   <div class="fc" data-r><div><h3>A sua marca</h3><p>Cores, logo e textos do jeito que o seu negócio se apresenta.</p></div><div class="sw" aria-hidden="true"><i style="background:#4B32D9"></i><i style="background:#1fa971"></i><i style="background:#d6402b"></i><i style="background:#e0408a"></i></div></div>
   <div class="fc" data-r><div><h3>WhatsApp e contato</h3><p>Um toque para chamar, pedir, reservar ou ver como chegar.</p></div><div class="wa" aria-hidden="true"><span>Chamar no WhatsApp</span><span>Como chegar</span><span>Ligar agora</span></div></div>
  </div>
 </div></section>
+<section class="quem light" id="quem">
+<div class="wrap"><div class="qh" data-r><div><h2>Para quem é</h2><p class="sub">Para quem divulga no Instagram e quer levar o seguidor direto ao que importa.</p></div><div class="arrows"><button class="ar" type="button" id="prev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ar" type="button" id="next" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div>
+<div class="rail" id="rail" tabindex="0" aria-label="Tipos de negócio"><div class="qc" data-r style="--c:#1fa971"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></div><h3>Academias</h3><p>Planos, aulas e matrícula em um toque.</p><ul><li>Planos</li><li>Aulas</li><li>Matrícula</li></ul></div><div class="qc" data-r style="--c:#d6402b"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 2 2v8M7 3v5M11 3v5a2 2 0 0 1-2 2M17 3c-2 1-3 4-3 7h3v11"/></svg></div><h3>Restaurantes</h3><p>Cardápio, pedidos e reservas para quem chega pela bio.</p><ul><li>Cardápio</li><li>Pedidos</li><li>Reservas</li></ul></div><div class="qc" data-r style="--c:#2f5fd0"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v5M9.5 4.5h5M5 21V12l7-5 7 5v9zM10 21v-5a2 2 0 0 1 4 0v5"/></svg></div><h3>Igrejas</h3><p>Cultos, eventos e pedidos de oração em um só lugar.</p><ul><li>Cultos</li><li>Eventos</li><li>Oração</li></ul></div><div class="qc" data-r style="--c:#e0408a"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"/></svg></div><h3>Lojas</h3><p>Novidades, cupons e atendimento no WhatsApp.</p><ul><li>Novidades</li><li>Cupons</li><li>Atendimento</li></ul></div><div class="qc" data-r style="--c:#4B32D9"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div><h3>Criadores</h3><p>Parcerias, links e contato organizados.</p><ul><li>Parcerias</li><li>Links</li><li>Contato</li></ul></div><div class="qc" data-r style="--c:#b7791f"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></svg></div><h3>Profissionais autônomos</h3><p>Agenda, serviços e como chegar.</p><ul><li>Agenda</li><li>Serviços</li><li>Mapa</li></ul></div></div>
+</section>
 <div class="band"><div class="wrap"><div class="cta-card"><div><h2>Quer ver como fica com as suas cores?</h2><p>Monte uma prévia em minutos ou peça o seu e eu cuido do resto.</p></div><div class="acts"><a class="btn" href="/monte/">Montar uma prévia</a><a class="btn btn-g" href="#pedir">Pedir o meu</a></div></div></div></div>
 <section class="light" id="pedir"><div class="wrap cform">
  <div data-r><h2>Peça o seu BlinkBio</h2><p class="sub">Preencha ao lado e eu falo com você pelo WhatsApp, com uma proposta para o seu caso. Sem compromisso.</p>
@@ -170,15 +217,10 @@ html.js [data-r]{opacity:0;transform:translateY(24px);transition:opacity .8s var
   <p class="alt-wa">Prefere conversar agora? <a href="https://wa.me/5516997837454?text=Ol%C3%A1!%20Quero%20meu%20BlinkBio." target="_blank" rel="noopener">Chamar no WhatsApp</a></p>
  </form>
 </div></section>
-<section id="duvidas"><div class="wrap faq">
- <h2 data-r>Dúvidas frequentes</h2>
- <div style="margin-top:2rem">
- <details><summary>Preciso ter um site?</summary><p>Para começar, não. Mas o BlinkBio não substitui um site. Ele é a vitrine rápida do link da bio, feita para levar o seguidor ao que importa. O site é a casa completa do seu negócio, com mais páginas, mais credibilidade e presença no Google.</p><p>O ideal é ter os dois: o BlinkBio atrai e direciona, e o site apresenta tudo com calma. A Creative Codex cria os dois. <a href="https://www.creativecodex.com.br/" target="_blank" rel="noopener">Conheça os sites da Creative Codex</a>.</p></details>
+<section id="duvidas"><div class="wrap faqg"><div class="fh" data-r><h2>Dúvidas frequentes</h2><p class="sub">Não achou o que procurava? Chame no WhatsApp que eu respondo.</p><a class="btn btn-g" href="https://wa.me/5516997837454?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20BlinkBio." target="_blank" rel="noopener">Chamar no WhatsApp</a></div><div class="faq" data-r><details><summary>Preciso ter um site?</summary><p>Para começar, não. Mas o BlinkBio não substitui um site. Ele é a vitrine rápida do link da bio, feita para levar o seguidor ao que importa. O site é a casa completa do seu negócio, com mais páginas, mais credibilidade e presença no Google.</p><p>O ideal é ter os dois: o BlinkBio atrai e direciona, e o site apresenta tudo com calma. A Creative Codex cria os dois. <a href="https://www.creativecodex.com.br/" target="_blank" rel="noopener">Conheça os sites da Creative Codex</a>.</p></details>
  <details><summary>Quanto custa?</summary><p>Depende do que você precisa na página. Peça o seu e eu envio uma proposta pelo WhatsApp.</p></details>
  <details><summary>Posso ver como fica antes?</summary><p>Pode. Use as páginas de exemplo no topo ou monte uma prévia com as suas cores e textos.</p></details>
- <details><summary>Quem faz o BlinkBio?</summary><p>O BlinkBio é um produto da Creative Codex, estúdio de design e desenvolvimento web de São Carlos, SP.</p></details>
- </div>
-</div></section>
+ <details><summary>Quem faz o BlinkBio?</summary><p>O BlinkBio é um produto da Creative Codex, estúdio de design e desenvolvimento web de São Carlos, SP.</p></details></div></div></section>
 </main>
 <footer><div class="wrap">
  <div class="fg">
@@ -247,6 +289,50 @@ if(y>=max){y=max;e.scrollTop=max;wait=1800;return}
 e.scrollTop=y;
 }
 requestAnimationFrame(tick);
+})();
+</script>
+<script>
+/* animacoes: barra de progresso, brilho do cursor, titulos por palavra, tilt, magnetico, trilho */
+(function(){
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+function $(q,r){return Array.prototype.slice.call((r||document).querySelectorAll(q))}
+var prog=document.createElement('div');prog.className='prog';document.body.appendChild(prog);
+var nav=document.querySelector('.nav'),hero=document.querySelector('.hero'),lastY=0,tk=0;
+function onScroll(){var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(h>0?y/h:0)+')';
+if(nav&&!RM){if(y>lastY+4&&y>160)nav.classList.add('hide');else if(y<lastY-4||y<160)nav.classList.remove('hide')}lastY=y;
+if(hero&&!RM&&y<innerHeight*1.2)hero.style.setProperty('--sy',(y*.18)+'px')}
+addEventListener('scroll',function(){cancelAnimationFrame(tk);tk=requestAnimationFrame(onScroll)},{passive:true});onScroll();
+if(!RM){
+$('h2').forEach(function(h){if(h.children.length)return;var ws=h.textContent.trim().split(/\s+/);h.textContent='';
+ws.forEach(function(w,i){var o=document.createElement('span');o.className='w';var n=document.createElement('span');n.textContent=w;n.style.setProperty('--k',i);o.appendChild(n);h.appendChild(o);h.appendChild(document.createTextNode(' '))});h.classList.add('split')});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.2});
+$('.split').forEach(function(el){io.observe(el)});
+$('.feat .fc,.rail .qc,.faq details').forEach(function(el,i){el.style.setProperty('--d',(i%4)*90+'ms');el.addEventListener('transitionend',function f(e){if(e.propertyName==='opacity'){el.style.removeProperty('--d');el.removeEventListener('transitionend',f)}})});
+}
+if(fine&&!RM){
+var g=document.createElement('div');g.className='glow';document.body.appendChild(g);
+addEventListener('pointermove',function(e){g.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)';g.classList.add('on')},{passive:true});
+document.addEventListener('pointerleave',function(){g.classList.remove('on')});
+$('.fc,.qc').forEach(function(el){
+el.addEventListener('pointerenter',function(){el.classList.add('tl')});
+el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+el.style.setProperty('--mx',(x*100)+'%');el.style.setProperty('--my',(y*100)+'%');
+el.style.transform='perspective(800px) rotateX('+((.5-y)*6)+'deg) rotateY('+((x-.5)*8)+'deg) translateY(-3px)'});
+el.addEventListener('pointerleave',function(){el.style.transform='';setTimeout(function(){el.classList.remove('tl')},220)})});
+$('.hero .btn,.band .btn,.fh .btn').forEach(function(b){
+b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.28)+'px)'});
+b.addEventListener('pointerleave',function(){b.style.transform=''})});
+}
+/* trilho: setas e arrastar */
+var rail=document.getElementById('rail');
+if(rail){
+function step(d){var c=rail.querySelector('.qc');rail.scrollBy({left:d*(c.offsetWidth+16),behavior:RM?'auto':'smooth'})}
+document.getElementById('prev').addEventListener('click',function(){step(-1)});document.getElementById('next').addEventListener('click',function(){step(1)});
+var dn=false,sx=0,sl=0;
+rail.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;dn=true;sx=e.clientX;sl=rail.scrollLeft;rail.classList.add('drag')});
+addEventListener('pointermove',function(e){if(dn)rail.scrollLeft=sl-(e.clientX-sx)});
+addEventListener('pointerup',function(){if(dn){dn=false;rail.classList.remove('drag')}});
+}
 })();
 </script>
 </body>
