@@ -93,6 +93,17 @@
   ],
   "redirects": [
     {
+      "source": "/inicio/",
+      "has": [
+        {
+          "type": "host",
+          "value": "blinkbio.com.br"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/b/sancaporai/",
       "has": [
         {
@@ -256,17 +267,6 @@
       ],
       "destination": "https://blinkbio.com.br/:path*",
       "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "blinkbio.com.br"
-        }
-      ],
-      "destination": "/inicio/",
-      "permanent": false
     },
     {
       "source": "/painel/",
