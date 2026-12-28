@@ -246,7 +246,7 @@ setTimeout(function(){document.documentElement.classList.add('ready')},3000);</s
   /* Chamada do BlinkBio (todas as páginas): canto inferior esquerdo, o botão do cliente fica à direita */
   .bbpromo {
     position: fixed; left: 16px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 19;
-    display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px;
+    display: flex; align-items: center; min-height: 46px; padding: 0 18px 0 14px; border-radius: 999px;
     background: rgba(18, 16, 30, .86); color: #fff; font-weight: 700; font-size: 13px; line-height: 1; text-decoration: none; white-space: nowrap;
     -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
     box-shadow: 0 8px 24px rgba(0, 0, 0, .35), inset 0 0 0 1px rgba(255, 255, 255, .16);
@@ -254,6 +254,7 @@ setTimeout(function(){document.documentElement.classList.add('ready')},3000);</s
   }
   .bbpromo.show { transform: none; opacity: 1; }
   .bbpromo:active { transform: scale(.96); }
+  .bbpromo img { width: auto; height: 22px; margin-right: 9px; display: block; }
   .bbpromo b { color: #A99CFF; font-weight: 800; margin-left: .3em; }
   .bbpromo::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; }
   .bbpromo.show::after { animation: bbpulse 3s ease-out 2.2s infinite; }
@@ -403,7 +404,7 @@ setTimeout(function(){document.documentElement.classList.add('ready')},3000);</s
 <div class="bg" aria-hidden="true"><i class="glow"></i><i class="c-tl"></i><i class="c-br"></i></div>
 <main id="app"></main>
 <div id="fab-slot"></div>
-<a class="bbpromo" id="bbpromo" href="https://blinkbio.com.br/?utm_source=blinkbio&utm_medium=pagina#pedir" target="_blank" rel="noopener">Peça já o seu <b>BlinkBio</b></a>
+<a class="bbpromo" id="bbpromo" href="https://blinkbio.com.br/?utm_source=blinkbio&utm_medium=pagina#pedir" target="_blank" rel="noopener"><img src="/blinkbio/assets/simbolo.png" alt="" width="22" height="22">Peça já o seu <b>BlinkBio</b></a>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
