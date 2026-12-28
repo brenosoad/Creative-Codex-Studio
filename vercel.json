@@ -13,6 +13,16 @@
   },
   "rewrites": [
     {
+      "source": "/inicio/",
+      "has": [
+        {
+          "type": "host",
+          "value": "blinkbio.com.br"
+        }
+      ],
+      "destination": "/blinkbio/inicio/"
+    },
+    {
       "source": "/monte/",
       "has": [
         {
@@ -150,7 +160,7 @@
           "value": "blinkbio.com.br"
         }
       ],
-      "destination": "/monte/",
+      "destination": "/inicio/",
       "permanent": false
     },
     {
