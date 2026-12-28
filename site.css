@@ -803,3 +803,8 @@ footer a,.foot a,.foot-bot a,.foot-nav a,.foot-links a{display:inline-flex;align
 .contact a{min-height:44px}
 }
 @media(max-width:860px){.foot-bot span:last-child{justify-content:flex-start}.foot-bot span:last-child a{margin:0}}
+
+/* processo: passos sempre acesos e linha completa (sem efeito de rolagem) */
+.steps::after{transform:scaleY(1)!important}
+.steps li,.steps li:hover{opacity:1;transition:none;border-color:rgba(139,124,255,.35);background:linear-gradient(155deg,#1f1a3d,#17142B)}
+.steps .n{color:#fff;border-color:transparent;background:linear-gradient(135deg,#4B32D9,#8B7CFF);box-shadow:0 0 24px rgba(139,124,255,.55)}
