@@ -33,6 +33,72 @@
   ],
   "redirects": [
     {
+      "source": "/b/sancaporai/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.creativecodex.com.br"
+        }
+      ],
+      "destination": "https://blinkbio.com.br/b/sancaporai/",
+      "permanent": false
+    },
+    {
+      "source": "/b/sancaporai/",
+      "has": [
+        {
+          "type": "host",
+          "value": "creativecodex.com.br"
+        }
+      ],
+      "destination": "https://blinkbio.com.br/b/sancaporai/",
+      "permanent": false
+    },
+    {
+      "source": "/b/cantosecontos/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.creativecodex.com.br"
+        }
+      ],
+      "destination": "https://blinkbio.com.br/b/cantosecontos/",
+      "permanent": false
+    },
+    {
+      "source": "/b/cantosecontos/",
+      "has": [
+        {
+          "type": "host",
+          "value": "creativecodex.com.br"
+        }
+      ],
+      "destination": "https://blinkbio.com.br/b/cantosecontos/",
+      "permanent": false
+    },
+    {
+      "source": "/b/injoy/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.creativecodex.com.br"
+        }
+      ],
+      "destination": "https://blinkbio.com.br/b/injoy/",
+      "permanent": false
+    },
+    {
+      "source": "/b/injoy/",
+      "has": [
+        {
+          "type": "host",
+          "value": "creativecodex.com.br"
+        }
+      ],
+      "destination": "https://blinkbio.com.br/b/injoy/",
+      "permanent": false
+    },
+    {
       "source": "/",
       "has": [
         {
