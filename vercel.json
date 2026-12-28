@@ -33,6 +33,28 @@
   ],
   "redirects": [
     {
+      "source": "/b/gelaboca/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.creativecodex.com.br"
+        }
+      ],
+      "destination": "https://blinkbio.com.br/b/gelaboca/",
+      "permanent": false
+    },
+    {
+      "source": "/b/gelaboca/",
+      "has": [
+        {
+          "type": "host",
+          "value": "creativecodex.com.br"
+        }
+      ],
+      "destination": "https://blinkbio.com.br/b/gelaboca/",
+      "permanent": false
+    },
+    {
       "source": "/b/sancaporai/",
       "has": [
         {
