@@ -46,6 +46,9 @@
     })(t0);
   }
 
+  // contadores começam em 0 (evita piscar o valor final antes de contar)
+  if (!reduce) $$('[data-count]').forEach(function (el) { if (!el.closest('.hero')) el.textContent = '0' + (el.getAttribute('data-suffix') || ''); });
+
   /* ---------- reveal por scroll ---------- */
   var io = null;
   function startReveal() {
