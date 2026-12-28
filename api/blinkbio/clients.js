@@ -11,6 +11,7 @@ const link = v => {
   const t = str(v, 600).trim();
   if (!t) return '';
   if (/^(https?:\/\/|#)/i.test(t)) return t;
+  if (/^tel:\+?\d{8,15}$/i.test(t)) return t;
   if (/^[\w-]+\.[\w.-]+/.test(t) || /^www\./i.test(t)) return 'https://' + t;
   const d = t.replace(/\D/g, '');
   if (/^\+?[\d\s()-]{10,18}$/.test(t)) return 'https://wa.me/' + (d.length <= 11 ? '55' + d : d);
