@@ -243,6 +243,19 @@ setTimeout(function(){document.documentElement.classList.add('ready')},3000);</s
   .fab.show { transform: none; opacity: 1; }
   .fab:active { transform: scale(.96); }
 
+  /* Chamada do BlinkBio (todas as páginas): canto inferior esquerdo, o botão do cliente fica à direita */
+  .bbpromo {
+    position: fixed; left: 16px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 19;
+    display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px;
+    background: rgba(18, 16, 30, .86); color: #fff; font-weight: 700; font-size: 13px; line-height: 1; text-decoration: none; white-space: nowrap;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .35), inset 0 0 0 1px rgba(255, 255, 255, .16);
+    transform: translateY(90px); opacity: 0; transition: .35s var(--ease);
+  }
+  .bbpromo.show { transform: none; opacity: 1; }
+  .bbpromo:active { transform: scale(.96); }
+  .bbpromo b { color: #A99CFF; font-weight: 800; margin-left: .3em; }
+
   .toast {
     position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));
     transform: translate(-50%, 20px); background: #fff; color: #111;
@@ -383,6 +396,7 @@ setTimeout(function(){document.documentElement.classList.add('ready')},3000);</s
 <div class="bg" aria-hidden="true"><i class="glow"></i><i class="c-tl"></i><i class="c-br"></i></div>
 <main id="app"></main>
 <div id="fab-slot"></div>
+<a class="bbpromo" id="bbpromo" href="https://blinkbio.com.br/?utm_source=blinkbio&utm_medium=pagina#pedir" target="_blank" rel="noopener">Peça já o seu <b>BlinkBio</b></a>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -789,6 +803,15 @@ setTimeout(function(){document.documentElement.classList.add('ready')},3000);</s
     return;
   }
   const slug = (window.BB_SLUG || params.get('c') || document.documentElement.dataset.default || '').toLowerCase();
+  { // chamada "Peça já o seu": só para visitantes reais (some na prévia do painel e quando a página está dentro de outra)
+    const pr = $('#bbpromo');
+    let framed = false; try { framed = window.self !== window.top; } catch { framed = true; }
+    if (params.has('embed') || framed) pr.remove();
+    else {
+      pr.href = 'https://blinkbio.com.br/?utm_source=blinkbio&utm_medium=pagina&utm_campaign=' + encodeURIComponent(slug) + '#pedir';
+      setTimeout(() => pr.classList.add('show'), 1400);
+    }
+  }
   try {
     if (!/^[a-z0-9-]{1,32}$/.test(slug)) throw 0;
     mount(await loadConfig(slug), slug);
